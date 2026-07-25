@@ -1,0 +1,174 @@
+/* ==========================================
+   Scholarship Page
+   Stanford Inspired Academic Style
+========================================== */
+
+
+.scholarship-page {
+
+    max-width: 950px;
+    margin:20px auto;
+
+}
+
+
+/* Header */
+
+.scholarship-header {
+
+    border-bottom: 3px solid #8C1515;
+    padding-bottom: 25px;
+    margin-bottom: 40px;
+
+}
+
+
+.scholarship-header h1 {
+
+    color:#8C1515;
+    font-size:40px;
+    margin-bottom:12px;
+
+}
+
+
+.scholarship-header p {
+
+    color:#555;
+    font-size:18px;
+    line-height:1.7;
+
+}
+
+
+
+/* Sections */
+
+.scholarship-section {
+
+    margin-bottom:45px;
+
+}
+
+
+.scholarship-section h2 {
+
+    color:#2E2D29;
+    font-size:28px;
+    border-left:6px solid #8C1515;
+    padding-left:15px;
+    margin-bottom:18px;
+
+}
+
+
+.scholarship-section p {
+
+    font-size:17px;
+    line-height:1.8;
+    color:#444;
+
+}
+
+
+
+/* Cards */
+
+.scholarship-cards {
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-top:25px;
+
+}
+
+
+.scholarship-card {
+
+    background:#f7f7f7;
+    border:1px solid #ddd;
+    padding:25px;
+    border-radius:8px;
+    transition:.3s;
+
+}
+
+
+.scholarship-card:hover {
+
+    transform:translateY(-5px);
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+}
+
+
+.scholarship-card h3 {
+
+    color:#8C1515;
+    font-size:21px;
+    margin-bottom:12px;
+
+}
+
+
+.scholarship-card p {
+
+    font-size:15px;
+
+}
+
+
+
+/* Lists */
+
+.eligibility-list,
+.application-list {
+
+    padding-left:30px;
+    font-size:17px;
+    line-height:2;
+
+}
+
+
+
+/* Contact */
+
+.scholarship-contact {
+
+    background:#F4F1EA;
+    border-left:6px solid #8C1515;
+    padding:25px;
+    margin-top:35px;
+
+}
+
+
+.scholarship-contact h2 {
+
+    color:#8C1515;
+    margin-bottom:10px;
+
+}
+
+
+
+/* Responsive */
+
+@media(max-width:900px){
+
+    .scholarship-cards {
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .scholarship-header h1 {
+
+        font-size:32px;
+
+    }
+
+}

@@ -1,0 +1,124 @@
+/* ---------- Container ---------- */
+.research-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+  background-color: #ffffff;
+  font-family: "Source Sans Pro", "Helvetica Neue", Arial, sans-serif;
+  color: #8b1e3f; /* Cardinal red base */
+}
+
+/* ---------- Page Header ---------- */
+.research-page-header {
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid #f0ece8;
+  padding-bottom: 1.2rem;
+}
+
+.research-page-header h1 {
+  font-size: 2.6rem;
+  font-weight: 300;
+  color: #8b1e3f;
+  margin: 0 0 0.3rem 0;
+  letter-spacing: -0.5px;
+}
+
+.research-page-subtitle {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #8b1e3f;
+  margin: 0;
+  opacity: 0.85;
+}
+
+/* ---------- Research Sections ---------- */
+.research-section {
+  margin-bottom: 2.0rem;
+}
+
+.research-section:last-child {
+  margin-bottom: 0;
+}
+
+.research-section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #35292c;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 0.75rem 0;
+  padding-bottom: 0.1rem;
+  display: inline-block; /* underline only spans text */
+}
+
+/* ---------- Research List ---------- */
+.research-list {
+  list-style:square;
+  padding: 0 0 0 1rem;  
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* prevents list items from stretching */
+}
+
+.research-list li {
+  padding: 0;
+  margin: 0;
+  width: auto; /* ensures it doesn't stretch */
+}
+
+.research-list li:last-child {
+  border-bottom: none;
+}
+
+.research-link {
+  display: inline-flex; /* width matches text content */
+  align-items: baseline;
+  gap: 0.4rem;
+  text-decoration: none;
+  color: #35292c;
+  font-size: 1.2rem;
+  font-weight: 500;
+  padding: 0.3rem 0.2rem;  
+}
+
+.research-link:hover {
+  color: #8b1e3f; /* very light cardinal tint */
+  text-decoration:underline;
+}
+
+.research-link .link-arrow {
+  font-size: 0.7rem;
+  color: #8b1e3f;
+  opacity: 0.6;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  transform: translateY(-1px);
+}
+
+.research-link:hover .link-arrow {
+  transform: translate(2px, -3px);
+  opacity: 1;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .research-container {
+    padding: 1.5rem 1rem;
+  }
+
+  .research-page-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .research-page-subtitle {
+    font-size: 1rem;
+  }
+
+  .research-section-title {
+    font-size: 0.95rem;
+  }
+  .research-link {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.1rem;
+  }
+}

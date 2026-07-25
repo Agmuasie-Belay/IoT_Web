@@ -1,0 +1,207 @@
+.history-page{
+    max-width:1200px;
+    margin:0 auto;
+    padding:70px 40px 90px;
+    font-family:"Inter","Segoe UI",sans-serif;
+    color:#2e2e2e;
+}
+
+/* ---------------- Hero ---------------- */
+
+.history-hero{
+    padding-bottom:60px;
+    border-bottom:1px solid #e5e5e5;
+}
+
+.history-label{
+    text-transform:uppercase;
+    letter-spacing:2px;
+    color:#8C1515;
+    font-size:.82rem;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.history-hero h1{
+    font-size:4rem;
+    color:#111;
+    font-weight:700;
+    line-height:1.1;
+    margin-bottom:28px;
+}
+
+.history-intro{
+    max-width:820px;
+    font-size:1.45rem;
+    line-height:1.8;
+    color:#555;
+}
+
+/* ---------------- Story ---------------- */
+
+.history-story{
+    padding:80px 0;
+}
+
+.story-content{
+    max-width:900px;
+}
+
+.story-content h2{
+    font-size:2.3rem;
+    color:#8C1515;
+    margin-bottom:25px;
+}
+
+.story-content p{
+    font-size:1.08rem;
+    line-height:2;
+    color:#444;
+    margin-bottom:24px;
+}
+
+/* ---------------- Timeline ---------------- */
+
+.history-milestones{
+    padding:30px 0 80px;
+}
+
+.history-milestones h2{
+    font-size:2.3rem;
+    margin-bottom:50px;
+    color:#111;
+}
+
+.timeline{
+    position:relative;
+    border-left:3px solid #8C1515;
+    margin-left:90px;
+}
+
+.timeline-item{
+    position:relative;
+    display:flex;
+    margin-bottom:60px;
+}
+
+.timeline-year{
+    width:80px;
+    margin-left:-110px;
+    font-size:1.25rem;
+    font-weight:700;
+    color:#8C1515;
+    text-align:right;
+}
+
+.timeline-card{
+
+    background:#fafafa;
+
+    border:1px solid #ececec;
+
+    border-radius:8px;
+
+    padding:30px;
+
+    width:100%;
+
+    transition:.3s;
+}
+
+.timeline-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.timeline-card h3{
+    color:#111;
+    font-size:1.45rem;
+    margin-bottom:15px;
+}
+
+.timeline-card p{
+    line-height:1.8;
+    color:#555;
+}
+
+/* Timeline dots */
+
+.timeline-item::before{
+    content:"";
+    position:absolute;
+    left:-11px;
+    top:22px;
+    width:18px;
+    height:18px;
+    background:#8C1515;
+    border-radius:50%;
+}
+
+/* ---------------- Values ---------------- */
+
+.history-values{
+    padding-top:20px;
+}
+
+.history-values h2{
+    font-size:2.3rem;
+    margin-bottom:45px;
+}
+
+.values-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:35px;
+}
+
+.values-grid article{
+    background:#fafafa;
+    border-top:5px solid #8C1515;
+    padding:35px;
+    transition:.3s;
+}
+
+.values-grid article:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.values-grid h3{
+    color:#8C1515;
+    margin-bottom:18px;
+    font-size:1.35rem;
+}
+
+.values-grid p{
+    line-height:1.8;
+    color:#555;
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width:768px){
+
+    .history-page{
+        padding:40px 20px;
+    }
+
+    .history-hero h1{
+        font-size:2.8rem;
+    }
+
+    .history-intro{
+        font-size:1.15rem;
+    }
+
+    .timeline{
+        margin-left:30px;
+    }
+
+    .timeline-year{
+        display:none;
+    }
+
+    .timeline-item::before{
+        left:-11px;
+    }
+}

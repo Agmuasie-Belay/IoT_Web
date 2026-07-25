@@ -1,0 +1,188 @@
+/* ==========================================
+   Admission & Aid Page
+   Stanford Inspired Academic Style
+========================================== */
+
+
+.admission-page {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+
+/* Page Header */
+
+.admission-header {
+    border-bottom: 3px solid #8C1515;
+    padding-bottom: 25px;
+    margin-bottom: 40px;
+}
+
+
+.admission-header h1 {
+    color: #8C1515;
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+
+.admission-header p {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.7;
+}
+
+
+
+/* Sections */
+
+.admission-section {
+
+    margin-bottom: 45px;
+
+}
+
+
+.admission-section h2 {
+
+    font-size: 28px;
+    color: #2E2D29;
+    border-left: 6px solid #8C1515;
+    padding-left: 15px;
+    margin-bottom: 18px;
+
+}
+
+
+.admission-section p {
+
+    font-size: 17px;
+    color: #444;
+    line-height: 1.8;
+
+}
+
+
+
+/* Admission Cards */
+
+.admission-cards {
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+    margin-top:25px;
+
+}
+
+
+.admission-card {
+
+    background:#f7f7f7;
+    border:1px solid #ddd;
+    padding:25px;
+    border-radius:8px;
+    transition:.3s;
+
+}
+
+
+.admission-card:hover {
+
+    transform:translateY(-5px);
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+}
+
+
+.admission-card h3 {
+
+    color:#8C1515;
+    margin-bottom:12px;
+    font-size:22px;
+
+}
+
+
+.admission-card p {
+
+    font-size:16px;
+    line-height:1.6;
+
+}
+
+
+
+/* Links */
+
+.admission-card a {
+
+    display:inline-block;
+    margin-top:15px;
+    color:#8C1515;
+    font-weight:600;
+    text-decoration:none;
+
+}
+
+
+.admission-card a:hover {
+
+    text-decoration:underline;
+
+}
+
+
+
+/* List */
+
+.admission-list {
+
+    padding-left:25px;
+    font-size:17px;
+    line-height:2;
+
+}
+
+
+
+/* Contact Box */
+
+.admission-contact {
+
+    background:#F4F1EA;
+    border-left:6px solid #8C1515;
+    padding:25px;
+    margin-top:35px;
+
+}
+
+
+.admission-contact h2 {
+
+    color:#8C1515;
+    margin-bottom:10px;
+
+}
+
+
+
+/* Responsive */
+
+@media(max-width:900px){
+
+    .admission-cards{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .admission-header h1{
+
+        font-size:32px;
+
+    }
+
+}
