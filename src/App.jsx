@@ -37,7 +37,7 @@ function App() {
           <Route path="faculty-research/faculty" element={<FacultyDirectory/>}/>
           <Route path="faculty-research/school-departments" element={<SchoolsDepartment/>}/>
           <Route path="faculty-research/researchlabs-centers" element={<ResearchLab/>}/>
-          {/* Add the remaining routes here */}
+          
         </Route>
 
       </Routes>

@@ -172,17 +172,40 @@
 
 @media(max-width:900px){
 
-    .admission-cards{
-
-        grid-template-columns:1fr;
-
+    .admission-page {
+        padding: 0;
     }
 
+    .admission-cards{
+        grid-template-columns:1fr;
+    }
 
     .admission-header h1{
-
         font-size:32px;
-
     }
 
+    .admission-section h2 {
+        font-size:24px;
+    }
+
+    .admission-card {
+        padding:20px;
+    }
+
+}
+
+@media(max-width:600px){
+    .admission-header h1 {
+        font-size:26px;
+    }
+
+    .admission-header p,
+    .admission-section p,
+    .admission-list {
+        font-size:15px;
+    }
+
+    .admission-contact {
+        padding:20px;
+    }
 }

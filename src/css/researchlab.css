@@ -103,7 +103,7 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 640px) {
   .research-container {
-    padding: 1.5rem 1rem;
+    padding: 1.25rem 0.9rem;
   }
 
   .research-page-header h1 {

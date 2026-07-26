@@ -10,6 +10,8 @@ export default function Layout() {
   // Hide sidebar on the home page
   const showSidebar = location.pathname !== "/";
 
+  const isHomePage = location.pathname === "/";
+
   return (
     <>
       <Header />
@@ -18,7 +20,13 @@ export default function Layout() {
         {showSidebar && <Sidebar />}
 
         <main className="main-content">
-          <Outlet />
+          {isHomePage ? (
+            <Outlet />
+          ) : (
+            <div className="page-shell">
+              <Outlet />
+            </div>
+          )}
         </main>
       </div>
 

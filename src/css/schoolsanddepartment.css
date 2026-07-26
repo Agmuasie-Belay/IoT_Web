@@ -254,6 +254,10 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
+  .sd-container {
+    padding: 1.25rem 0.9rem;
+  }
+
   .sd-header h1 {
     font-size: 2rem;
   }

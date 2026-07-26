@@ -254,6 +254,52 @@
   border-top: 1px solid var(--border-gray);
 }
 
+@media (max-width: 768px) {
+  .visit-page {
+    padding: 0;
+  }
+
+  .visit-hero {
+    height: 320px;
+  }
+
+  .visit-hero-overlay {
+    padding: 32px var(--page-padding) 24px;
+  }
+
+  .visit-hero-overlay h1 {
+    font-size: 32px;
+  }
+
+  .visit-hero-overlay p {
+    font-size: 18px;
+  }
+
+  .visit-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .visit-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .visit-container {
+    padding: 0 16px;
+  }
+
+  .visit-intro {
+    padding: 32px 0 24px;
+  }
+
+  .visit-info-card,
+  .visit-address {
+    padding: 20px;
+  }
+}
+
 .visit-contact h2 {
   font-size: 32px;
   font-weight: 700;

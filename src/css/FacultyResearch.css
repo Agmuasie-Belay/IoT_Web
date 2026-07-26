@@ -88,3 +88,46 @@
 .faculty-card h3 {
     color:#8c1515;
 }
+
+@media (max-width: 900px) {
+    .research-page {
+        padding: 0;
+    }
+
+    .research-hero h1 {
+        font-size: 36px;
+    }
+
+    .research-hero p {
+        font-size: 18px;
+    }
+
+    .research-grid,
+    .faculty-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .research-page {
+        padding: 28px 16px;
+    }
+
+    .research-hero h1 {
+        font-size: 28px;
+    }
+
+    .research-hero p {
+        font-size: 16px;
+    }
+
+    .research-grid,
+    .faculty-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .research-section h2,
+    .faculty-highlight h2 {
+        font-size: 24px;
+    }
+}
