@@ -111,10 +111,7 @@ const navigation = [
         title: "History",
         path: "/about/history",
         children:[
-         {title:"Milestones & Foundations",
-         path:"/about/history/milestones-foundations"
-         },
-         {title:"Past Directors",
+          {title:"Past Directors",
           path:"/about/history/past-directors"
          }         
         ]

@@ -3,8 +3,7 @@ import { Link } from "react-router-dom";
 import "../../css/schoolsanddepartment.css";
 
 // ---------- Data with realistic engineering schools ----------
-const departments = [
-  // School of Civil and Hydraulic Engineering
+const departments = [ 
   {
     id: 1,
     name: "Civil & Environmental Engineering",
@@ -25,8 +24,6 @@ const departments = [
     badge: "Water",
     school: "Civil and Hydraulic Engineering",
   },
-
-  // School of Electrical and Computer Engineering (3 departments)
   {
     id: 3,
     name: "Electrical Engineering",
@@ -47,18 +44,6 @@ const departments = [
     badge: "Hardware",
     school: "Electrical and Computer Engineering",
   },
-  {
-    id: 5,
-    name: "Electronics & Communication Engineering",
-    description: "Designing advanced electronic systems and communication networks for the connected world.",
-    icon: "fa-solid fa-satellite",
-    faculty: 28,
-    students: 260,
-    badge: "Connectivity",
-    school: "Electrical and Computer Engineering",
-  },
-
-  // School of Mechanical and Industrial Engineering
   {
     id: 6,
     name: "Mechanical Engineering",
@@ -92,30 +77,6 @@ const departments = [
     school: "Chemical and Bioengineering",
   },
   {
-    id: 9,
-    name: "Bioengineering",
-    description: "Converging engineering and life sciences to solve problems in medicine, biology, and environmental health.",
-    icon: "fa-solid fa-dna",
-    faculty: 38,
-    students: 410,
-    badge: "Interdisciplinary",
-    school: "Chemical and Bioengineering", // fixed typo
-  },
-
-  // School of Aerospace Engineering
-  {
-    id: 10,
-    name: "Aeronautics & Astronautics",
-    description: "Advancing air and space transportation through research in aerodynamics, propulsion, and autonomous systems.",
-    icon: "fa-solid fa-rocket",
-    faculty: 42,
-    students: 380,
-    badge: "Top 5",
-    school: "Aerospace Engineering",
-  },
-
-  // School of Materials Science and Engineering
-  {
     id: 11,
     name: "Materials Science & Engineering",
     description: "Discovering and designing advanced materials for energy, electronics, biomedicine, and manufacturing.",
@@ -124,21 +85,7 @@ const departments = [
     students: 270,
     badge: "Innovation",
     school: "Materials Science and Engineering",
-  },
-
-  // School of Engineering Management
-  {
-    id: 12,
-    name: "Management Science & Engineering",
-    description: "Bridging engineering, business, and public policy to optimize complex systems and organizations.",
-    icon: "fa-solid fa-chart-line",
-    faculty: 32,
-    students: 340,
-    badge: "Leadership",
-    school: "Engineering Management",
-  },
-
-  // Additional department – Biomedical Engineering (now properly placed)
+  },   
   {
     id: 13,
     name: "Biomedical Engineering",
@@ -149,8 +96,6 @@ const departments = [
     badge: "Medical",
     school: "Electrical and Computer Engineering", // or could be moved, but we keep here
   },
-
-  // Architecture – belongs to a combined school
   {
     id: 14,
     name: "Architecture",
@@ -162,8 +107,6 @@ const departments = [
     school: "Architecture, Civil and Hydraulic Engineering",
   },
 ];
-
-// ---------- Main Component ----------
 export default function SchoolsAndDepartments() {
   const [search, setSearch] = useState("");
   const [schoolFilter, setSchoolFilter] = useState("All");

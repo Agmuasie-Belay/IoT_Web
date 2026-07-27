@@ -29,15 +29,6 @@ const undergraduatePrograms = [
     accredited: true,
   },
   {
-    id: "computer-science",
-    name: "Computer Science",
-    description:
-      "Algorithms, software engineering, artificial intelligence, data science, and cybersecurity. Prepares students for technology innovation and digital transformation.",
-    duration: "4 years (BSc)",
-    degrees: ["Bachelor of Science", "Minor Available"],
-    accredited: false,
-  },
-  {
     id: "chemical-engineering",
     name: "Chemical Engineering",
     description:
@@ -79,14 +70,6 @@ const postgraduatePrograms = [
     name: "MSc in Mechanical Engineering",
     description:
       "Advanced thermodynamics, fluid mechanics, manufacturing processes, and mechanical design. Industry-oriented and research pathways.",
-    duration: "2 years",
-    entry: "BSc in related field",
-  },
-  {
-    id: "msc-computer",
-    name: "MSc in Computer Science",
-    description:
-      "Advanced algorithms, AI and machine learning, software architecture, data science, and cybersecurity. Prepares for academic and industry leadership.",
     duration: "2 years",
     entry: "BSc in related field",
   },

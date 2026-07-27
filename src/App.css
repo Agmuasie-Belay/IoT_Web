@@ -1,15 +1,14 @@
 /* =========================================
    GLOBAL STYLE
 ========================================= */
-
 :root {
-    --cardinal-red: #8C1515;
+    --cardinal-red: #8C1553;
     --dark-red: #820000;
     --gold: #B26F2D;
     --text-dark: #2E2D29;
     --text-light: #666;
-    --background: #FFF;
-    --white: #ffffff;
+    --background: #fff;
+    --white: #fff;
     --page-max-width: 1200px;
     --page-inline-padding: 100px;
 }
@@ -17,14 +16,12 @@
 * {
     box-sizing: border-box;
 }
-
 body {
     margin: 0;
     font-family: "Inter", "Segoe UI", Arial, sans-serif;
     background: var(--background);
     color: var(--text-dark);
 }
-
 .container {
     width: min(var(--page-max-width), calc(100% - 2 * var(--page-inline-padding)));
     margin-inline: auto;
@@ -49,11 +46,9 @@ body {
     color: var(--text-light);
     margin: 0;
 }
-
 .page-section {
     margin-bottom: 36px;
 }
-
 .page-section h2,
 .page-section h3 {
     color: var(--text-dark);

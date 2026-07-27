@@ -108,7 +108,6 @@
   transition: background 0.2s, border-color 0.2s;
   white-space: nowrap;
 }
-
 .reset-btn:hover {
   background: #e0e0e0;
   border-color: #b0b0b0;
@@ -127,7 +126,6 @@
   border-radius: 12px;
   padding: 1.8rem 1.5rem 1.5rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -168,20 +166,17 @@
   padding: 0.2rem 0.8rem;
   border-radius: 20px;
 }
-
 .card-icon {
   font-size: 2.4rem;
   color: #8b1e3f;
   margin-top: 1.5rem; /* space for badges */
   margin-bottom: 0.8rem;
 }
-
 .sd-card h3 {
   font-size: 1.3rem;
   font-weight: 500;
   margin: 0 0 0.5rem;
 }
-
 .dept-name-link {
   color: #1a1a1a;
   text-decoration: none;

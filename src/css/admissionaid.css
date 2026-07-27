@@ -1,26 +1,18 @@
-/* ==========================================
-   Admission & Aid Page
-   Stanford Inspired Academic Style
-========================================== */
-
-
 .admission-page {
-    max-width: 950px;
-    margin: 0 auto;
+    max-width: 900px;
+     margin: 50px;
+  
 }
-
-
 /* Page Header */
 
 .admission-header {
     border-bottom: 3px solid #8C1515;
+     margin-top:25px;
     padding-bottom: 25px;
-    margin-bottom: 40px;
+    margin-bottom: 20px;
 }
-
-
 .admission-header h1 {
-    color: #8C1515;
+    color: #003366;
     font-size: 40px;
     font-weight: 700;
     margin-bottom: 12px;
