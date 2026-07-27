@@ -5,17 +5,6 @@ export default function About() {
   return (
     <div className="about-page">
 
-      <div className="about-header">      
-
-        <p>
-          The Institute of Technology (IoT) at the University of Gondar
-          is a center of excellence dedicated to engineering education,
-          research, innovation, and technological advancement.
-        </p>
-
-      </div>
-
-
       <section className="about-section">
 
         <h2>Overview</h2>
