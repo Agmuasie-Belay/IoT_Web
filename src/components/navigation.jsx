@@ -66,7 +66,7 @@ const navigation = [
       },
       {
         title: "Publications",
-        path: "/faculty-research/publications"
+        path: "/faculty-research/publication-and-repository"
       }
     ]
   },
@@ -74,6 +74,7 @@ const navigation = [
 
   {
     title: "News & Events",
+    path: "/news-and-events",
     children: [
       {
         title: "News",
