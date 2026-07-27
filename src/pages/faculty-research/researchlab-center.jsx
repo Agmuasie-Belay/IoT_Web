@@ -48,7 +48,6 @@ export default function ResearchLabsAndCenters() {
           ))}
         </ul>
       </section>
-
       <section className="research-section">
         <h2 className="research-section-title">Centers</h2>
         <ul className="research-list">

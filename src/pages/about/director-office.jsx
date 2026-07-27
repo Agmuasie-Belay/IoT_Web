@@ -1,24 +1,26 @@
 import "../../css/director-office.css";
 import directorImage from "../../assets/img/profile/director.png";
+import academicImage from "../../assets/img/profile/animutai.png";
+import researchImage from "../../assets/img/profile/tewdros.JPG";
 
 const managementTeam = [
     {
-    id: "tadesse-alemu",
-    name: "Dr. Tadesse Alemu",
-    title: "Associate Director for Academic Affairs",
-    department: "Professor of Electrical Engineering",
-    bio: "Dr. Tadesse Alemu is the Associate Director for Academic Affairs at the Institute of Technology. He oversees curriculum development, academic standards, and student success initiatives. He leads accreditation processes and faculty development programs across all departments. His research focuses on power systems and renewable energy integration in developing economies.",
-    image: directorImage,
+    id: "animut-gizat",
+    name: "Ato Animut Gizat",
+    title: "Vice Director for Academic Affairs",
+    department: "Lecturer of Civil Engineering",
+    bio: "Ato Animut Gizat is the Vice Director for Academic Affairs at the Institute of Technology. He oversees curriculum development, academic standards, and student success initiatives. He leads accreditation processes and faculty development programs across all departments. His research focuses on power systems and renewable energy integration in developing economies.",
+    image: academicImage,
     link: "/staff/tadesse-alemu",
   },
   {
-    id: "hirut-bekele",
-    name: "Dr. Hirut Bekele",
-    title: "Associate Director for Research & Innovation",
-    department: "Professor of Computer Science",
-    bio: "Dr. Hirut Bekele serves as the Associate Director for Research & Innovation. She drives research excellence, innovation ecosystems, and technology transfer at the Institute. She builds partnerships with industry, government, and international research institutions. Her work in artificial intelligence and data science has been published in leading international journals.",
-    image: directorImage,
-    link: "/staff/hirut-bekele",
+    id: "tewodros-nigatu",
+    name: "Dr. Tewodros Nigatu",
+    title: "Vice Director for Research & Innovation",
+    department: "Professor of Chemical Engineering",
+    bio: "Dr. Tewodros Nigatu serves as the Vice Director for Research & Innovation. She drives research excellence, innovation ecosystems, and technology transfer at the Institute. She builds partnerships with industry, government, and international research institutions. Her work in artificial intelligence and data science has been published in leading international journals.",
+    image: researchImage,
+    link: "/staff/tewodros-nigatu",
   },
   {
     id: "kebede-desta",
