@@ -29,8 +29,7 @@
   display: block;
   padding: 5px 10px;
   color: var(--cardinal-red);
-  text-decoration: none;
-  border-radius: 4px;
+  text-decoration: none; 
   font-size: 18px;
   font-weight: 500;
 }

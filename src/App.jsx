@@ -16,6 +16,7 @@ import FacultyResearch from "./pages/FacultyResearch";
 import FacultyDirectory from "./pages/faculty-research/faculty-directory";
 import SchoolsDepartment from "./pages/faculty-research/schools-department";
 import ResearchLab from "./pages/faculty-research/researchlab-center";
+import ResearchProject from "./pages/faculty-research/research-projects";
 function App() {
   return (
     <BrowserRouter>
@@ -37,6 +38,7 @@ function App() {
           <Route path="faculty-research/faculty" element={<FacultyDirectory/>}/>
           <Route path="faculty-research/school-departments" element={<SchoolsDepartment/>}/>
           <Route path="faculty-research/researchlabs-centers" element={<ResearchLab/>}/>
+          <Route path="faculty-research/projects" element={<ResearchProject/>}/>
           
         </Route>
 

@@ -61,6 +61,10 @@ const navigation = [
         path: "/faculty-research/researchlabs-centers"
       },
       {
+        title: "Research Projects",
+        path: "/faculty-research/projects"
+      },
+      {
         title: "Publications",
         path: "/faculty-research/publications"
       }

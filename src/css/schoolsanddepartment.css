@@ -132,8 +132,7 @@
   border: 1px solid #f0ece8;
 }
 
-.sd-card:hover {
-  transform: translateY(-6px);
+.sd-card:hover {  
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
 }
 
@@ -198,8 +197,7 @@
   color: #aaa;
 }
 
-.dept-name-link:hover .link-arrow {
-  transform: translate(2px, -2px);
+.dept-name-link:hover .link-arrow { 
   color: #8b1e3f;
 }
 
