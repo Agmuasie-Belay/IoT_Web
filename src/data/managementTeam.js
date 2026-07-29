@@ -1,3 +1,7 @@
+import directorImage from "../assets/img/profile/director.png";
+import academicImage from "../assets/img/profile/animutai.png";
+import researchImage from "../assets/img/profile/tewdros.JPG";
+
 export const managementTeam = [
     {
     id: "animut-gizat",
