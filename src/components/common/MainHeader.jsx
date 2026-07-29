@@ -1,5 +1,5 @@
 import { useState } from "react";
-import logo from "../assets/logo.png";
+import logo from "../../assets/logo.png";
 import { Search } from "lucide-react";
 import navigation from "./navigation";
 import MegaMenu from "./MegaMenu";
