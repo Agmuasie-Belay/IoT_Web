@@ -1,10 +1,7 @@
 import "../../css/director-office.css";
-import directorImage from "../../assets/img/profile/director.png";
-import academicImage from "../../assets/img/profile/animutai.png";
-import researchImage from "../../assets/img/profile/tewdros.JPG";
 
 import { managementTeam } from "../../data/managementTeam";
-
+import directorImage from "../../assets/img/profile/director.png"
 export default function DirectorOffice() {
   return (
     <div className="office-page">

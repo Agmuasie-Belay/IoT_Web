@@ -1,7 +1,6 @@
-import Header from "../components/common/header";
-import Sidebar from "../components/common/sidebar";
-import Footer from "../components/common/footer";
-import "../css/layout.css";
+import Header from "../components/common/Header";
+import Sidebar from "../components/common/Sidebar";
+import Footer from "../components/common/Footer";
 import { Outlet, useLocation } from "react-router-dom";
 
 export default function Layout() {
@@ -16,18 +15,24 @@ export default function Layout() {
     <>
       <Header />
 
-      <div className="layout">
-        {showSidebar && <Sidebar />}
-
-        <main className="main-content">
-          {isHomePage ? (
+      <div className="max-w-7xl mx-auto ">
+        {isHomePage ? (
+          <main>
             <Outlet />
-          ) : (
-            <div className="page-shell">
-              <Outlet />
-            </div>
-          )}
-        </main>
+          </main>
+        ) : (
+          <div className="flex flex-col lg:flex-row items-start">
+            <aside className="w-full lg:w-72 lg:sticky shrink-0">
+              <Sidebar />
+            </aside>
+
+            <main className="flex-1 min-w-0">
+              <div className=" border-gray-200 bg-white shadow-sm">
+                <Outlet />
+              </div>
+            </main>
+          </div>
+        )}
       </div>
 
       <Footer />

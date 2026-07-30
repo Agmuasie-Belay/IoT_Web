@@ -1,4 +1,4 @@
-// import { children } from "react";
+import { children } from "react";
 const navigation = [
 
   {
@@ -100,24 +100,34 @@ const navigation = [
     path:"/about",
     children: [
       {
-        title: "Director",
-        path: "/about/director"
+        title: "Institute Overview",
+        path: "/about/institute-overview"
+      },
+      {
+        title: "Vision, Mission & Core Values",
+        path: "/about/vision-mission"
+      },
+      {
+        title: "Director's Profile",
+        path: "/about/director-profile"
       },
       {
         title: "Director's Office",
         path: "/about/director-office"
       },
       {
-        title: "Visit",
-        path: "/about/visit"
+        title: "Visit the Institute",
+        path: "/about/visit-the-institute"
       },
       {
-        title: "History",
-        path: "/about/history",
+        title: "History of the Institute",
+        path: "/about/history-of-the-institute",
         children:[
           {title:"Past Directors",
-          path:"/about/history/past-directors"
-         }         
+          path:"/about/history-of-the-institute/past-directors"
+         } ,
+         {title:"Major Milestones",
+         path:"/about/history-of-the-institute/milestones"}
         ]
       }
     ]

@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from "react-router-dom";
-import navigation from "./navigation";
+import navigation from "../../data/navigation";
 
 export default function Sidebar() {
   const location = useLocation();
@@ -16,11 +16,11 @@ export default function Sidebar() {
 
   return (
     <aside
-      className="w-full lg:w-72 shrink-0 rounded-lg border border-gray-200 bg-white p-6 shadow-sm h-fit"
-    >
+      className="<aside hidden lg:block lg:w-72 shrink-0 border border-gray-200 bg-white p-6"
+> 
       {/* Section Title */}
 
-      <h3 className="mb-5 border-b pb-4 text-xl font-semibold text-red-800">
+      <h3 className="mb-5 border-b pb-4 text-xl font-semibold text-blue-800">
         {currentSection.title}
       </h3>
 
@@ -42,8 +42,8 @@ function SidebarItem({ item }) {
           `group block rounded-md px-4 py-2.5 text-[16px] font-medium transition-all duration-200
           ${
             isActive
-              ? `border-l-4 border-red-800 bg-red-50 text-red-900`
-              : `text-gray-700 hover:bg-gray-50 hover:text-red-800`
+              ? `border-l-4 border-blue-800 bg-blue-50 text-blue-900`
+              : `text-gray-700 hover:bg-gray-50 hover:text-blue-800`
           }
 
           `
@@ -62,8 +62,8 @@ function SidebarItem({ item }) {
                   `block rounded-md px-3 py-2 text-sm transition-colors
                   ${
                     isActive
-                      ? `bg-red-50 font-semibold text-red-800`
-                      : `text-gray-600 hover:text-red-800 hover:bg-gray-50`
+                      ? `bg-blue-50 font-semibold text-blue-800`
+                      : `text-gray-600 hover:text-blue-800 hover:bg-gray-50`
                   }
 
                   `
