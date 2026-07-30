@@ -2,27 +2,50 @@ import { NavLink } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 
 export default function MegaMenu({ item, onNavigate }) {
+
   const hasChildren = item.children && item.children.length > 0;
 
   return (
-    <div className="menu-item">
+
+    <div className="relative group">
+
       {item.path ? (
+
         <NavLink
           to={item.path}
-          className={({ isActive }) =>
-            isActive ? "menu-link active" : "menu-link"
-          }
           onClick={onNavigate}
+          className={({ isActive }) =>
+            isActive
+              ? "flex items-center gap-1 px-4 py-3 text-sm font-medium text-red-800 border-b-2 border-red-800 transition-colors duration-200"
+              : "flex items-center gap-1 px-4 py-3 text-sm font-medium text-gray-700 hover:text-red-800 hover:bg-gray-50 transition-colors duration-200"
+          }
         >
           {item.title}
         </NavLink>
+
+
       ) : (
-        <button className="menu-link menu-button" type="button" onClick={onNavigate}>
+
+        <button
+          type="button"
+          onClick={onNavigate}
+          className="flex items-center gap-1.5 px-4 py-3 text-sm font-medium text-gray-700 hover:text-red-800 hover:bg-gray-50 rounded-md transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-700 focus:ring-offset-2"
+        >
+
           {item.title}
 
-          {hasChildren && <ChevronDown size={15} className="menu-icon" />}
+          {hasChildren && (
+            <ChevronDown
+              size={16}
+              className="transition-transform duration-200 group-hover:rotate-180"
+            />
+          )}
+
         </button>
+
       )}
+
     </div>
+
   );
 }
