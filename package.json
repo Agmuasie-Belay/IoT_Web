@@ -11,7 +11,10 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
+<<<<<<< HEAD
     "install": "^0.13.0",
+=======
+>>>>>>> 0e208a32a785637c604ae1a8fce29663e3f22f64
     "lucide-react": "^1.25.0",
     "npm": "^12.0.2",
     "react": "^19.2.7",
