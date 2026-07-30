@@ -1,12 +1,12 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Layout from "./layouts/layout";
+import Layout from "./layouts/Layout";
 import Home from "./pages/home";
 import Tuition from "./components/admissions_and_aid/tuition";
 import Scholarship from "./components/admissions_and_aid/scholarship";
 import AdmissionAid from "./pages/admission-aid";
 import StudentAcademics from "./pages/student-academics";
 import AcademicPrograms from "./components/students_and_academics/academic-programs";
-import About from "./pages/About";
+import About from "./pages/about";
 import Director from "./components/about/director";
 import DirectorOffice from "./components/about/director-office";
 import Visit from "./components/about/visit";

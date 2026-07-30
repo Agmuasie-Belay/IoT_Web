@@ -1,15 +1,13 @@
 /* =====================================
-   Google Fonts
+   ALL @import MUST BE AT THE TOP
 ===================================== */
-
 @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
-
+@import "tailwindcss";
 
 
 /* =====================================
    Global Reset
 ===================================== */
-
 * {
     margin: 0;
     padding: 0;
