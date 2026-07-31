@@ -18,18 +18,6 @@ export default function AboutHero() {
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 py-28">
 
-        {/* Breadcrumb */}
-
-        {/* <nav className="flex items-center text-sm text-blue-100 mb-8">
-          <span>Home</span>
-
-          <ChevronRight size={16} className="mx-2" />
-
-          <span className="font-medium text-yellow-300">
-            About
-          </span>
-        </nav> */}
-
         {/* Heading */}
 
         <div className="max-w-3xl">
