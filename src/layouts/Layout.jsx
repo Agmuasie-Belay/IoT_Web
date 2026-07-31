@@ -1,7 +1,10 @@
 import Header from "../components/common/Header";
 import Sidebar from "../components/common/Sidebar";
 import Footer from "../components/common/Footer";
+
 import { Outlet, useLocation } from "react-router-dom";
+
+import Breadcrumb from "../components/common/Breadcrumb";
 
 export default function Layout() {
   const location = useLocation();
@@ -14,7 +17,7 @@ export default function Layout() {
   return (
     <>
       <Header />
-
+      
       <div className="max-w-7xl mx-auto ">
         {isHomePage ? (
           <main>
@@ -28,6 +31,7 @@ export default function Layout() {
 
             <main className="flex-1 min-w-0">
               <div className=" border-gray-200 bg-white shadow-sm">
+                <Breadcrumb />
                 <Outlet />
               </div>
             </main>
