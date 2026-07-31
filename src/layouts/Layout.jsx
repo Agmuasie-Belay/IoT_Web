@@ -1,6 +1,6 @@
-import Header from "../components/common/Header";
-import Sidebar from "../components/common/Sidebar";
-import Footer from "../components/common/Footer";
+import Header from "../components/common/header";
+import Sidebar from "../components/common/sidebar";
+import Footer from "../components/common/footer";
 import { Outlet, useLocation } from "react-router-dom";
 
 export default function Layout() {
