@@ -16,8 +16,8 @@ export default function MegaMenu({ item, onNavigate }) {
           onClick={onNavigate}
           className={({ isActive }) =>
             isActive
-              ? "flex items-center gap-1 px-4 py-3 text-sm font-medium text-blue-800 border-b-2 border-blue-800 transition-colors duration-200"
-              : "flex items-center gap-1 px-4 py-3 text-sm font-medium text-gray-700 hover:text-blue-800 hover:bg-gray-50 transition-colors duration-200"
+              ? "flex items-center gap-1 px-4 py-3 text-lg font-medium text-blue-800 border-b-2 border-blue-800 transition-colors duration-200"
+              : "flex items-center gap-1 px-4 py-3 text-lg font-medium text-gray-700 hover:text-blue-800 hover:bg-gray-50 transition-colors duration-200"
           }
         >
           {item.title}
@@ -29,7 +29,7 @@ export default function MegaMenu({ item, onNavigate }) {
         <button
           type="button"
           onClick={onNavigate}
-          className="flex items-center gap-1.5 px-4 py-3 text-sm font-medium text-gray-700 hover:text-blue-800 hover:bg-gray-50 rounded-md transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-700 focus:ring-offset-2"
+          className="flex items-center gap-1.5 px-4 py-3 text-lg font-medium text-gray-700 hover:text-blue-800 hover:bg-gray-50 rounded-md transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-700 focus:ring-offset-2"
         >
 
           {item.title}
