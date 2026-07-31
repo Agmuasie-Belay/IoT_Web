@@ -13,7 +13,7 @@ import PastDirectors from "../components/about/PastDirectors";
 const aboutRoutes = (
   <Route path="/about">
     <Route index element={<About />} />
-    <Route path="/institute-overview" element={<InstituteOverview />} />
+    <Route path="institute-overview" element={<InstituteOverview />} />
     <Route path="vision-mission" element={<VisionMission />} />
     <Route path="director-profile" element={<DirectorSection />} />
     <Route path="director-office" element={<DirectorOffice />} />

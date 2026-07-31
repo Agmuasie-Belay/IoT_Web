@@ -34,7 +34,7 @@ export default function InstituteOverview() {
         {/* Section Header */}
         {/* Breadcrumb */}
 
-        <nav className="flex items-center text-sm text-gray-500 mb-8">
+        {/* <nav className="flex items-center text-sm text-gray-500 mb-8">
           <span>Home</span>
 
           <ChevronRight size={16} className="mx-2" />
@@ -43,7 +43,7 @@ export default function InstituteOverview() {
           <ChevronRight size={16} className="mx-2" />
 
           <span className="font-medium text-blue-500">Institure Overview</span>
-        </nav>
+        </nav> */}
         <div className="max-w-3xl mb-16">
           <span className="text-sm font-semibold uppercase tracking-[0.25em] text-yellow-500">
             About the Institute

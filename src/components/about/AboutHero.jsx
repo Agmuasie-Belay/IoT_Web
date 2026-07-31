@@ -20,7 +20,7 @@ export default function AboutHero() {
 
         {/* Breadcrumb */}
 
-        <nav className="flex items-center text-sm text-blue-100 mb-8">
+        {/* <nav className="flex items-center text-sm text-blue-100 mb-8">
           <span>Home</span>
 
           <ChevronRight size={16} className="mx-2" />
@@ -28,7 +28,7 @@ export default function AboutHero() {
           <span className="font-medium text-yellow-300">
             About
           </span>
-        </nav>
+        </nav> */}
 
         {/* Heading */}
 
