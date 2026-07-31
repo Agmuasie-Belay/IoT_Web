@@ -9,7 +9,7 @@ import admissionRoutes from "./admissionRoutes";
 import academicRoutes from "./academicRoutes";
 import researchRoutes from "./researchRoutes";
 import commonRoutes from "./commonRoutes";
-
+import contactRoutes from "./contactRoutes"; 
 
 export default function AppRoutes(){
 
@@ -34,7 +34,7 @@ export default function AppRoutes(){
         {researchRoutes}
 
         {commonRoutes}
-
+        {contactRoutes} 
 
       </Route>
 

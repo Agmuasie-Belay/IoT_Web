@@ -1,7 +1,13 @@
+<<<<<<< HEAD
 import Header from "../components/common/Header";
 import Sidebar from "../components/common/Sidebar";
 import Footer from "../components/common/Footer";
 
+=======
+import Header from "../components/common/header";
+import Sidebar from "../components/common/sidebar";
+import Footer from "../components/common/footer";
+>>>>>>> 5ef2653651befd3b488abbf06e10929f77bef33b
 import { Outlet, useLocation } from "react-router-dom";
 
 import Breadcrumb from "../components/common/Breadcrumb";
