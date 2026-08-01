@@ -35,6 +35,16 @@ const facultyData = [
     image: dawitPhoto,
     biography: "Biography of Dr. Dawit Alemu.",
   },
+   {
+    id: 4,
+    name: "Dr. Melese Ababay",
+    position: "Assistant Professor",
+    department: "Civil Engineering",
+    email: "dawit@university.edu",
+    phone: "+251911112233",
+    image: dawitPhoto,
+    biography: "Biography of Dr. Dawit Alemu.",
+  },
 ];
 
 export default facultyData;
