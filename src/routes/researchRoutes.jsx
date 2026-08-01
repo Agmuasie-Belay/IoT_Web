@@ -7,55 +7,56 @@ import SchoolsDepartment from "../components/faculty_and_research/schools-depart
 import ResearchLab from "../components/faculty_and_research/researchlab-center";
 import ResearchProject from "../components/faculty_and_research/research-projects";
 import Publications from "../components/faculty_and_research/publication-and-repository";
-//import KinduProfile from "../components/faculty_and_research/faculty-profile/kinduprofile";
-import KinduProfile from "../components/faculty_and_research/faculty-profile/kindu-profile";
+
+import FacultyProfile from "../components/faculty_and_research/faculty-profile/facultyprofile";
 
 
 const researchRoutes = (
+  <>
 
-<>
-
-<Route
- path="faculty-research"
- element={<FacultyResearch />}
-/>
-
-
-<Route
- path="faculty-research/faculty"
- element={<FacultyDirectory />}
-/>
+    <Route
+      path="faculty-research"
+      element={<FacultyResearch />}
+    />
 
 
-<Route
- path="faculty-research/school-departments"
- element={<SchoolsDepartment />}
-/>
+    <Route
+      path="faculty-research/faculty"
+      element={<FacultyDirectory />}
+    />
 
 
-<Route
- path="faculty-research/researchlabs-centers"
- element={<ResearchLab />}
-/>
+    <Route
+      path="faculty-research/school-departments"
+      element={<SchoolsDepartment />}
+    />
 
 
-<Route
- path="faculty-research/projects"
- element={<ResearchProject />}
-/>
-<Route
-  path="faculty/:id"
-  element={<KinduProfile />}
-/>
-
-<Route
- path="faculty-research/publication-and-repository"
- element={<Publications />}
-/>
+    <Route
+      path="faculty-research/researchlabs-centers"
+      element={<ResearchLab />}
+    />
 
 
-</>
+    <Route
+      path="faculty-research/projects"
+      element={<ResearchProject />}
+    />
 
+
+    {/* Dynamic faculty profile */}
+    <Route
+      path="faculty-research/faculty/:id"
+      element={<FacultyProfile />}
+    />
+
+
+    <Route
+      path="faculty-research/publication-and-repository"
+      element={<Publications />}
+    />
+
+  </>
 );
 
 
