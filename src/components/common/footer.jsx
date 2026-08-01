@@ -141,7 +141,7 @@ export default function Footer() {
                 className="text-[#B26F2D] shrink-0"
               />
               <span>
-                Fasil Campus, University of Gondar,Ethiopia,\n P.O.Box 196, Gondar, Ethiopia
+                Fasil Campus, University of Gondar,<br/> Gondar, Ethiopia,<br/> P.O.Box 196, Gondar, Ethiopia
               </span>
             </li>
 

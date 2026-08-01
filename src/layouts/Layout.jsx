@@ -17,13 +17,13 @@ export default function Layout() {
   return (
     <>
       <Header />
-      
-      <div className="max-w-7xl mx-auto ">
-        {isHomePage ? (
-          <main>
-            <Outlet />
-          </main>
-        ) : (
+
+      {isHomePage ? (
+        <main>
+          <Outlet />
+        </main>
+      ) : (
+        <div className="max-w-7xl mx-auto ">
           <div className="flex flex-col lg:flex-row items-start">
             <aside className="w-full lg:w-72 lg:sticky shrink-0">
               <Sidebar />
@@ -36,8 +36,8 @@ export default function Layout() {
               </div>
             </main>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <Footer />
     </>
