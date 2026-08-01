@@ -1,34 +1,37 @@
-import facultyPhoto from "../../../assets/img/profile/kindu.png";
+import facultyPhoto from "../../../assets/img/profile/director.png";
 
 export default function FacultyProfile() {
   const faculty = {
-    name: "Dr. Jane Smith",
-    designation: "Senior Lecturer",
-    department: "Department of Computer Science",
+    name: "Dr. Abebe Worku",
+    designation: "Scientific Director",
+    department: "Department of Civil Engineering",
 
     qualifications: [
-      "Ph.D. in Computer Science",
-      "M.Sc. in Software Engineering",
-      "B.Sc. in Computer Science",
+      "Ph.D. in Civil Engineering",
+      "M.Sc. in Geotechnical engineering",
+      "B.Sc. in Civil Engineering",
     ],
 
     researchInterests: [
-      "Artificial Intelligence",
-      "Machine Learning",
-      "Internet of Things",
-      "Cyber Security",
+      "unsaturated soil mechanics",
+      "soil improvement techniques",
+      "laboratory and field soil tests",
+      "reinforced soils",
+      "numerical modelling in geotechnical engineering",
     ],
 
     contact: {
       email: "janesmith@university.edu",
-      phone: "+94 71 123 4567",
+      phone: "+251911707979",
       office: "Room 302, Faculty of Computing",
     },
 
     publications: [
-      "AI for Smart Cities (2024)",
-      "Deep Learning Applications (2023)",
-      "IoT Security Framework (2022)",
+      "Soil–water characteristic curve of a cement-improved clay from replicate suction measurements (2026)",
+      "Numerical Modelling of Bamboo Geogrid Reinforced Fly Ash Walls under Applied Uniform Loads (2021)",
+      "Feasibility of Fly Ash as a Backfill Material and Bamboo Geogrid as a Reinforcement (2018)",
+      "Model Studies on Bamboo-Geogrid Reinforced Fly Ash Walls under Uniformly Distributed Load (2018)",
+      "Behaviour of Bamboo–Geogrid Reinforced Fly Ash Wall Under Applied Strip Load (2017)",
     ],
 
     projects: [
