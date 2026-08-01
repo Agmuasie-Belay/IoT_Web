@@ -23,7 +23,7 @@ export default function FacultyProfile() {
     contact: {
       email: "amekonnen071@gmail.com",
       phone: "+251911707979",
-      office: "Room 302, Faculty of Computing",
+      office: "Third floor, Scientific Director Office",
     },
 
     publications: [

@@ -7,7 +7,8 @@ import SchoolsDepartment from "../components/faculty_and_research/schools-depart
 import ResearchLab from "../components/faculty_and_research/researchlab-center";
 import ResearchProject from "../components/faculty_and_research/research-projects";
 import Publications from "../components/faculty_and_research/publication-and-repository";
-import KinduProfile from "../components/faculty_and_research/faculty-profile/kinduprofile";
+//import KinduProfile from "../components/faculty_and_research/faculty-profile/kinduprofile";
+import KinduProfile from "../components/faculty_and_research/faculty-profile/kindu-profile";
 
 
 const researchRoutes = (
@@ -43,7 +44,7 @@ const researchRoutes = (
  element={<ResearchProject />}
 />
 <Route
-  path="faculty/kindu"
+  path="faculty/:id"
   element={<KinduProfile />}
 />
 

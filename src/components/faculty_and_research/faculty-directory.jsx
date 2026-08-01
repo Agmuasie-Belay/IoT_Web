@@ -1,17 +1,19 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 // If you use React Router, uncomment the next line:
 // import { Link } from "react-router-dom";
 import "../../css/FacultyDirectory.css";
+import facultyPhoto from "../../assets/img/profile/kindu1.jpg";
 
 const facultyMembers = [
   {
     id: 1,
-    name: "Dr. Samuel Bekele",
-    position: "Professor",
-    department: "Computer Engineering",
-    email: "samuel@university.edu",
-    phone: "+251 911 123456",
-    image: "/images/faculty1.jpg",
+    name: "Mr. Kindu Tigabu",
+    position: "MSc",
+    department: "Electrical and Computer Engineering",
+    email: "kindutigabu09@gmail.com",
+    phone: "+251 905 151613",
+    image: facultyPhoto,
   },
   {
     id: 2,
@@ -178,13 +180,13 @@ export default function FacultyDirectory() {
               </div>
               <div className="card-content">
                 <h2>
-                  <a
-                    href={`/faculty/${faculty.id}`}
+                  <Link
+                    to={`/faculty/${faculty.id}`}
                     className="profile-link"
                   >
                     {faculty.name}
                     <span className="link-arrow">↗</span>
-                  </a>
+                  </Link>
                 </h2>
                 <span className="position">
                   {faculty.position} of {faculty.department}
