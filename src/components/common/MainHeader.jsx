@@ -61,7 +61,7 @@ export default function Header() {
           {/* Mobile Toggle */}
 
           <button
-            className="lg:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-700 transition-colors duration-200"
+            className="lg:hidden p-2 rounded-md text-blue-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-700 transition-colors duration-200"
             type="button"
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
@@ -69,12 +69,12 @@ export default function Header() {
           >
             {menuOpen ? (
               <>
-                <X size={28} className="text-gray-700" />
+                <X size={28} className="text-blue-900 hover:cursor-pointer" />
                 <span>Close</span>
               </>
             ) : (
               <>
-                <Menu size={28} className="text-gray-700" />
+                <Menu size={32} className="text-blue-900 hover:cursor-pointer" />
                 <span>Menu</span>
               </>
             )}
