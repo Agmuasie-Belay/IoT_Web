@@ -4,13 +4,13 @@ import Breadcrumb from "./components/common/Breadcrumb";
 
 
 function App() {
-
   return (
-    <BrowserRouter>
-      <AppRoutes />
-    </BrowserRouter>
+    <div className="font-sans antialiased selection:bg-[#0F4C81] selection:text-white">
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </div>
   );
-
 }
 
 export default App;

@@ -4,11 +4,11 @@ import Layout from "../layouts/Layout";
 
 import Home from "../pages/home";
 
-import aboutRoutes from "./AboutRoutes";
-import admissionRoutes from "./AdmissionRoutes";
-import academicRoutes from "./AcademicRoutes";
-import researchRoutes from "./ResearchRoutes";
-import commonRoutes from "./CommonRoutes";
+import aboutRoutes from "./aboutRoutes";
+import admissionRoutes from "./admissionRoutes";
+import academicRoutes from "./academicRoutes";
+import researchRoutes from "./researchRoutes";
+import commonRoutes from "./commonRoutes";
 import contactRoutes from "./contactRoutes"
 
 export default function AppRoutes() {
