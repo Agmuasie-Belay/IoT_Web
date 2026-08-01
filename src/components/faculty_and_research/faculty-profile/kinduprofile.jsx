@@ -21,7 +21,7 @@ export default function FacultyProfile() {
     ],
 
     contact: {
-      email: "janesmith@university.edu",
+      email: "amekonnen071@gmail.com",
       phone: "+251911707979",
       office: "Room 302, Faculty of Computing",
     },
