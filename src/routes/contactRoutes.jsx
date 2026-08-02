@@ -1,8 +1,8 @@
 import { Route } from "react-router-dom";
-import ContactPage from "../pages/ContactPage";
+import Contact from "../pages/Contact";
 
 const contactRoutes = (
-  <Route path="contact" element={<ContactPage />} />
+  <Route path="contact" element={<Contact />} />
 );
 
 export default contactRoutes;
