@@ -5,17 +5,17 @@ const undergraduatePrograms = [
     description:
       "Design and development of medical devices, diagnostic tools, and therapeutic systems. Focus on the intersection of engineering principles and biological sciences.",
     durations: { regular: "5 years", extension: "6 years" },
-    degrees: ["Bachelor of Science", "Minor Available"],
-    accredited: true,
+    degrees: ["Bachelor of Science"],
+    accredited: false,
   },
    {
     id: "architecture",
-    name: "Architecture",
+    name: "Architecture and Urban Planning",
     description:
       "Design and planning of buildings and urban spaces. Focus on aesthetics, functionality, and sustainability.",
     durations: { regular: "5 years", extension: "6 years" },
-    degrees: ["Bachelor of Science", "Minor Available"],
-    accredited: true,
+    degrees: ["Bachelor of Science"],
+    accredited: false,
   },
   {
     id: "civil-engineering",
@@ -23,7 +23,7 @@ const undergraduatePrograms = [
     description:
       "Design, construction and management of sustainable buildings and infrastructure. Covers structural analysis, geotechnical engineering, transportation systems, and water resources.",
     durations: { regular: "5 years", extension: "6 years" },
-    degrees: ["Bachelor of Science", "Minor Available"],
+    degrees: ["Bachelor of Science"],
     accredited: true,
   },
   {
@@ -32,7 +32,7 @@ const undergraduatePrograms = [
     description:
       "Power systems, electronics, telecommunications, control systems, and signal processing with applications in renewable energy and rural electrification.",
     durations: { regular: "5 years", extension: "6 years" },
-    degrees: ["Bachelor of Science", "Minor Available"],
+    degrees: ["Bachelor of Science"],
     accredited: false,
   },
   {
@@ -41,7 +41,7 @@ const undergraduatePrograms = [
     description:
       "Thermodynamics, fluid mechanics, materials science, manufacturing, and machine design with focus on industrial development and automation.",
     durations: { regular: "5 years", extension: "6 years" },
-    degrees: ["Bachelor of Science", "Minor Available"],
+    degrees: ["Bachelor of Science"],
     accredited: true,
   },
   {
@@ -50,7 +50,7 @@ const undergraduatePrograms = [
     description:
       "Process design, reaction engineering, materials processing, and environmental applications with relevance to Ethiopia's industrial sector.",
     durations: { regular: "5 years", extension: "6 years" },
-    degrees: ["Bachelor of Science", "Minor Available"],
+    degrees: ["Bachelor of Science"],
     accredited: false,
   },
   {
@@ -59,7 +59,7 @@ const undergraduatePrograms = [
     description:
       "Solutions to environmental problems impacting water quality, sanitation, and sustainable resource management in Ethiopia and the Horn of Africa.",
     durations: { regular: "5 years", extension: "6 years" },
-    degrees: ["Bachelor of Science", "Minor Available"],
+    degrees: ["Bachelor of Science"],
     accredited: false,
   },
 ];
@@ -116,11 +116,11 @@ const postgraduatePrograms = [
 ];
 
 const quickLinks = [
-  { label: "Undergraduate Admission", href: "/admission/undergraduate" },
-  { label: "Postgraduate Admission", href: "/admission/postgraduate" },
+  { label: "Undergraduate Admission", href: "/admission-aid/undergraduate" },
+  { label: "Postgraduate Admission", href: "/admission-aid/postgraduate" },
   { label: "Academic Calendar", href: "/academic-calendar" },
   { label: "Student Handbook", href: "/handbook" },
-  { label: "All Programs", href: "/programs" },
+  { label: "All Programs", href: "/student-academics/academic-programs" },
 ];
 
 export default function AcademicPrograms() {
@@ -216,7 +216,7 @@ export default function AcademicPrograms() {
           <h2 className="text-3xl font-bold text-[#0F4C81] mb-8 pb-3 border-b-2 border-[#FDB813]/40">
             Postgraduate Programs
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
             {postgraduatePrograms.map((program) => (
               <div
                 key={program.id}
@@ -241,7 +241,7 @@ export default function AcademicPrograms() {
 
                 <div className="mt-6 pt-4 border-t border-[#0F4C81]/10 text-xs text-[#52708A] space-y-1">
                   {program.durations ? (
-                    <div className="flex flex-wrap gap-x-4 gap-y-1">
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 w-full bg-[#0F4C81]/5 px-3 py-2 rounded-md">
                       <span>
                         Regular: <span className="font-semibold text-[#17324D]">{program.durations.regular}</span>
                       </span>
@@ -251,12 +251,9 @@ export default function AcademicPrograms() {
                     </div>
                   ) : (
                     <div>
-                      Duration: <span className="font-semibold text-[#17324D]">{program.duration}</span>
+                      Duration: <span className="font-bold text-[#17324D]">{program.duration}</span>
                     </div>
-                  )}
-                  <div>
-                    Entry: <span className="font-semibold text-[#17324D]">{program.entry}</span>
-                  </div>
+                  )}                 
                 </div>
               </div>
             ))}

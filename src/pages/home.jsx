@@ -16,9 +16,9 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
 
 const news = [
-  { title: "Institute Launches AI and Robotics Laboratory", date: "July 15, 2026" },
-  { title: "Applications Open for Postgraduate Programs", date: "July 10, 2026" },
-  { title: "University of Gondar Hosts IEEE Workshop", date: "July 5, 2026" },
+  { title: "Institute Launches AI and Robotics Laboratory", date: "July 15, 2026", link: "/news-and-events/digital-transformation" },
+  { title: "Applications Open for Postgraduate Programs", date: "July 10, 2026", link: "/news-and-events/digital-transformation" },
+  { title: "University of Gondar Hosts IEEE Workshop", date: "July 5, 2026", link: "/news-and-events/digital-transformation" },
 ];
 
 const events = [
@@ -249,10 +249,14 @@ export default function Home() {
               Latest News
             </h3>
             {news.map((item, index) => (
-              <div key={index} className={`py-[15px] ${index < news.length - 1 ? 'border-b border-[#eee]' : ''}`}>
+              <Link
+                key={index}
+                to={item.link || "/news-and-events/digital-transformation"}
+                className={`block py-[15px] ${index < news.length - 1 ? 'border-b border-[#eee]' : ''}`}
+              >
                 <h4 className="font-semibold text-[#0F4C81] mb-[6px]">{item.title}</h4>
                 <small className="text-[#52708A]">{item.date}</small>
-              </div>
+              </Link>
             ))}
           </div>
 

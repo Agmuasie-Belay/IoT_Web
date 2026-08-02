@@ -8,11 +8,14 @@ import Breadcrumb from "../components/common/Breadcrumb";
 
 export default function Layout() {
   const location = useLocation();
+  const isNewsRoute =
+    location.pathname === "/news-and-events" ||
+    location.pathname.startsWith("/news-and-events/");
 
-  // Hide sidebar on the home page
-  const showSidebar = location.pathname !== "/" && location.pathname !== "/news-and-events";
+  // Hide sidebar on the home page and all news pages
+  const showSidebar = location.pathname !== "/" && !isNewsRoute;
 
-  const isFullWidthPage = location.pathname === "/" || location.pathname === "/news-and-events";
+  const isFullWidthPage = location.pathname === "/" || isNewsRoute;
 
   return (
     <>

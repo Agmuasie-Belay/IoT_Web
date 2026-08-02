@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import defaultNewsImage from "../assets/img/campus/iot-campus.jpg";
 
 // Sample news data
@@ -11,7 +12,7 @@ const newsData = [
     summary:
       "The Department of Computer Science has been awarded a major grant to advance offline machine learning diagnostics for underserved clinics.",
     author: "Communications Office",
-    link: "#",
+    link: "/news-and-events/article",
     image: defaultNewsImage
   },
   {
@@ -22,7 +23,7 @@ const newsData = [
     summary:
       "Over 40 student-led research teams presented projects ranging from micro-grid energy systems to climate-resilient agriculture.",
     author: "Academic Affairs",
-    link: "#",
+    link: "/news-and-events/article",
     image: defaultNewsImage
   },
   {
@@ -33,7 +34,7 @@ const newsData = [
     summary:
       "A new bilateral agreement will allow joint faculty publications and doctoral student exchange programs starting next semester.",
     author: "Global Engagement Center",
-    link: "#",
+    link: "/news-and-events/article",
     image: defaultNewsImage
   }
 ];
@@ -85,7 +86,7 @@ export default function NewsAndEvents() {
   const [activeTab, setActiveTab] = useState("News");
 
   return (
-    <div className="max-w-[1100px] mx-auto px-6 py-10 sm:px-8 lg:px-10">
+    <div className="max-w-[1200px] mx-auto px-6 py-10 sm:px-8 lg:px-10">
       {/* Header */}
       <div className="text-center mb-12">
         <h1 className="text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
@@ -100,8 +101,8 @@ export default function NewsAndEvents() {
       <section>
         {/* Horizontal Tabs */}
         <div className="flex justify-center gap-4 border-b-2 border-slate-200 pb-4 mb-10" role="tablist">
-          <button
-            className={`px-6 py-4 text-xl font-semibold ${
+          <h2
+            className={`px-6 py-4 text-xl hover:cursor-pointer font-semibold ${
               activeTab === "News"
                 ? "border-b-4 border-blue-600 text-blue-600"
                 : "border-b-4 border-transparent text-slate-600 hover:text-slate-900"
@@ -111,9 +112,9 @@ export default function NewsAndEvents() {
             aria-selected={activeTab === "News"}
           >
             Latest News
-          </button>
-          <button
-            className={`px-6 py-4 text-xl font-semibold ${
+          </h2>
+          <h2
+            className={`px-6 py-4 text-xl hover:cursor-pointer font-semibold ${
               activeTab === "Events"
                 ? "border-b-4 border-blue-600 text-blue-600"
                 : "border-b-4 border-transparent text-slate-600 hover:text-slate-900"
@@ -123,49 +124,57 @@ export default function NewsAndEvents() {
             aria-selected={activeTab === "Events"}
           >
             Upcoming Events
-          </button>
+          </h2>
         </div>
 
         {/* Tab Content */}
         {activeTab === "News" ? (
           <div className="flex flex-col gap-6">
-            {newsData.map((item) => (
-              <article key={item.id} className="flex flex-col overflow-hidden border border-slate-200 bg-white shadow-sm rounded-none md:flex-row">
-                <div className="w-full h-[300px] md:w-[320px] flex-shrink-0 md:mr-6 mb-4 md:mb-0 p-[10px]">
-                  <img
-                    src={item.image || defaultNewsImage}
-                    alt={item.title}
-                    className="h-64 w-full object-cover"
-                  />
-                </div>
+  {newsData.map((item) => (
+    <article
+      key={item.id}
+      className="flex flex-col overflow-hidden border border-slate-200 bg-white shadow-sm rounded-none md:flex-row"
+    >
+      {/* Image Container: Full height on md+ screens */}
+      <div className="w-full flex-shrink-0 md:w-[320px] p-5">
+        <img
+          src={item.image || defaultNewsImage}
+          alt={item.title}
+          className="h-64 w-full object-cover md:h-full cornered-md"
+        />
+      </div>
 
-                <div className="flex flex-1 flex-col gap-5 p-6 sm:p-8">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <span className="inline-flex items-center rounded-full bg-sky-100 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-sky-700 ring-1 ring-sky-200">
-                      {item.category}
-                    </span>
-                    <span className="text-sm text-slate-500">{item.date}</span>
-                  </div>
+      {/* Content Side */}
+      <div className="flex flex-1 flex-col gap-5 p-6 sm:p-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <span className="inline-flex items-center rounded-full bg-sky-100 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.08em] text-sky-700 ring-1 ring-sky-200">
+            {item.category}
+          </span>
+          <span className="text-sm text-slate-500">{item.date}</span>
+        </div>
 
-                  <div className="space-y-4">
-                    <h2 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
-                      {item.title}
-                    </h2>
-                    <p className="text-sm leading-7 text-slate-600 sm:text-base">
-                      {item.summary}
-                    </p>
-                  </div>
+        <div className="space-y-4">
+          <h2 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+            {item.title}
+          </h2>
+          <p className="text-sm leading-7 text-slate-600 sm:text-base">
+            {item.summary}
+          </p>
+        </div>
 
-                  <div className="mt-auto flex flex-col gap-4 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
-                    <span className="text-sm italic text-slate-500">By {item.author}</span>
-                    <a href={item.link} className="text-sm font-semibold text-blue-600 hover:text-blue-700">
-                      Read Article &rarr;
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+        <div className="mt-auto flex flex-col gap-4 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <span className="text-sm italic text-slate-500">By {item.author}</span>
+          <Link
+            to={item.link}
+            className="text-sm font-semibold text-blue-600 hover:text-blue-700"
+          >
+            Read Article &rarr;
+          </Link>
+        </div>
+      </div>
+    </article>
+  ))}
+</div>
         ) : (
           <div className="flex flex-col gap-6">
             {eventsData.map((event) => (
