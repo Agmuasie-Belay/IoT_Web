@@ -36,13 +36,13 @@ export default function Header() {
             />
 
             <div>
-              <span className="block text-xs font-semibold tracking-wider text-gray-500">
+              <p className="block text-xs font-semibold tracking-wider text-gray-500">
                 UNIVERSITY OF GONDAR
-              </span>
+              </p>
 
-              <h1 className="text-xl md:text-2xl font-bold text-blue-800 leading-tight">
-                Institute of Technology
-              </h1>
+              <h3 className="text-xl md:text-2xl font-bold text-blue-800 text-uppercase leading-tight">
+                INSTITUTE OF TECHNOLOGY
+              </h3>
             </div>
           </div>
 
@@ -96,15 +96,15 @@ export default function Header() {
                 <img
                   src={logo}
                   alt="University Logo"
-                  className="h-10 w-10 object-contain"
+                  className="h-15 w-15 object-contain"
                 />
                 <span className="whitespace-nowrap">
                   <span className="block text-xs font-semibold tracking-wider text-gray-500">
                     UNIVERSITY OF GONDAR
                   </span>
-                  <span className="block text-lg font-bold text-blue-800">
+                  <h3 className="text-xl md:text-2xl font-bold text-blue-800 text-uppercase leading-tight">
                     Institute of Technology
-                  </span>
+                  </h3>
                 </span>
               </div>
             )}

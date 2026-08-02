@@ -10,15 +10,15 @@ export default function Layout() {
   const location = useLocation();
 
   // Hide sidebar on the home page
-  const showSidebar = location.pathname !== "/";
+  const showSidebar = location.pathname !== "/" && location.pathname !== "/news-and-events";
 
-  const isHomePage = location.pathname === "/";
+  const isFullWidthPage = location.pathname === "/" || location.pathname === "/news-and-events";
 
   return (
     <>
       <Header />
 
-      {isHomePage ? (
+      {isFullWidthPage ? (
         <main>
           <Outlet />
         </main>
@@ -30,7 +30,7 @@ export default function Layout() {
             </aside>
 
             <main className="flex-1 min-w-0">
-              <div className=" border-gray-200 bg-white shadow-sm">
+              <div className="bg-white min-h-screen px-6 py-8 lg:px-8">
                 {/* <Breadcrumb /> */}
                 <Outlet />
               </div>

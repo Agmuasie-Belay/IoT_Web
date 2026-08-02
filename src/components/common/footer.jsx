@@ -55,170 +55,145 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-   <footer className="w-full font-sans bg-[#f2f5f5] text-white">
-  {/* Main Footer */}
-  <div className="max-w-7xl mx-auto px-6 py-12">
-    <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8 lg:gap-12">
+    <footer className="w-full font-['Source_Sans_3',sans-serif] bg-[#f0f0f0] text-[#2e0e0e]">
+      <div className="max-w-7xl mx-auto px-6 py-8 lg:py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
 
-      {/* Brand */}
-      <div className="md:w-1/4 space-y-3">
-        <Link to="/" className="flex items-center gap-2">
-          <img
-            src={logo}
-            alt="University Logo"
-            className="h-12 w-auto object-contain bg-white/10 p-1 rounded"
-          />
+          <div className="lg:col-span-2 space-y-4 pr-0 lg:pr-6">
+            <Link to="/" className="flex items-center gap-3.5 group">
+              <img
+                src={logo}
+                alt="University Logo"
+                className="h-12 w-auto object-contain bg-white/10 p-1.5 rounded"
+              />
+              <div>
+                <span className="block text-[11px] font-bold tracking-[0.14em] text-[#B26F2D] uppercase">
+                  University of Gondar
+                </span>
+                <h2 className="text-[22px] font-bold text-[#0D47A1] transition-colors leading-tight">
+                  Institute of Technology
+                </h2>
+              </div>
+            </Link>
+
+            <p className="text-[16px] leading-relaxed text-[#222222] max-w-md pt-2">
+              Advancing engineering education, research, and innovation for Ethiopia and beyond.
+            </p>
+
+            <div className="flex items-center gap-3 pt-2" aria-label="Social media links">
+              {socialLinks.map(({ label, href, icon: Icon, colorClass }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Visit our ${label} page`}
+                  className={`p-2.5 rounded-full bg-[#3d3b37] text-[#e0e0e0] transition-all duration-200 hover:bg-[#8C1515] hover:text-white ${colorClass}`}
+                >
+                  <Icon size={14} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
 
           <div>
-            <span className="block text-[12px] font-bold tracking-[0.14em] text-yellow-400 uppercase">
-              University of Gondar
-            </span>
-
-            <h2 className="text-xl font-bold text-[#062585] leading-tight">
-              Institute of Technology
-            </h2>
-          </div>
-        </Link>
-
-        <p className="text-sm text-[#222] font-semibold leading-tight">
-          Advancing engineering education, research, and innovation for Ethiopia and beyond.
-        </p>
-
-          <div className="flex items-center gap-3 pt-2" aria-label="Social media links">
-            {socialLinks.map(({ label, href, icon: Icon, colorClass }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Visit our ${label} page`}
-                className={`flex h-9 w-9 items-center justify-center rounded-full border bg-white transition-colors duration-300 hover:text-white ${colorClass}`}
-              >
-                <Icon size={17} aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-      </div>
-
-      {/* Navigation */}
-      <div className="flex flex-col sm:flex-row flex-wrap flex-1 justify-between gap-8">
-
-        {footerGroups.map((group) => (
-          <div key={group.title} className="min-w-[250px]">
-
-            <h3 className="text-base font-bold uppercase tracking-wider text-[#062585] mb-3 pb-1 border-b-2 border-[#062585]/30">
-              {group.title}
-            </h3>
-
-            <ul className="space-y-2 text-sm">
-              {group.links.map(([label, href]) => (
+            <h4 className="text-[14px] font-bold uppercase tracking-wider text-[#0D47A1] mb-4 border-b border-[#43423e] pb-2">
+              Students
+            </h4>
+            <ul className="space-y-2.5 text-[14px] text-[#0D47A1]">
+              {footerGroups[0].links.map(([label, href]) => (
                 <li key={href}>
                   <Link
                     to={href}
-                    className="font-semibold text-[#062585] text-[14px] transition-colors duration-300 hover:text-[#FDB813] hover:underline"
+                    className="hover:text-[#FFD54F] hover:underline transition-colors"
                   >
                     {label}
                   </Link>
                 </li>
               ))}
             </ul>
-
           </div>
-        ))}
 
-        {/* Contact */}
-        <div className="min-w-[220px]">
+          <div>
+            <h4 className="text-[14px] font-bold uppercase tracking-wider text-[#0D47A1] mb-4 border-b border-[#43423e] pb-2">
+              Research
+            </h4>
+            <ul className="space-y-2.5 text-[14px] text-[#0D47A1]">
+              {footerGroups[1].links.map(([label, href]) => (
+                <li key={href}>
+                  <Link
+                    to={href}
+                    className="hover:text-[#FFD54F] hover:underline transition-colors"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <h3 className="text-base font-bold uppercase tracking-wider text-[#062585] mb-3 pb-1 border-b-2 border-[#4169E1]/30">
-            Contact & Location
-          </h3>
-
-          <ul className="space-y-3 text-sm font-semibold text-[#062585] text-[14px]">
-
-            <li className="flex items-center gap-1.5">
-              <MapPin
-                size={16}
-                className="text-[#B26F2D] shrink-0"
-              />
-              <span>
-                Fasil Campus, University of Gondar,<br/> Gondar, Ethiopia,<br/> P.O.Box 196, Gondar, Ethiopia
-              </span>
-            </li>
-
-            <li className="flex items-center gap-1.5">
-              <Mail
-                size={16}
-                className="text-blue-900 shrink-0"
-              />
-              <a
-                href="mailto:institute.iot@uog.edu.et"
-                className="transition-colors duration-300 hover:text-[#FDB813] hover:underline"
-              >
-                institute.iot@uog.edu.et
-              </a>
-            </li>
-
-            <li className="flex items-center gap-1.5">
-              <Phone
-                size={16}
-                className="text-blue-900 shrink-0"
-              />
-              <a
-                href="tel:+251581141232"
-                className="transition-colors duration-300 hover:text-[#FDB813] hover:underline"
-              >
-                +251 581 14 1232
-              </a>
-            </li>
-
-          </ul>
+          <div>
+            <h4 className="text-[14px] font-bold uppercase tracking-wider text-[#0D47A1] mb-4 border-b border-[#43423e] pb-2">
+              Contact & Location
+            </h4>
+            <ul className="space-y-3.5 text-[14px] text-[#0D47A1]">
+              <li className="flex items-start gap-3">
+                <MapPin size={18} className="text-[#0D47A1] shrink-0 mt-0.5" />
+                <span className="leading-snug">
+                  Fasil Campus, University of Gondar<br />
+                  Gondar, Ethiopia<br />
+                  P.O. Box 196, Gondar, Ethiopia
+                </span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail size={18} className="text-[#0D47A1] shrink-0" />
+                <a
+                  href="mailto:institute.iot@uog.edu.et"
+                  className="hover:text-[#FFD54F] hover:underline transition-colors"
+                >
+                  institute.iot@uog.edu.et
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone size={18} className="text-[#0D47A1] shrink-0" />
+                <a
+                  href="tel:+251581141232"
+                  className="hover:text-[#FFD54F] hover:underline transition-colors"
+                >
+                  +251 581 14 1232
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
-
       </div>
-    </div>
-  </div>
+      <div className="bg-[#0D47A1] py-5 text-[13px] text-[#a6a5a0] border-t border-[#383733]">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+          <div>
+            <p className="font-semibold text-white">
+              University of Gondar Institute of Technology © {new Date().getFullYear()}
+            </p>
+            <p className="text-[#FFD54F] text-[12px] mt-0.5">
+              Gondar, Amhara Region, Ethiopia. All Rights Reserved.
+            </p>
+          </div>
 
-  {/* Copyright */}
-  <div className="text-orange-300 font-semibold bg-blue-950" >
-    <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-
-      <p>
-        © {new Date().getFullYear()} University of Gondar Institute of Technology.
-        All Rights Reserved.
-      </p>
-
-      <div className="flex flex-wrap gap-x-5 gap-y-2">
-        <a
-          href="#"
-          className="transition-colors duration-300 hover:text-[#FDB813]"
-        >
-          Campus Map
-        </a>
-
-        <a
-          href="#"
-          className="transition-colors duration-300 hover:text-[#FDB813]"
-        >
-          Privacy Policy
-        </a>
-
-        <a
-          href="#"
-          className="transition-colors duration-300 hover:text-[#FDB813]"
-        >
-          Accessibility
-        </a>
-
-        <a
-          href="#"
-          className="transition-colors duration-300 hover:text-[#FDB813]"
-        >
-          Terms of Use
-        </a>
+          <div className="flex flex-wrap items-center justify-center gap-y-2 gap-x-6 text-[12px] font-medium text-[#c6c5c0]">
+            <a href="#" className="hover:text-white hover:underline transition-colors">
+              Campus Map
+            </a>
+            <a href="#" className="hover:text-white hover:underline transition-colors">
+              Privacy Policy
+            </a>
+            <a href="#" className="hover:text-white hover:underline transition-colors">
+              Terms of Use
+            </a>
+            <a href="#" className="hover:text-white hover:underline transition-colors">
+              Accessibility
+            </a>
+          </div>
+        </div>
       </div>
-
-    </div>
-  </div>
-</footer>
+    </footer>
   );
 }

@@ -199,7 +199,7 @@ export default function StudentServicesContent() {
       </div>
 
       {/* 3. Campus Life Gallery Grid */}
-      <section className="bg-[#EAF1F7] py-24 border-t border-[#0F4C81]/15">
+      <section className="bg-[#fff] py-24 border-t border-[#0F4C81]/15">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="mb-12">
             <p className="uppercase tracking-widest text-[#FDB813] text-sm font-bold">
