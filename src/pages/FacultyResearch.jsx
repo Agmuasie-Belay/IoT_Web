@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "../css/FacultyResearch.css";
 
 export default function Research() {
@@ -57,7 +58,12 @@ export default function Research() {
         <div className="faculty-grid">
 
           <div className="faculty-card">
-            <h3>Dr. Abebe Worku Mekonen</h3>
+            <h3> <Link to="/faculty/kindu"
+            className="text-blue-600 hover:text-blue-800 hover:underline"
+            >
+              Dr. Abebe Worku Mekonen
+              </Link>
+              </h3>
             <p>
               Professor of Civil Engineering
             </p>

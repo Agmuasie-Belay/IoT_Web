@@ -20,6 +20,7 @@ const aboutRoutes = (
     <Route path="visit-the-institute" element={<VisitTheInstitute />} />
     <Route path="history-of-the-institute" element={<InstituteHistory />} />
     <Route path="history/past-directors" element={<PastDirectors />} />
+   
   </Route>
 );
 
