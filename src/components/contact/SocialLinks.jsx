@@ -1,14 +1,7 @@
-import React, { useState } from 'react';
-import { 
-  Users, 
-  TrendingUp, 
-  Heart, 
-  Sparkles,
-  ExternalLink
-} from 'lucide-react';
+import React from 'react';
+import { Heart } from 'lucide-react';
 import { socialMediaLinks } from '../../data/contactData';
 
-// Professional SVG Icons
 const SocialIcon = ({ platform, className }) => {
   const icons = {
     facebook: (
@@ -31,178 +24,63 @@ const SocialIcon = ({ platform, className }) => {
         <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
       </svg>
     ),
+    instagram: (
+      <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+      </svg>
+    ),
     send: (
       <svg className={className} viewBox="0 0 24 24" fill="currentColor">
         <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
       </svg>
     )
   };
-
   return icons[platform] || icons.facebook;
 };
 
-// Configuration for Circles (Background + Icon Color)
 const platformConfig = {
-  facebook: {
-    bg: 'bg-[#1877f2]',      // Official Facebook Blue
-    iconColor: 'text-white', // White "f"
-    hoverBg: 'hover:bg-[#0d65d9]',
-    label: 'Facebook'
-  },
-  twitter: {
-    bg: 'bg-[#000000]',      // X (Twitter) official Black
-    iconColor: 'text-white',
-    hoverBg: 'hover:bg-[#1a1a1a]',
-    label: 'X (Twitter)'
-  },
-  linkedin: {
-    bg: 'bg-[#0a66c2]',      // Official LinkedIn Blue
-    iconColor: 'text-white',
-    hoverBg: 'hover:bg-[#084a8f]',
-    label: 'LinkedIn'
-  },
-  youtube: {
-    bg: 'bg-[#ff0000]',      // Official YouTube Red
-    iconColor: 'text-white',
-    hoverBg: 'hover:bg-[#cc0000]',
-    label: 'YouTube'
-  },
-  instagram: {
-    bg: 'bg-gradient-to-br from-[#405de6] via-[#e1306c] to-[#f77737]', // Official gradient
-    iconColor: 'text-white',
-    hoverBg: 'hover:brightness-90',
-    label: 'Instagram'
-  },
-  send: {
-    bg: 'bg-[#0088cc]',      // Telegram Blue
-    iconColor: 'text-white',
-    hoverBg: 'hover:bg-[#006699]',
-    label: 'Telegram'
-  }
+  facebook: { bg: 'bg-[#1877f2]', hover: 'hover:bg-[#0d65d9]', label: 'Facebook' },
+  twitter: { bg: 'bg-[#000000]', hover: 'hover:bg-[#1a1a1a]', label: 'Twitter' },
+  linkedin: { bg: 'bg-[#0a66c2]', hover: 'hover:bg-[#084a8f]', label: 'LinkedIn' },
+  youtube: { bg: 'bg-[#ff0000]', hover: 'hover:bg-[#cc0000]', label: 'YouTube' },
+  instagram: { bg: 'bg-gradient-to-br from-[#405de6] via-[#e1306c] to-[#f77737]', hover: 'hover:brightness-90', label: 'Instagram' },
+  send: { bg: 'bg-[#0088cc]', hover: 'hover:bg-[#006699]', label: 'Telegram' }
 };
 
-// Statistics summary component
-const SocialStats = ({ links }) => {
-  const totalFollowers = links.reduce((acc, link) => {
+export default function SocialLinks() {
+  const totalFollowers = socialMediaLinks.reduce((acc, link) => {
     const num = parseInt(link.followers);
     return acc + (isNaN(num) ? 0 : num);
   }, 0);
 
   return (
-    <div className="flex items-center gap-4 mt-4 pt-4 border-t border-gray-200">
-      <div className="flex items-center gap-2">
-        <Users size={14} className="text-[#003366]" />
-        <p className="text-xs text-gray-600 font-medium">
-          {totalFollowers.toLocaleString()} Followers
-        </p>
-      </div>
-      <div className="w-px h-4 bg-gray-300"></div>
-      <div className="flex items-center gap-2">
-        <TrendingUp size={14} className="text-[#003366]" />
-        <p className="text-xs text-gray-600 font-medium">Active Community</p>
-      </div>
-    </div>
-  );
-};
-
-export default function SocialLinks() {
-  const [hoveredId, setHoveredId] = useState(null);
-
-  return (
-    <div className="bg-white rounded-3xl p-6 md:p-8 max-w-3xl mx-auto shadow-xl border border-gray-100">
-      
-      {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-6 pb-5 border-b border-gray-100">
+    <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-6 md:p-8">
+      <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-100">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="inline-block px-3 py-1 bg-[#003366]/10 text-[#003366] text-xs font-semibold rounded-full">
-              Connect With Us
-            </span>
-            <Sparkles size={14} className="text-yellow-400" />
-          </div>
-          <p className="text-sm text-gray-500">
-            Join our community across all major platforms
-          </p>
+          <h3 className="font-bold text-[#17324D] text-lg">Follow Us</h3>
+          <p className="text-sm text-gray-500">Join our community</p>
         </div>
-        <button 
-          onClick={() => {
-            const firstLink = socialMediaLinks[0];
-            if (firstLink) window.open(firstLink.url, '_blank');
-          }}
-          className="flex items-center gap-2 px-4 py-2 bg-[#003366] text-white text-sm font-medium rounded-xl hover:bg-[#002244] transition-all duration-300 shadow-sm hover:shadow-md"
-        >
-          <ExternalLink size={14} />
-          View All
-        </button>
+        <span className="text-sm font-medium text-[#0F4C81]">{totalFollowers.toLocaleString()} followers</span>
       </div>
 
-      {/* Social Links Row - Circular Style with Badge */}
-      <div className="flex flex-wrap justify-center gap-6 md:gap-8 py-4">
+      <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 md:gap-4">
         {socialMediaLinks.map((social) => {
           const config = platformConfig[social.icon] || platformConfig.send;
-          const isHovered = hoveredId === social.id;
-          const platformName = social.platform || config.label;
-
-          // Example logic to show badge only on Telegram (Send)
-          const showBadge = social.icon === 'send';
-
           return (
-            <a
-              key={social.id}
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative flex flex-col items-center gap-3 transition-all duration-300"
-              onMouseEnter={() => setHoveredId(social.id)}
-              onMouseLeave={() => setHoveredId(null)}
-              title={`Follow us on ${platformName}`}
-            >
-              {/* Circle Brand Badge */}
-              <div 
-                className={`
-                  relative w-14 h-14 rounded-full flex items-center justify-center 
-                  transition-all duration-300 ease-out
-                  shadow-md group-hover:shadow-xl
-                  ${config.bg} ${config.hoverBg}
-                  ${isHovered ? 'scale-110 -translate-y-1' : ''}
-                `}
-              >
-                <SocialIcon 
-                  platform={social.icon}
-                  className={`w-7 h-7 transition-transform duration-300 ${config.iconColor}`}
-                />
-
-                {/* Red Notification Badge (Like the Telegram screenshot) */}
-                {showBadge && (
-                  <div className="absolute -bottom-1 -right-1 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md border-2 border-white shadow-sm leading-none">
-                    ..12
-                  </div>
-                )}
+            <a key={social.id} href={social.url} target="_blank" rel="noopener noreferrer" 
+               className="group flex flex-col items-center gap-2 transition-all duration-300 hover:-translate-y-1" title={social.platform}>
+              <div className={`w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-lg ${config.bg} ${config.hover} group-hover:scale-110`}>
+                <SocialIcon platform={social.icon} className="w-6 h-6 md:w-7 md:h-7 text-white" />
               </div>
-
-              {/* Label underneath */}
-              <span className="text-xs text-gray-500 font-medium group-hover:text-[#003366] transition-colors">
-                {platformName}
-              </span>
+              <span className="text-[10px] md:text-xs text-gray-500 group-hover:text-[#0F4C81] transition-colors font-medium">{social.platform}</span>
             </a>
           );
         })}
       </div>
 
-      {/* Footer Stats */}
-      <SocialStats links={socialMediaLinks} />
-
-      {/* Footer note */}
-      <div className="mt-6 pt-4 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <p className="text-xs text-gray-400 flex items-center gap-1">
-          <Heart size={12} className="text-red-400" />
-          Follow us for the latest updates & announcements
-        </p>
-        <div className="flex items-center gap-3">
-          <span className="text-xs text-gray-400">© {new Date().getFullYear()}</span>
-          <span className="w-px h-3 bg-gray-300"></span>
-          <span className="text-xs font-medium text-[#003366]">Institute of Technology</span>
-        </div>
+      <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-center gap-2 text-xs text-gray-400">
+        <Heart size={12} className="text-red-400" />
+        <span>Stay connected with us</span>
       </div>
     </div>
   );
