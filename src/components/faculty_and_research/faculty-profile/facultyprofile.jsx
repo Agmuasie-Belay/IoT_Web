@@ -29,11 +29,11 @@ export default function FacultyProfile() {
             {faculty.name}
           </h1>
 
-          <p className="text-xl text-gray-700 mt-2">
+          <p className="text-xl text-gray-900 mt-2">
             {faculty.position}
           </p>
 
-          <p className="text-gray-600">
+          <p className="text-gray-900">
             <strong>Department:</strong> {faculty.department}
           </p>
 
