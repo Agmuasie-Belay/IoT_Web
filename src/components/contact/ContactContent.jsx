@@ -61,19 +61,21 @@ export default function ContactContent() {
   return (
     <div className="flex w-full min-h-screen bg-white">
       
-      {/* ===== SIDEBAR - LEFT (ONLY ON CONTACT PAGE) ===== */}
+      {/* ===== SIDEBAR - LEFT (EXACTLY LIKE ABOUT PAGE) ===== */}
       <aside className="hidden lg:block w-[280px] min-h-screen border-r border-gray-200 bg-white flex-shrink-0">
         <div className="sticky top-24 p-6">
-          <h2 className="text-xl font-bold text-[#0F4C81] mb-6">Contact</h2>
+          {/* Section Title - Like About Page */}
+          <h3 className="text-lg font-bold text-blue-800 mb-6">Contact</h3>
+          
           <nav className="space-y-1">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`w-full text-left px-4 py-2.5 rounded-lg transition text-sm font-medium ${
+                className={`w-full text-left px-4 py-2.5 rounded text-sm transition-all duration-200 ${
                   activeSection === item.id
-                    ? "bg-[#0F4C81] text-white"
-                    : "text-gray-700 hover:bg-gray-100"
+                    ? "border-l-4 border-blue-800 bg-blue-50 text-blue-900 font-medium"
+                    : "text-gray-700 hover:bg-gray-50 hover:text-blue-800"
                 }`}
               >
                 {item.label}
@@ -136,7 +138,9 @@ export default function ContactContent() {
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
                     className={`w-full text-left px-4 py-3 transition text-sm ${
-                      activeSection === item.id ? 'bg-[#0F4C81] text-white' : 'text-gray-700 hover:bg-gray-100'
+                      activeSection === item.id
+                        ? "border-l-4 border-blue-800 bg-blue-50 text-blue-900 font-medium"
+                        : "text-gray-700 hover:bg-gray-50 hover:text-blue-800"
                     }`}
                   >
                     {item.label}
