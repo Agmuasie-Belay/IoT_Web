@@ -72,29 +72,9 @@ const navigation = [
 
   {
     title: "News & Events",
-    path: "/news-and-events",
-    children: [
-      {
-        title: "News",
-        path: "/news"
-      },
-      {
-        title: "Announcements",
-        path: "/announcements"
-      },
-      {
-        title: "Conferences",
-        path: "/conferences"
-      },
-      {
-        title: "Calendar",
-        path: "/calendar"
-      }
-    ]
+    path: "/news-and-events"  
   },
-
-
-  {
+    {
     title: "About",
     path:"/about",
     children: [

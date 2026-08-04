@@ -1,10 +1,10 @@
 :root {
-  --primary: #8C1515;
-  --secondary: #B26F2D;
-  --dark: #2E2D29;
-  --light: #f7f7f7;
+  --primary: #0F4C81;
+  --secondary: #FDB813;
+  --dark: #17324D;
+  --light: #F7F9FC;
   --white: #fff;
-  --gray: #5f5f5f;
+  --gray: #52708A;
 }
 /* Container */
 .container {
@@ -20,7 +20,7 @@
 }
 
 .light {
-  background: #fafafa;
+  background: #EAF1F7;
 }
 
 .section-title {
@@ -108,7 +108,7 @@
 }
 
 .btn-primary:hover {
-  background: #5d090b;
+  background: #08385F;
 }
 
 .btn-secondary {
@@ -117,7 +117,7 @@
 }
 
 .btn-secondary:hover {
-  background: #b2831e;
+  background: #D99A00;
 }
 
 /* ==========================
@@ -138,7 +138,7 @@
   background: white;
   padding: 28px;
   border-radius: 12px;
-  border: 1px solid #ececec;
+  border: 1px solid rgba(15, 76, 129, 0.2);
   box-shadow: 0 6px 20px rgba(0,0,0,.05);
   transition: .3s;
 }
@@ -248,7 +248,7 @@
   border-radius: 12px;
   padding: 28px;
   text-align: center;
-  border: 1px solid #ececec;
+  border: 1px solid rgba(15, 76, 129, 0.2);
   box-shadow: 0 6px 20px rgba(0,0,0,.05);
 }
 
@@ -277,8 +277,8 @@
 .cta {
 
   background: linear-gradient(
-      rgba(123,17,19,.9),
-      rgba(123,17,19,.9)
+      rgba(15,76,129,.94),
+      rgba(15,76,129,.94)
     );
 
   background-size: cover;

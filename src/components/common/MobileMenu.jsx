@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 
 function MobileItem({ item, level = 0, onNavigate }) {
   const [open, setOpen] = useState(false);
@@ -22,8 +22,8 @@ function MobileItem({ item, level = 0, onNavigate }) {
               level === 0 ? "px-6" : "pl-10 pr-4"
             } ${
               isActive
-                ? "text-blue-800 font-semibold bg-blue-50"
-                : "text-gray-700 hover:bg-gray-50"
+                ? `text-blue-800 font-semibold bg-blue-50 ${level === 0 ? "text-lg" : ""}`
+                : `text-gray-700 hover:bg-gray-50 ${level === 0 ? "text-lg" : ""}`
             }`
           }
         >
@@ -69,6 +69,20 @@ function MobileItem({ item, level = 0, onNavigate }) {
 export default function MobileMenu({ navigation, onNavigate }) {
   return (
     <nav className="lg:hidden bg-white border-t border-gray-200 shadow-md">
+      <div className="p-4 border-b border-gray-200">
+        <label className="sr-only" htmlFor="mobile-search">
+          Search
+        </label>
+        <div className="flex items-center border border-gray-300 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-blue-700">
+          <input
+            id="mobile-search"
+            type="search"
+            placeholder="Search..."
+            className="flex-1 px-3 py-2 text-base outline-none text-gray-700 placeholder-gray-400"
+          />
+          <Search size={18} className="mx-3 text-gray-500" />
+        </div>
+      </div>
       {navigation.map((item) => (
         <MobileItem
           key={item.title}

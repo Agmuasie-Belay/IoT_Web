@@ -3,9 +3,9 @@ import { MapPin, Phone } from "lucide-react";
 
 export default function TopBar() {
   return (
-    <div className="bg-white text-gray-700 text-sm py-2 border-b border-gray-200 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 flex justify-between items-center">
-        <div className="font-bold text-[#003366] text-base">
+    <div className="bg-gray-100 text-gray-700 text-sm py-2">
+      <div className="max-w-7xl mx-auto px-8 flex justify-between items-center">
+        <div className="font-bold text-[#103366] text-base text-[12px]">
           University of Gondar
         </div>
         <div className="flex gap-6">

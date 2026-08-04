@@ -1,199 +1,81 @@
-import React, { useState } from "react";
-// If you use React Router, uncomment the next line:
-// import { Link } from "react-router-dom";
-import "../../css/FacultyDirectory.css";
-
-const facultyMembers = [
-  {
-    id: 1,
-    name: "Dr. Samuel Bekele",
-    position: "Professor",
-    department: "Computer Engineering",
-    email: "samuel@university.edu",
-    phone: "+251 911 123456",
-    image: "/images/faculty1.jpg",
-  },
-  {
-    id: 2,
-    name: "Dr. Hana Tesfaye",
-    position: "Associate Professor",
-    department: "Electrical Engineering",
-    email: "hana@university.edu",
-    phone: "+251 911 654321",
-    image: "/images/faculty2.jpg",
-  },
-  {
-    id: 3,
-    name: "Dr. Dawit Alemu",
-    position: "Assistant Professor",
-    department: "Civil Engineering",
-    email: "dawit@university.edu",
-    phone: "+251 911 112233",
-    image: "/images/faculty3.jpg",
-  },
-  {
-    id: 4,
-    name: "Dr. Meron Abebe",
-    position: "Professor",
-    department: "Electrical and Computer Engineering",
-    email: "meron@university.edu",
-    phone: "+251 911 778899",
-    image: "/images/faculty4.jpg",
-  },
-  {
-    id: 5,
-    name: "Dr. Yohannes Tadesse",
-    position: "Associate Professor",
-    department: "Mechanical Engineering",
-    email: "yohannes@university.edu",
-    phone: "+251 911 889900",
-    image: "/images/faculty5.jpg",
-  },
-  {
-    id: 6,
-    name: "Dr. Selamawit Kassa",
-    position: "Lecturer",
-    department: "Electrical and Computer Engineering",
-    email: "selamawit@university.edu",
-    phone: "+251 911 445566",
-    image: "/images/faculty6.jpg",
-  },
-];
+import { Link } from "react-router-dom";
+import facultyData from "../../data/facultyData";
 
 export default function FacultyDirectory() {
-  const [search, setSearch] = useState("");
-  const [department, setDepartment] = useState("All");
+    return (
+        <div className="w-full">
 
-  const departments = [
-    "All",
-    ...new Set(facultyMembers.map((f) => f.department)),
-  ];
+            <h2 className="text-2xl font-bold text-blue-900 mb-6">
+                Faculty Directory
+            </h2>
 
-  const filteredFaculty = facultyMembers.filter((faculty) => {
-    const query = search.toLowerCase().trim();
-    const matchSearch =
-      faculty.name.toLowerCase().includes(query) ||
-      faculty.department.toLowerCase().includes(query) ||
-      faculty.position.toLowerCase().includes(query) ||
-      faculty.email.toLowerCase().includes(query);
 
-    const matchDepartment =
-      department === "All" || faculty.department === department;
+            <div className="
+                grid
+                grid-cols-1
+                sm:grid-cols-2
+                lg:grid-cols-3
+                xl:grid-cols-4
+                gap-6
+            ">
 
-    return matchSearch && matchDepartment;
-  });
+                {facultyData.map((faculty) => (
 
-  const clearSearch = () => {
-    setSearch("");
-    setDepartment("All");
-  };
+                    <div
+                        key={faculty.id}
+                        className="
+                            bg-white
+                            rounded-xl
+                            p-6
+                            text-center
+                            shadow-md
+                            hover:-translate-y-1
+                            transition
+                        "
+                    >
 
-  return (
-    <div className="faculty-container">
-      <header className="faculty-header">
-        <h1>Faculty Directory</h1>
-        <p className="subtitle">Meet our distinguished faculty members</p>
-      </header>
+                        <img
+                            src={faculty.image}
+                            alt={faculty.name}
+                            className="
+                                w-32
+                                h-32
+                                mx-auto
+                                object-cover
+                                rounded-full
+                                mb-4
+                            "
+                        />
 
-      <div className="faculty-controls" role="search">
-        <div className="search-wrapper">
-          <label htmlFor="faculty-search" className="visually-hidden">
-            Search faculty
-          </label>
-          <input
-            id="faculty-search"
-            type="text"
-            placeholder="Search by name, department, position, or email..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-          {search && (
-            <button
-              type="button"
-              className="clear-btn"
-              onClick={() => setSearch("")}
-              aria-label="Clear search"
-            >
-              ×
-            </button>
-          )}
-        </div>
 
-        <div className="filter-wrapper">
-          <label htmlFor="department-filter" className="visually-hidden">
-            Filter by department
-          </label>
-          <select
-            id="department-filter"
-            value={department}
-            onChange={(e) => setDepartment(e.target.value)}
-          >
-            {departments.map((dept) => (
-              <option key={dept} value={dept}>
-                {dept}
-              </option>
-            ))}
-          </select>
-        </div>
+                        <Link
+                            to={`/faculty-research/faculty/${faculty.id}`}
+                            className="
+                                text-lg
+                                font-bold
+                                text-blue-900
+                                hover:text-blue-600
+                            "
+                        >
+                            {faculty.name}
+                        </Link>
 
-        <button
-          type="button"
-          className="reset-btn"
-          onClick={clearSearch}
-          aria-label="Reset filters"
-        >
-          Reset
-        </button>
-      </div>
 
-      <div className="faculty-grid">
-        {filteredFaculty.length === 0 ? (
-          <div className="empty-state">
-            <p>No faculty members match your criteria.</p>
-            <button onClick={clearSearch} className="reset-btn">
-              Clear all filters
-            </button>
-          </div>
-        ) : (
-          filteredFaculty.map((faculty) => (
-            <div className="faculty-card" key={faculty.id}>
-              <div className="card-image">
-                <img
-                  src={faculty.image}
-                  alt={faculty.name}
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.style.display = "none";
-                    const parent = e.target.parentElement;
-                    const initials = faculty.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("");
-                    const fallback = document.createElement("span");
-                    fallback.className = "initials-fallback";
-                    fallback.textContent = initials;
-                    parent.appendChild(fallback);
-                  }}
-                />
-              </div>
-              <div className="card-content">
-                <h2>
-                  <a
-                    href={`/faculty/${faculty.id}`}
-                    className="profile-link"
-                  >
-                    {faculty.name}
-                    <span className="link-arrow">↗</span>
-                  </a>
-                </h2>
-                <span className="position">
-                  {faculty.position} of {faculty.department}
-                </span>
-              </div>
+                        <p className="text-gray-600 mt-2">
+                            {faculty.position}
+                        </p>
+
+
+                        <p className="text-gray-500">
+                            {faculty.department}
+                        </p>
+
+                    </div>
+
+                ))}
+
             </div>
-          ))
-        )}
-      </div>
-    </div>
-  );
+
+        </div>
+    );
 }

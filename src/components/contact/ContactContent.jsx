@@ -1,0 +1,234 @@
+import React, { useState, useEffect } from "react";
+import { 
+  Mail, Phone, MapPin, Building, Users, GraduationCap, 
+  Handshake, FlaskConical, Clipboard, Search, X, Menu 
+} from "lucide-react";
+import { 
+  departmentContacts, quickContactCards, mainOffice, socialMediaLinks 
+} from "../../data/contactData";
+import SectionTitle from "../ui/layout/SectionTitle";
+import QuickContactCard from "../ui/cards/QuickContactCard";
+import MainOfficeInfo from "./MainOfficeInfo";
+import DepartmentContactList from "./DepartmentContactList";
+import SocialLinks from "./SocialLinks";
+import ContactForm from "./ContactForm";
+import bgImage from "../../assets/img/campus/iot-campus.jpg";
+
+const contactMethods = [
+  { title: "Main Office", icon: Building, description: "Institute administration and general inquiries" },
+  { title: "Admissions", icon: GraduationCap, description: "Undergraduate and postgraduate admissions" },
+  { title: "Student Services", icon: Users, description: "Student support, counseling, and welfare" },
+  { title: "Partnerships", icon: Handshake, description: "Industry collaborations and partnerships" },
+];
+
+export default function ContactContent() {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filteredDepartments, setFilteredDepartments] = useState(departmentContacts);
+  const [activeSection, setActiveSection] = useState('contact-methods');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (searchTerm.trim() === '') {
+      setFilteredDepartments(departmentContacts);
+    } else {
+      const filtered = departmentContacts.filter(dept =>
+        dept.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        dept.head.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        dept.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        dept.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        dept.location.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+      setFilteredDepartments(filtered);
+    }
+  }, [searchTerm]);
+
+  const clearSearch = () => setSearchTerm('');
+
+  const navItems = [
+    { id: 'contact-methods', label: 'Contact Methods' },
+    { id: 'quick-contact', label: 'Quick Contact' },
+    { id: 'contact-form', label: 'Contact Form' },
+    { id: 'departments', label: 'Department Contacts' },
+    { id: 'social-media', label: 'Social Media' },
+  ];
+
+  const scrollToSection = (sectionId) => {
+    setActiveSection(sectionId);
+    setIsMobileMenuOpen(false);
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  return (
+    <div className="flex w-full min-h-screen bg-white">
+      
+      {/* ===== SIDEBAR - LEFT (ZERO PADDING, STARTS AT EDGE) ===== */}
+      <aside className="hidden lg:block w-[250px] min-h-screen border-r border-gray-200 bg-white flex-shrink-0">
+        <div className="sticky top-24">
+          <h2 className="text-xl font-bold text-[#0F4C81] mb-6 pt-6 pl-3">Contact</h2>
+          <nav className="space-y-1">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className={`w-full text-left pl-3 pr-2 py-2.5 transition text-sm font-medium ${
+                  activeSection === item.id
+                    ? "bg-[#0F4C81] text-white"
+                    : "text-gray-700 hover:bg-gray-100"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+        </div>
+      </aside>
+
+      {/* ===== RIGHT COLUMN - FULL REMAINING WIDTH ===== */}
+      <div className="flex-1 w-full min-w-0">
+        
+        {/* Hero Section - FULL WIDTH */}
+        <div className="relative overflow-hidden bg-gradient-to-r from-blue-950 via-blue-900 to-blue-800 text-white w-full">
+          <div className="absolute inset-0 bg-black/30"></div>
+          <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: `url('${bgImage}')` }}></div>
+          <div className="relative py-16 md:py-20 px-4">
+            <div className="max-w-4xl">
+              <p className="uppercase tracking-[0.3em] text-yellow-400 font-semibold text-sm mb-3">Institute of Technology</p>
+              <h1 className="text-4xl md:text-5xl lg:text-[40px] font-bold leading-[1.2] tracking-[-0.02em]">Get in Touch With Us</h1>
+              <p className="mt-4 text-lg md:text-[18px] text-blue-100 leading-[1.75]">Connect with the University of Gondar Institute of Technology — reach out to our departments, leadership, and support services for inquiries, partnerships, and collaboration opportunities.</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile: Search + Navigation */}
+        <div className="lg:hidden w-full p-4 border-b border-gray-200">
+          <div className="flex flex-col gap-3">
+            <div className="relative w-full">
+              <input
+                type="text"
+                placeholder="Search departments..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full px-4 py-3 pl-12 pr-10 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#0F4C81] text-sm"
+              />
+              <Search className="absolute left-4 top-3.5 text-gray-400" size={18} />
+              {searchTerm && (
+                <button onClick={clearSearch} className="absolute right-4 top-3.5 text-gray-400 hover:text-gray-600">
+                  <X size={18} />
+                </button>
+              )}
+              {searchTerm && (
+                <div className="mt-2 text-sm text-gray-600">Found {filteredDepartments.length} department{filteredDepartments.length !== 1 ? 's' : ''}</div>
+              )}
+            </div>
+
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="w-full bg-white rounded-lg shadow-sm p-4 flex items-center justify-between border border-gray-200"
+            >
+              <span className="font-semibold text-[#0F4C81]">Contact Navigation</span>
+              <Menu size={24} className="text-[#0F4C81]" />
+            </button>
+            
+            {isMobileMenuOpen && (
+              <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className={`w-full text-left px-4 py-3 transition text-sm ${
+                      activeSection === item.id ? 'bg-[#0F4C81] text-white' : 'text-gray-700 hover:bg-gray-100'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* ===== CONTENT SECTIONS - FULL WIDTH ===== */}
+        <div className="w-full px-4">
+          
+          {/* Contact Methods */}
+          <section id="contact-methods" className="w-full py-8 md:py-12">
+            <SectionTitle
+              title="How Can We Help You?"
+              subtitle="Reach out to the right office for your specific needs. We're here to assist with admissions, research, partnerships, and more."
+              centered
+            />
+            <div className="grid sm:grid-cols-2 gap-4 md:gap-6 mt-8 md:mt-10">
+              {contactMethods.map(({ title, icon: Icon, description }) => (
+                <div key={title} className="group bg-white rounded-2xl border border-gray-200 p-5 md:p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition">
+                  <div className="w-12 h-12 rounded-xl bg-[#0F4C81]/10 text-[#0F4C81] flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                    <Icon size={24} />
+                  </div>
+                  <h3 className="text-lg font-semibold text-[#17324D]">{title}</h3>
+                  <p className="mt-1 text-sm text-gray-600 leading-relaxed">{description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Quick Contact - Full Width Background */}
+          <section id="quick-contact" className="w-full bg-[#F7F9FC] py-8 md:py-12">
+            <div className="-mx-4 px-4">
+              <SectionTitle
+                title="Get in Touch"
+                subtitle="Contact our main office or reach out to specific departments for specialized inquiries."
+                centered
+              />
+              <div className="mt-6 md:mt-8">
+                <MainOfficeInfo />
+              </div>
+              <div className="grid sm:grid-cols-2 gap-4 md:gap-6 mt-6 md:mt-8">
+                {quickContactCards.map((card) => (
+                  <QuickContactCard key={card.id} card={card} />
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Contact Form */}
+          <section id="contact-form" className="w-full py-8 md:py-12">
+            <SectionTitle
+              title="We'd Love to Hear From You"
+              subtitle="Fill out the form below and we'll get back to you as soon as possible."
+              centered
+            />
+            <div className="mt-6 md:mt-8">
+              <ContactForm />
+            </div>
+          </section>
+
+          {/* Department Contacts - Full Width Background */}
+          <section id="departments" className="w-full bg-[#F7F9FC] py-8 md:py-12">
+            <div className="-mx-4 px-4">
+              <SectionTitle
+                title="Department Contacts"
+                subtitle="Connect with specific departments for specialized inquiries."
+                centered
+              />
+              <div className="mt-6 md:mt-8">
+                <DepartmentContactList departments={departmentContacts} />
+              </div>
+            </div>
+          </section>
+
+          {/* Social Media */}
+          <section id="social-media" className="w-full py-8 md:py-12">
+            <SectionTitle
+              title="Follow Us on Social Media"
+              subtitle="Stay updated with the latest news, events, and announcements from the Institute of Technology."
+              centered
+            />
+            <div className="mt-6 md:mt-8">
+              <SocialLinks />
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  );
+}

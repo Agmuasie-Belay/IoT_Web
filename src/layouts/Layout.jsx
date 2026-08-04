@@ -1,6 +1,6 @@
-import Header from "../components/common/Header";
-import Sidebar from "../components/common/Sidebar";
-import Footer from "../components/common/Footer";
+import Header from "../components/common/header";
+import Sidebar from "../components/common/sidebar";
+import Footer from "../components/common/footer";
 
 import { Outlet, useLocation } from "react-router-dom";
 
@@ -8,36 +8,39 @@ import Breadcrumb from "../components/common/Breadcrumb";
 
 export default function Layout() {
   const location = useLocation();
+  const isNewsRoute =
+    location.pathname === "/news-and-events" ||
+    location.pathname.startsWith("/news-and-events/");
 
-  // Hide sidebar on the home page
-  const showSidebar = location.pathname !== "/";
+  // Hide sidebar on the home page and all news pages
+  const showSidebar = location.pathname !== "/" && !isNewsRoute;
 
-  const isHomePage = location.pathname === "/";
+  const isFullWidthPage = location.pathname === "/" || isNewsRoute;
 
   return (
     <>
       <Header />
-      
-      <div className="max-w-7xl mx-auto ">
-        {isHomePage ? (
-          <main>
-            <Outlet />
-          </main>
-        ) : (
+
+      {isFullWidthPage ? (
+        <main>
+          <Outlet />
+        </main>
+      ) : (
+        <div className="max-w-7xl mx-auto ">
           <div className="flex flex-col lg:flex-row items-start">
             <aside className="w-full lg:w-72 lg:sticky shrink-0">
               <Sidebar />
             </aside>
 
             <main className="flex-1 min-w-0">
-              <div className=" border-gray-200 bg-white shadow-sm">
+              <div className="bg-white min-h-screen px-6 py-8 lg:px-8">
                 {/* <Breadcrumb /> */}
                 <Outlet />
               </div>
             </main>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <Footer />
     </>
