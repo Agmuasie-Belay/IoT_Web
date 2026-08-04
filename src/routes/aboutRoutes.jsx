@@ -12,7 +12,8 @@ import PastDirectors from "../components/about/PastDirectors";
 
 const aboutRoutes = (
   <Route path="/about">
-    <Route index element={<About />} />
+    {/* The index element is the landing page for About section */}
+    <Route index element={<About />} />{" "}
     <Route path="institute-overview" element={<InstituteOverview />} />
     <Route path="vision-mission" element={<VisionMission />} />
     <Route path="director-profile" element={<DirectorSection />} />

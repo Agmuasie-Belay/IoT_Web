@@ -36,50 +36,6 @@ export default function AboutLanding() {
   return (
     <main className="bg-white">
 
-      {/* Hero */}
-
-      {/* <section className="relative h-[520px] overflow-hidden">
-
-        <img src={heroImage} alt="Institute of Technology" className="absolute inset-0 w-full h-full object-cover" />
-
-        <div className="absolute inset-0 bg-blue-950/70"></div>
-
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-8 h-full flex items-center">
-
-          <div className="max-w-3xl text-white">
-
-            <span className="uppercase tracking-[0.3em] text-yellow-400 font-semibold">
-              About the Institute
-            </span>
-
-            <h1 className="mt-6 text-5xl md:text-6xl font-bold leading-tight">
-              Engineering the Future Through Innovation, Research and Excellence
-            </h1>
-
-            <p className="mt-8 text-xl text-blue-100 leading-9">
-              Discover the Institute of Technology at the University of Gondar,
-              its vision, leadership, history, and commitment to producing
-              globally competitive engineers, researchers, and innovators.
-            </p>
-
-            <div className="mt-10">
-
-              <Link
-                to="/about/overview"
-                className="inline-flex items-center gap-3 bg-yellow-500 hover:bg-yellow-400 text-blue-950 font-semibold px-8 py-4 rounded-xl transition"
-              >
-                Explore About the Institute
-                <ArrowRight size={20} />
-              </Link>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section> */}
-
       {/* Institute Overview */}
 
       <section className="py-24">
@@ -242,37 +198,11 @@ export default function AboutLanding() {
 
               </div>
 
-              <div>
-
-                <h3 className="text-3xl font-bold text-blue-900">
-                  Core Values
-                </h3>
-
-                <p className="text-slate-600 mt-2">
-                  Principles that shape our institutional culture.
-                </p>
-
-              </div>
+            
 
             </div>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-
-              {coreValues.map((value) => (
-
-                <div key={value} className="flex items-center gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-5">
-
-                  <CheckCircle size={20} className="text-yellow-500" />
-
-                  <span className="font-medium text-slate-800">
-                    {value}
-                  </span>
-
-                </div>
-
-              ))}
-
-            </div>
+          
 
             <div className="mt-10">
 
@@ -293,8 +223,11 @@ export default function AboutLanding() {
       </section>
 
             {/* Director Section Preview */}
-      <section className="grid lg:grid-cols-2 gap-14 items-center py-20 border-b border-slate-200">
-        <div>
+      
+      <section className="py-24">
+
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          
           <span className="text-sm font-semibold uppercase tracking-[0.25em] text-yellow-500">
             Leadership
           </span>
