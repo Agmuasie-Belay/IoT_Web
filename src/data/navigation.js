@@ -80,7 +80,33 @@ const navigation = [
 
   {
     title: "News & Events",
-    path: "/news-and-events"  
+    path: "/news-events",
+    children: [
+      {
+        title: "Latest News",
+        path: "/news-events/latest-news"
+      },
+      {
+        title: "Announcements",
+        path: "/news-events/announcements"
+      },
+      {
+        title: "Conferences",
+        path: "/news-events/conferences"
+      },
+      {
+        title: "Workshops",
+        path: "/news-events/workshops"
+      },
+      {
+        title: "Events Calendar",
+        path: "/news-events/events-calendar"
+      },
+      {
+        title: "News Archive",
+        path: "/news-events/news-archive"
+      }
+    ]
   },
     {
     title: "About",

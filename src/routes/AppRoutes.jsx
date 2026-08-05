@@ -8,8 +8,9 @@ import aboutRoutes from "./aboutRoutes";
 import admissionRoutes from "./admissionRoutes";
 import academicRoutes from "./academicRoutes";
 import researchRoutes from "./researchRoutes";
-import commonRoutes from "./commonRoutes";
+//import {commonRoutes} from "./commonRoutes";
 import contactRoutes from "./contactRoutes"
+import newsEventsRoutes  from './newsEventsRoutes.jsx'
 
 export default function AppRoutes() {
   return (
@@ -25,9 +26,12 @@ export default function AppRoutes() {
 
         {researchRoutes}
 
-        {commonRoutes}
+        
+        
 
         {contactRoutes}
+        {newsEventsRoutes}
+        
       </Route>
     </Routes>
   );
