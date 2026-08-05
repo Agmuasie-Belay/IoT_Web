@@ -25,7 +25,7 @@ export default function Layout() {
       ) : (
         <div className="w-full">
           <div className="flex flex-col lg:flex-row items-start">
-            <aside className="w-full lg:w-72 lg:sticky shrink-0">
+            <aside className="w-full lg:w-72 lg:sticky shrink-0 bg-[#f3f5f6]">
               <Sidebar />
             </aside>
 
