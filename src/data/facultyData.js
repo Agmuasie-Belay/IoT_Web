@@ -78,7 +78,7 @@ const facultyData = [
     coursesTaught: ["Operating System and System Programming","Micro Computer and Interfacing","Artificial Intelligence"],
   },
   {
-    id: 4,
+    id: 5,
     name: "Mr. Kindu Tigabu",
     position: "MSc",
     department: "Electrical and Computer Engineering",

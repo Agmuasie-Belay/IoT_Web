@@ -72,7 +72,7 @@ const articleData = {
   ]
 };
 
-export default function StanfordStyleArticle() {
+export default function Article() {
   const { slug } = useParams();
   const { articles } = articleData;
   const activeArticle = articles.find((entry) => entry.slug === slug) || articles[0];
@@ -107,11 +107,7 @@ export default function StanfordStyleArticle() {
       <main className="mx-auto w-full max-w-none px-0 sm:px-0 lg:px-0 xl:px-0">
         
         {/* Category Topic Header (Stanford Red/Cardinal Style Accent) */}
-        <div className="mb-4">
-          <span className="text-xs font-bold uppercase tracking-widest text-red-800">
-            {category}
-          </span>
-        </div>
+        
 
         {/* Title */}
         <h1 className="font-serif text-3xl font-normal leading-tight text-slate-900 sm:text-4xl md:text-5xl">

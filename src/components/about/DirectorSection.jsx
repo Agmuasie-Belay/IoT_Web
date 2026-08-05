@@ -8,7 +8,7 @@ import {
   Mail,
   Phone,
   MapPin,
-  Quote,
+  Quote,ArrowUpRight,
 } from "lucide-react";
 
 import directorImage from "../../assets/img/profile/director.png";
@@ -42,61 +42,28 @@ const priorities = [
 
 export default function DirectorSection() {
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-
-        {/* Section Heading */}
-
-        <div className="text-center max-w-3xl mx-auto mb-16">
-
-          <span className="uppercase tracking-[0.25em] text-yellow-500 font-semibold text-sm">
-            Leadership
-          </span>
-
-          <h2 className="mt-3 text-4xl md:text-5xl font-bold text-blue-900">
-            Message from the Director
-          </h2>
-
-          <div className="w-24 h-1 bg-yellow-500 rounded-full mx-auto mt-5"></div>
-
-          <p className="mt-6 text-lg text-slate-600 leading-8">
-            The Institute is committed to academic excellence,
-            research, innovation, and producing graduates who make
-            meaningful contributions to society.
-          </p>
-
-        </div>
-
-        {/* Director Profile */}
-
+    <section className="py-2 bg-white">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8">             
+        <h2 className="text-yellow-500 ">Abebe Worku Mekonnen, Scientific Director of Technology Institute </h2>
         <div className="grid lg:grid-cols-5 gap-12 items-center">
 
           {/* Image */}
-
           <div className="lg:col-span-2">
 
             <img
               src={directorImage}
               alt="Scientific Director"
-              className="rounded-3xl shadow-xl w-full object-cover"
+              className="rounded-3xl s w-full object-cover"
             />
 
           </div>
 
           {/* Biography */}
 
-          <div className="lg:col-span-3">
-
-            <span className="text-yellow-500 uppercase font-semibold tracking-widest">
-              Scientific Director
-            </span>
-
-            <h3 className="text-4xl font-bold text-blue-900 mt-3">
-              Dr. Abebe Worku Mekonnen
-            </h3>
-
+          <div className="lg:col-span-3">     
+          
             <p className="mt-6 text-slate-600 leading-8 text-lg">
-              Dr. Abebe Worku Mekonnen is a Professor of Civil
+              <a className="text-blue-900 text-bold hover:text-blue-800 " href="faculty.uog.edu.et/abebe-worku">Dr. Abebe Worku Mekonnen</a> is a Professor of Civil
               Engineering and the Scientific Director of the
               Institute of Technology, University of Gondar.
               He received his PhD from the Indian Institute
@@ -186,15 +153,10 @@ export default function DirectorSection() {
 
           <div className="text-center max-w-3xl mx-auto">
 
-            <span className="uppercase tracking-[0.25em] text-yellow-500 font-semibold text-sm">
-              Leadership Priorities
-            </span>
-
-            <h3 className="mt-3 text-4xl font-bold text-blue-900">
-              Strategic Priorities
-            </h3>
-
-            <p className="mt-5 text-lg text-slate-600">
+            <h2 className="uppercase tracking-[0.25em] text-yellow-500 text-left border-b-4 border-solid border-blue-900 font-bold text-sm">
+              Leadership Strategic Priorities
+            </h2>
+            <p className="mt-5 text-lg text-slate-700">
               The Director's Office is committed to strengthening
               education, research, innovation, and institutional
               partnerships.
@@ -202,7 +164,7 @@ export default function DirectorSection() {
 
           </div>
 
-          <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8 mt-14">
+          <div className="grid md:grid-cols-2 xl:grid-cols-2 gap-8 mt-14">
 
             {priorities.map((item) => {
               const Icon = item.icon;
@@ -210,9 +172,9 @@ export default function DirectorSection() {
               return (
                 <div
                   key={item.title}
-                  className="group bg-white rounded-3xl border border-slate-200 p-8 shadow-sm hover:shadow-xl hover:-translate-y-2 transition duration-300"
+                  className="group bg-white rounded-3xl border border-slate-200 p-8 shadow-sm "
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-blue-900 text-yellow-400 flex items-center justify-center mb-6 group-hover:scale-110 transition">
+                  <div className="w-16 h-16 rounded-2xl bg-blue-900 text-yellow-400 flex items-center justify-center mb-6 ">
 
                     <Icon size={30} />
 

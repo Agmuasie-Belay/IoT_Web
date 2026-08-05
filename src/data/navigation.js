@@ -37,7 +37,15 @@ const navigation = [
       {
         title: "Student Services",
         path: "/student-academics/student-service"
-      },     
+      },
+      {
+        title: "Academic Calendar",
+        path: "/student-academics/academic-calendar"
+      }, 
+      {
+        title: "Career Development",
+        path: "/student-academics/career-development"
+      },    
     ]
   },
 

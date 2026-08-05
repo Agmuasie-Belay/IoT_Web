@@ -116,7 +116,7 @@
 /* Grid */
 .faculty-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem;
 }
 
@@ -125,42 +125,34 @@
   background: white;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;  
   display: flex;
   flex-direction: column;
 }
 
-.faculty-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
-}
-
 .card-image {
-  height: 200px;
+  min-height: 220px;
   background: #e9edf2;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: hidden;
+  padding: 0;
 }
 
 .card-image img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: 200px;
+  object-fit: contain;
+  object-position: center;
+  background-color: #f5f7fa;
   transition: transform 0.3s ease;
 }
-
-.faculty-card:hover .card-image img {
-  transform: scale(1.03);
-}
-
 .initials-fallback {
   font-size: 3rem;
   font-weight: 300;
-  color: #8b1e3f;
+  color: #FCD116;
   background: #f0f0f0;
   width: 100%;
   height: 100%;
@@ -194,8 +186,8 @@
 }
 
 .profile-link:hover {
-  color: #8b1e3f;
-  border-bottom-color: #8b1e3f;
+  color: #FCD116;
+  border-bottom-color: #FCD116;
 }
 
 .link-arrow {
@@ -206,7 +198,7 @@
 
 .profile-link:hover .link-arrow {
   transform: translate(2px, -2px);
-  color: #8b1e3f;
+  color: #FCD116;
 }
 
 /* Position line: e.g., "Professor of Computer Engineering" */
