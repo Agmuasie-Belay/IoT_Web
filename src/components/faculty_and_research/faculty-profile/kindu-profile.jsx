@@ -53,7 +53,7 @@ export default function FacultyProfile() {
       <div className="max-w-5xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
 
         {/* Header */}
-        <div className="bg-blue-700 text-white p-8 flex flex-col md:flex-row items-center gap-8">
+        <div className="bg-blue-900 text-white p-8 flex flex-col md:flex-row items-center gap-8">
 
           <img
             src={facultyPhoto}
@@ -62,7 +62,7 @@ export default function FacultyProfile() {
           />
 
           <div>
-            <h1 className="text-4xl font-bold">{faculty.name}</h1>
+            <h1 className="text-4xl font-bold text-gray-900">{faculty.name}</h1>
             <p className="text-xl mt-2">{faculty.designation}</p>
             <p>{faculty.department}</p>
           </div>
@@ -74,7 +74,7 @@ export default function FacultyProfile() {
 
           {/* Qualifications */}
           <section>
-            <h2 className="text-2xl font-bold text-blue-700 mb-3">
+            <h2 className="text-2xl font-bold text-blue-900 mb-3">
               Qualifications
             </h2>
 

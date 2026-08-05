@@ -7,7 +7,7 @@ export default function StudentServicesContent() {
     <div className="bg-white text-[#17324D] font-sans antialiased selection:bg-[#0F4C81] selection:text-white">
       
       {/* 1. Hero Section */}
-      <section className="relative h-[650px] overflow-hidden">
+      <section className="relative h-[650px] px-4 py-0 overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&q=80&w=2000"
           className="absolute inset-0 w-full h-full object-cover"
@@ -31,10 +31,10 @@ export default function StudentServicesContent() {
       </section>
 
       {/* 2. Alternating Full-Width Image and Text Sections */}
-      <div className="divide-y divide-gray-100">
+      <div className="px-0 divide-y divide-gray-100">
 
         {/* Section 1: Dormitory (Image | Text) */}
-        <section className="max-w-7xl mx-auto py-24 px-6 lg:px-8">
+        <section className="max-w-7xl mx-auto py-8 px-4 lg:px-4">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
             <div className="overflow-hidden rounded-xl shadow-xl">
               <img
@@ -67,7 +67,7 @@ export default function StudentServicesContent() {
         </section>
 
         {/* Section 2: Cafeteria (Text | Image) */}
-        <section className="max-w-7xl mx-auto py-24 px-6 lg:px-8">
+        <section className="max-w-7xl mx-auto py-8 px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
             <div className="order-2 lg:order-1">
               <p className="uppercase tracking-widest text-[#FDB813] text-sm font-bold">
@@ -100,7 +100,7 @@ export default function StudentServicesContent() {
         </section>
 
         {/* Section 3: Library (Image | Text) */}
-        <section className="max-w-7xl mx-auto py-24 px-6 lg:px-8">
+        <section className="max-w-7xl mx-auto py-8 px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
             <div className="overflow-hidden rounded-xl shadow-xl">
               <img
@@ -133,7 +133,7 @@ export default function StudentServicesContent() {
         </section>
 
         {/* Section 4: Health Center (Text | Image) */}
-        <section className="max-w-7xl mx-auto py-24 px-6 lg:px-8">
+        <section className="max-w-7xl mx-auto py-8 px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
             <div className="order-2 lg:order-1">
               <p className="uppercase tracking-widest text-[#FDB813] text-sm font-bold">
@@ -165,7 +165,7 @@ export default function StudentServicesContent() {
         </section>
 
         {/* Section 5: Innovation MakerSpace (Image | Text) */}
-        <section className="max-w-7xl mx-auto py-24 px-6 lg:px-8">
+        <section className="max-w-7xl mx-auto py-8 px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
             <div className="overflow-hidden rounded-xl shadow-xl">
               <img
@@ -199,7 +199,7 @@ export default function StudentServicesContent() {
       </div>
 
       {/* 3. Campus Life Gallery Grid */}
-      <section className="bg-[#fff] py-24 border-t border-[#0F4C81]/15">
+      <section className="bg-[#fff] py-8 border-t border-[#0F4C81]/15">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="mb-12">
             <p className="uppercase tracking-widest text-[#FDB813] text-sm font-bold">

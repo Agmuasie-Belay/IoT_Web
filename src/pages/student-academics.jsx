@@ -1,5 +1,4 @@
 import "../css/student-academics.css";
-
 const academicPrograms = [
   {
     title: "Undergraduate Programs",
@@ -137,35 +136,8 @@ export default function StudentsAcademics() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* Important Dates */}
-      <section className="sa-section sa-section-alt">
-        <div className="sa-container">
-          <h2 className="sa-section-header">Important Dates</h2>
-          <div className="sa-calendar-grid">
-            <div className="sa-calendar-column">
-              <h3>Academic Calendar 2026/27</h3>
-              <ul>
-                {calendarEvents.map((item, i) => (
-                  <li key={i}>{item.event} <span className="sa-date">{item.date}</span></li>
-                ))}
-              </ul>
-            </div>
-            <div className="sa-calendar-column">
-              <h3>Application Deadlines</h3>
-              <ul>
-                {deadlines.map((item, i) => (
-                  <li key={i}>{item.event} <span className="sa-date">{item.date}</span></li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Quick Links */}
-      <section className="sa-quick-links">
+      </section>   
+      <section className="w-full border-t border-gray-200 py-12">
         <div className="sa-container">
           <div className="sa-quick-links-grid">
             {quickLinks.map((link) => (

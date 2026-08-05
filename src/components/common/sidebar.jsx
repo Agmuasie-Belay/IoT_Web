@@ -16,7 +16,7 @@ export default function Sidebar() {
 
   return (
     <aside
-      className="<aside hidden lg:block lg:w-72 shrink-0 border border-gray-200 bg-white p-6"
+      className="<aside hidden lg:block lg:w-72 shrink-0 bg-[#f9fafd] p-6"
 > 
       {/* Section Title */}
 
@@ -42,7 +42,7 @@ function SidebarItem({ item }) {
           `group block rounded-md px-4 py-2.5 text-[16px] font-medium transition-all duration-200
           ${
             isActive
-              ? `border-l-4 border-blue-800 bg-blue-50 text-blue-900`
+              ? `border-l-6 border-blue-800  text-blue-900`
               : `text-gray-700 hover:bg-gray-50 hover:text-blue-800`
           }
 
@@ -53,13 +53,13 @@ function SidebarItem({ item }) {
       </NavLink>
 
       {item.children && (
-        <ul className="ml-4 mt-1 space-y-1 border-l border-gray-200 pl-3">
+        <ul className="ml-4 mt-1 space-y-1 border-l border-gray-200 pl-3 bg-[#f9fafd]">
           {item.children.map((sub) => (
             <li key={sub.title}>
               <NavLink
                 to={sub.path}
                 className={({ isActive }) =>
-                  `block rounded-md px-3 py-2 text-sm transition-colors
+                  `block px-3 py-2 text-sm transition-colors
                   ${
                     isActive
                       ? `bg-blue-50 font-semibold text-blue-800`

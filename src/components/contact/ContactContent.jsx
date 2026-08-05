@@ -61,19 +61,21 @@ export default function ContactContent() {
   return (
     <div className="flex w-full min-h-screen bg-white">
       
-      {/* ===== SIDEBAR - LEFT (ZERO PADDING, STARTS AT EDGE) ===== */}
-      <aside className="hidden lg:block w-[250px] min-h-screen border-r border-gray-200 bg-white flex-shrink-0">
-        <div className="sticky top-24">
-          <h2 className="text-xl font-bold text-[#0F4C81] mb-6 pt-6 pl-3">Contact</h2>
+      {/* ===== SIDEBAR - LEFT (EXACTLY LIKE ABOUT PAGE) ===== */}
+      <aside className="hidden lg:block w-[280px] min-h-screen border-r border-gray-200 bg-white flex-shrink-0">
+        <div className="sticky top-24 p-6">
+          {/* Section Title - Like About Page */}
+          <h3 className="text-lg font-bold text-blue-800 mb-6">Contact</h3>
+          
           <nav className="space-y-1">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`w-full text-left pl-3 pr-2 py-2.5 transition text-sm font-medium ${
+                className={`w-full text-left px-4 py-2.5 rounded text-sm transition-all duration-200 ${
                   activeSection === item.id
-                    ? "bg-[#0F4C81] text-white"
-                    : "text-gray-700 hover:bg-gray-100"
+                    ? "border-l-4 border-blue-800 bg-blue-50 text-blue-900 font-medium"
+                    : "text-gray-700 hover:bg-gray-50 hover:text-blue-800"
                 }`}
               >
                 {item.label}
@@ -83,14 +85,14 @@ export default function ContactContent() {
         </div>
       </aside>
 
-      {/* ===== RIGHT COLUMN - FULL REMAINING WIDTH ===== */}
+      {/* ===== RIGHT COLUMN - FULL WIDTH ===== */}
       <div className="flex-1 w-full min-w-0">
         
-        {/* Hero Section - FULL WIDTH */}
+        {/* Hero Section - Full Width */}
         <div className="relative overflow-hidden bg-gradient-to-r from-blue-950 via-blue-900 to-blue-800 text-white w-full">
           <div className="absolute inset-0 bg-black/30"></div>
           <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: `url('${bgImage}')` }}></div>
-          <div className="relative py-16 md:py-20 px-4">
+          <div className="relative px-6 lg:px-8 py-16 md:py-20">
             <div className="max-w-4xl">
               <p className="uppercase tracking-[0.3em] text-yellow-400 font-semibold text-sm mb-3">Institute of Technology</p>
               <h1 className="text-4xl md:text-5xl lg:text-[40px] font-bold leading-[1.2] tracking-[-0.02em]">Get in Touch With Us</h1>
@@ -99,7 +101,7 @@ export default function ContactContent() {
           </div>
         </div>
 
-        {/* Mobile: Search + Navigation */}
+        {/* Mobile Navigation */}
         <div className="lg:hidden w-full p-4 border-b border-gray-200">
           <div className="flex flex-col gap-3">
             <div className="relative w-full">
@@ -136,7 +138,9 @@ export default function ContactContent() {
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
                     className={`w-full text-left px-4 py-3 transition text-sm ${
-                      activeSection === item.id ? 'bg-[#0F4C81] text-white' : 'text-gray-700 hover:bg-gray-100'
+                      activeSection === item.id
+                        ? "border-l-4 border-blue-800 bg-blue-50 text-blue-900 font-medium"
+                        : "text-gray-700 hover:bg-gray-50 hover:text-blue-800"
                     }`}
                   >
                     {item.label}
@@ -147,11 +151,11 @@ export default function ContactContent() {
           </div>
         </div>
 
-        {/* ===== CONTENT SECTIONS - FULL WIDTH ===== */}
-        <div className="w-full px-4">
+        {/* ===== ALL CONTENT SECTIONS ===== */}
+        <div className="px-6 lg:px-8 py-8 md:py-12 w-full">
           
           {/* Contact Methods */}
-          <section id="contact-methods" className="w-full py-8 md:py-12">
+          <section id="contact-methods" className="mb-12 md:mb-16">
             <SectionTitle
               title="How Can We Help You?"
               subtitle="Reach out to the right office for your specific needs. We're here to assist with admissions, research, partnerships, and more."
@@ -170,9 +174,9 @@ export default function ContactContent() {
             </div>
           </section>
 
-          {/* Quick Contact - Full Width Background */}
-          <section id="quick-contact" className="w-full bg-[#F7F9FC] py-8 md:py-12">
-            <div className="-mx-4 px-4">
+          {/* Quick Contact */}
+          <section id="quick-contact" className="mb-12 md:mb-16 bg-[#F7F9FC] p-6 md:p-8 rounded-2xl -mx-6 lg:-mx-8">
+            <div className="px-6 lg:px-8">
               <SectionTitle
                 title="Get in Touch"
                 subtitle="Contact our main office or reach out to specific departments for specialized inquiries."
@@ -190,7 +194,7 @@ export default function ContactContent() {
           </section>
 
           {/* Contact Form */}
-          <section id="contact-form" className="w-full py-8 md:py-12">
+          <section id="contact-form" className="mb-12 md:mb-16">
             <SectionTitle
               title="We'd Love to Hear From You"
               subtitle="Fill out the form below and we'll get back to you as soon as possible."
@@ -201,9 +205,9 @@ export default function ContactContent() {
             </div>
           </section>
 
-          {/* Department Contacts - Full Width Background */}
-          <section id="departments" className="w-full bg-[#F7F9FC] py-8 md:py-12">
-            <div className="-mx-4 px-4">
+          {/* Department Contacts */}
+          <section id="departments" className="mb-12 md:mb-16 bg-[#F7F9FC] p-6 md:p-8 rounded-2xl -mx-6 lg:-mx-8">
+            <div className="px-6 lg:px-8">
               <SectionTitle
                 title="Department Contacts"
                 subtitle="Connect with specific departments for specialized inquiries."
@@ -216,7 +220,7 @@ export default function ContactContent() {
           </section>
 
           {/* Social Media */}
-          <section id="social-media" className="w-full py-8 md:py-12">
+          <section id="social-media">
             <SectionTitle
               title="Follow Us on Social Media"
               subtitle="Stay updated with the latest news, events, and announcements from the Institute of Technology."
