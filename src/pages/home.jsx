@@ -12,6 +12,7 @@ import {
   ChevronRight,
   Play,
 } from "lucide-react";
+import { motion } from "framer-motion";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
 

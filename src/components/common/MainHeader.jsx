@@ -40,7 +40,7 @@ export default function Header() {
                 UNIVERSITY OF GONDAR
               </p>
 
-              <h3 className="text-xl md:text-2xl font-bold text-blue-800 text-uppercase leading-tight">
+              <h3 className="text-xl md:text-xl font-bold text-blue-800 text-uppercase leading-tight">
                 INSTITUTE OF TECHNOLOGY
               </h3>
             </div>
@@ -74,7 +74,10 @@ export default function Header() {
               </>
             ) : (
               <>
-                <Menu size={32} className="text-blue-900 hover:cursor-pointer" />
+                <Menu
+                  size={32}
+                  className="text-blue-900 hover:cursor-pointer"
+                />
                 <span>Menu</span>
               </>
             )}
@@ -86,37 +89,39 @@ export default function Header() {
 
       <nav
         className={`${
-          isScrolled ? "fixed top-0 left-0 right-0" : ""
-        } z-50 hidden lg:block bg-white border-t border-gray-200`}
+          isScrolled ? "fixed top-0 left-0 right-0 shadow-md" : ""
+        } z-50 hidden lg:block bg-white border-t border-slate-200 transition-all duration-300`}
       >
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between min-h-16">
+            {/* Sticky Logo */}
+
             {isScrolled && (
               <div className="flex items-center gap-3 shrink-0 py-2">
                 <img
                   src={logo}
                   alt="University Logo"
-                  className="h-15 w-15 object-contain"
+                  className="h-12 w-12 object-contain"
                 />
-                <span className="whitespace-nowrap">
-                  <span className="block text-xs font-semibold tracking-wider text-gray-500">
-                    UNIVERSITY OF GONDAR
-                  </span>
-                  <h3 className="text-xl md:text-2xl font-bold text-blue-800 text-uppercase leading-tight">
+
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                    University of Gondar
+                  </p>
+
+                  <h3 className="text-lg font-bold uppercase tracking-tight text-blue-900 leading-tight">
                     Institute of Technology
                   </h3>
-                </span>
+                </div>
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-1 ml-auto">
-            {navigation.map((item) => (
-              <MegaMenu
-                key={item.title}
-                item={item}
-                onNavigate={closeMenu}
-              />
-            ))}
+            {/* Navigation */}
+
+            <div className="flex items-center justify-end gap-2 ml-auto">
+              {navigation.map((item) => (
+                <MegaMenu key={item.title} item={item} onNavigate={closeMenu} />
+              ))}
             </div>
           </div>
         </div>
@@ -125,10 +130,7 @@ export default function Header() {
       {/* Mobile Navigation */}
 
       {menuOpen && (
-        <MobileMenu
-          navigation={navigation}
-          onNavigate={closeMenu}
-        />
+        <MobileMenu navigation={navigation} onNavigate={closeMenu} />
       )}
     </header>
   );

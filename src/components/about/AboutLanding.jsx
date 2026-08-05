@@ -1,5 +1,19 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, GraduationCap, Microscope, Cpu, Users, Eye, Target, Gem, CheckCircle, LucideBuilding2 , Phone, MapPin, Clock} from "lucide-react";
+import {
+  ArrowRight,
+  GraduationCap,
+  Microscope,
+  Cpu,
+  Users,
+  Eye,
+  Target,
+  Gem,
+  CheckCircle,
+  LucideBuilding2,
+  Phone,
+  MapPin,
+  Clock,
+} from "lucide-react";
 
 import heroImage from "../../assets/img/campus/iot-campus.jpg";
 import directorImage from "../../assets/img/profile/director.png";
@@ -35,17 +49,12 @@ const coreValues = [
 export default function AboutLanding() {
   return (
     <main className="bg-white">
-
       {/* Institute Overview */}
 
       <section className="py-24">
-
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-
             <div>
-
               <span className="uppercase tracking-[0.25em] text-yellow-500 font-semibold text-sm">
                 Institute Overview
               </span>
@@ -72,62 +81,45 @@ export default function AboutLanding() {
                 Explore Institute Overview
                 <ArrowRight size={18} />
               </Link>
-
             </div>
 
             <div>
-
               <img
                 src={heroImage}
                 alt="Institute Overview"
                 className="rounded-3xl shadow-2xl h-[500px] w-full object-cover"
               />
-
             </div>
-
           </div>
 
           <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8 mt-20">
-
             {focusAreas.map((item) => {
-
               const Icon = item.icon;
 
               return (
-
-                <div key={item.title} className="group bg-white rounded-3xl border border-slate-200 p-8 shadow-sm hover:shadow-xl hover:-translate-y-2 transition">
-
+                <div
+                  key={item.title}
+                  className="group bg-white rounded-3xl border border-slate-200 p-8 shadow-sm hover:shadow-xl hover:-translate-y-2 transition"
+                >
                   <div className="w-16 h-16 rounded-2xl bg-blue-900 text-yellow-400 flex items-center justify-center mb-6 group-hover:scale-110 transition">
-
                     <Icon size={30} />
-
                   </div>
 
                   <h3 className="text-xl font-bold text-slate-900">
                     {item.title}
                   </h3>
-
                 </div>
-
               );
-
             })}
-
           </div>
-
         </div>
-
       </section>
 
-  
       {/* Vision & Mission */}
 
       <section className="py-24 bg-slate-50">
-
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-
           <div className="text-center max-w-3xl mx-auto">
-
             <span className="uppercase tracking-[0.25em] text-yellow-500 font-semibold text-sm">
               Vision & Mission
             </span>
@@ -141,71 +133,46 @@ export default function AboutLanding() {
               foundation that guides education, research, innovation, and
               institutional development.
             </p>
-
           </div>
 
           <div className="grid lg:grid-cols-2 gap-10 mt-16">
-
             <div className="bg-white rounded-3xl p-10 border border-slate-200 shadow-sm">
-
               <div className="w-16 h-16 rounded-2xl bg-blue-900 text-yellow-400 flex items-center justify-center mb-8">
-
                 <Eye size={30} />
-
               </div>
 
-              <h3 className="text-3xl font-bold text-blue-900 mb-6">
-                Vision
-              </h3>
+              <h3 className="text-3xl font-bold text-blue-900 mb-6">Vision</h3>
 
               <p className="text-slate-600 leading-8">
-                To become a leading Institute of Technology recognized nationally
-                and internationally for excellence in engineering education,
-                research, innovation, and technological advancement.
+                To become a leading Institute of Technology recognized
+                nationally and internationally for excellence in engineering
+                education, research, innovation, and technological advancement.
               </p>
-
             </div>
 
             <div className="bg-white rounded-3xl p-10 border border-slate-200 shadow-sm">
-
               <div className="w-16 h-16 rounded-2xl bg-blue-900 text-yellow-400 flex items-center justify-center mb-8">
-
                 <Target size={30} />
-
               </div>
 
-              <h3 className="text-3xl font-bold text-blue-900 mb-6">
-                Mission
-              </h3>
+              <h3 className="text-3xl font-bold text-blue-900 mb-6">Mission</h3>
 
               <p className="text-slate-600 leading-8">
                 To provide quality engineering education, conduct impactful
                 research, foster innovation, and produce competent graduates
                 capable of addressing national and global challenges.
               </p>
-
             </div>
-
           </div>
 
           <div className="bg-white rounded-3xl p-10 border border-slate-200 shadow-sm mt-16">
-
             <div className="flex items-center gap-5 mb-10">
-
               <div className="w-16 h-16 rounded-2xl bg-blue-900 text-yellow-400 flex items-center justify-center">
-
                 <Gem size={30} />
-
               </div>
-
-            
-
             </div>
 
-          
-
             <div className="mt-10">
-
               <Link
                 to="/about/vision-mission"
                 className="inline-flex items-center gap-2 text-blue-900 font-semibold hover:text-yellow-600 transition"
@@ -213,21 +180,15 @@ export default function AboutLanding() {
                 Explore Vision, Mission & Core Values
                 <ArrowRight size={18} />
               </Link>
-
             </div>
-
           </div>
-
         </div>
-
       </section>
 
-            {/* Director Section Preview */}
-      
-      <section className="py-24">
+      {/* Director Section Preview */}
 
+      <section className="py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          
           <span className="text-sm font-semibold uppercase tracking-[0.25em] text-yellow-500">
             Leadership
           </span>
@@ -318,9 +279,7 @@ export default function AboutLanding() {
           <div className="rounded-2xl border border-slate-200 bg-white p-8 hover:shadow-lg transition">
             <Phone className="text-blue-900 mb-5" size={34} />
 
-            <h3 className="text-xl font-bold text-slate-900">
-              Contact Office
-            </h3>
+            <h3 className="text-xl font-bold text-slate-900">Contact Office</h3>
 
             <p className="mt-4 text-slate-600 leading-7">
               Reach the Director's Office regarding institutional matters,
@@ -362,10 +321,10 @@ export default function AboutLanding() {
           <div className="w-20 h-1 bg-yellow-500 rounded-full mt-5"></div>
 
           <p className="mt-8 text-lg leading-8 text-slate-600">
-            Whether you are a prospective student, researcher, industry
-            partner, alumnus, or visitor, the Institute welcomes you to explore
-            our modern learning environment, laboratories, research centers,
-            and vibrant academic community.
+            Whether you are a prospective student, researcher, industry partner,
+            alumnus, or visitor, the Institute welcomes you to explore our
+            modern learning environment, laboratories, research centers, and
+            vibrant academic community.
           </p>
 
           <div className="grid sm:grid-cols-2 gap-6 mt-10">
@@ -398,8 +357,6 @@ export default function AboutLanding() {
           </div>
         </div>
       </section>
-
-      </main>
-
-            )}
-
+    </main>
+  );
+}
