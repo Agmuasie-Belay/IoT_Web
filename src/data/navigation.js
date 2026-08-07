@@ -135,16 +135,13 @@ const navigation = [
       {
         title: "History of the Institute",
         path: "/about/history-of-the-institute",
-        children:[
+      children:[
           {title:"Past Directors",
-          path:"/about/history-of-the-institute/past-directors"
-         } ,
-         {title:"Major Milestones",
-         path:"/about/history-of-the-institute/milestones"}
-        ]
-      }
-    ]
+          path:"/about/history-of-the-institute/past-directors"}]
+         
+      
+    
   } 
 
-];
+]}];
 export default navigation;

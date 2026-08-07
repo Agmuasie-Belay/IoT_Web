@@ -1,19 +1,7 @@
-import { 
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Play
-} from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
 
-import {motion} from "framer-motion";
+import { motion } from "framer-motion";
 
-import {
-  fadeLeft
-} from "./AnimationVariants";
+import { fadeLeft } from "./AnimationVariants";
 
-import {
-  useState,
-  useEffect,
-  useCallback,
-  useRef
-} from "react";
+import { useState, useEffect, useCallback, useRef } from "react";

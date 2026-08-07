@@ -30,7 +30,7 @@ export default function Layout() {
             </aside>
 
             <main className="flex-1 min-w-0 w-full">
-              <div className="bg-white min-h-screen px-6 py-8 lg:px-8 w-full">
+              <div className="bg-white min-h-screen  w-full">
                 {/* <Breadcrumb /> */}
                 <Outlet />
               </div>
