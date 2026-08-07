@@ -3,12 +3,11 @@ import { ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function MegaMenu({ item, onNavigate }) {
-  const hasChildren = item.children?.length > 0;
 
   const baseClasses =
-  "group relative flex items-center gap-1.5 px-4 text-[15px] font-semibold tracking-wide transition-all duration-300";
+  "group relative flex items-center gap-1.5 px-4 text-[0.5] font-semibold tracking-wide transition-all duration-300";
   return (
-    <div className="relative">
+    <div className="relative h-fit">
       {item.path ? (
         <NavLink
           to={item.path}
@@ -44,11 +43,7 @@ export default function MegaMenu({ item, onNavigate }) {
         >
           <span>{item.title}</span>
 
-          {hasChildren && (
-            <motion.div whileHover={{ rotate: 180 }} transition={{ duration: 0.25 }}>
-              <ChevronDown size={16} className="text-slate-500" />
-            </motion.div>
-          )}
+          
 
           <motion.span
             initial={{ scaleX: 0 }}

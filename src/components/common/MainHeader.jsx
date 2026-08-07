@@ -90,10 +90,10 @@ export default function Header() {
       <nav
         className={`${
           isScrolled ? "fixed top-0 left-0 right-0 shadow-md" : ""
-        } z-50 hidden lg:block bg-white border-t border-slate-200 transition-all duration-300`}
+        } z-50 hidden lg:block bg-white border-t  border-slate-200 transition-all duration-300`}
       >
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center justify-between min-h-16">
+          <div className="flex items-center justify-between p-2">
             {/* Sticky Logo */}
 
             {isScrolled && (
@@ -105,11 +105,11 @@ export default function Header() {
                 />
 
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                  <p className="text-0.5rem font-semibold uppercase tracking-[0.18em] text-slate-500">
                     University of Gondar
                   </p>
 
-                  <h3 className="text-lg font-bold uppercase tracking-tight text-blue-900 leading-tight">
+                  <h3 className="text-0.75rem tracking-[18em] font-bold uppercase tracking-tight text-blue-900 leading-tight">
                     Institute of Technology
                   </h3>
                 </div>
