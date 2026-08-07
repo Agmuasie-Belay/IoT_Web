@@ -38,17 +38,17 @@ export default function FacultyDirectory() {
         <div className="faculty-container">
             <div className="faculty-header">
                 <h2>Faculty Directory</h2>
-                <p className="subtitle">Search faculty by name, department, or title.</p>
+             
             </div>
 
             <div className="faculty-controls">
                 <label className="search-wrapper">
-                    <span className="visually-hidden">Search faculty</span>
+                    <span className="visually-hidden">Search faculty </span>
                     <input
                         type="text"
                         value={searchTerm}
                         onChange={(event) => setSearchTerm(event.target.value)}
-                        placeholder="Search faculty"
+                        placeholder="Search faculty by name, department, or title"
                     />
                     {searchTerm && (
                         <button
@@ -92,11 +92,11 @@ export default function FacultyDirectory() {
                             <div className="card-content">
                                 <h2>
                                     <Link to={`/faculty-research/faculty/${faculty.id}`} className="profile-link">
-                                        {faculty.name}
+                                        {faculty.name} ({faculty.position})
                                         <span className="link-arrow">→</span>
                                     </Link>
                                 </h2>
-                                <span className="position">{faculty.position}</span>
+                        
                                 <p className="text-gray-900">{faculty.department}</p>
                             </div>
                         </div>
