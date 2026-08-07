@@ -15,7 +15,9 @@ import {
 import { motion } from "framer-motion";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
-
+import AtseFasil from "../assets//video/Atsefasil.mp4";
+import FasilLib from "../assets//video/FasilLibWork.mp4";
+import { video } from "framer-motion/client";
 const news = [
   { title: "Institute Launches AI and Robotics Laboratory", date: "July 15, 2026", link: "/news-and-events/digital-transformation" },
   { title: "Applications Open for Postgraduate Programs", date: "July 10, 2026", link: "/news-and-events/digital-transformation" },
@@ -42,7 +44,7 @@ const heroSlides = [
       "Shaping the future through world-class education, research, and innovation for sustainable development.",
     cta: "Explore Programs",
     ctaLink: "#programs",
-    video: "/videos/hero-campus.mp4",
+    video: FasilLib,
     poster: "/images/hero-campus-poster.jpg",
   },
   {
@@ -52,7 +54,7 @@ const heroSlides = [
       "From AI and robotics to sustainable energy — our labs are solving tomorrow's challenges today.",
     cta: "Our Research",
     ctaLink: "#research",
-    video: "/videos/hero-research.mp4",
+    video: AtseFasil,
     poster: "/images/hero-research-poster.jpg",
   },
   {
@@ -142,34 +144,34 @@ function VideoHero() {
               playsInline
               poster={slide.poster}
             >
-              <source src={slide.video} type="video/mp4" />
+            <source src={slide.video} type="video/mp4" />
             </video>
 
             {/* Dark Overlay */}
             <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/45 to-black/55 z-[1]" />
 
             {/* Content */}
-            <div className="relative z-[2] h-full flex flex-col justify-center items-center text-center px-6 max-w-3xl mx-auto text-white">
-              <span className="text-sm font-medium tracking-[0.08em] uppercase opacity-85 mb-3">
+            <div className="relative z-[2] h-full flex flex-col justify-center items-center text-center px-6 max-w-3xl mx-auto ">
+              <span className="text-sm font-medium tracking-[0.08em] uppercase opacity-85 mb-3 text-white drop-shadow-md">
                 {slide.subtitle}
               </span>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight mb-4 drop-shadow-lg">
+              <h1 className="text-yellow-400 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-600 leading-tight mb-4 drop-shadow-lg">
                 {slide.title}
               </h1>
-              <p className="text-base sm:text-lg md:text-xl leading-relaxed opacity-90 max-w-2xl mb-7 drop-shadow-md">
+              <p className="text-white text-base sm:text-lg md:text-xl leading-relaxed opacity-90 max-w-2xl mb-7 drop-shadow-md">
                 {slide.description}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
                 <a
                   href={slide.ctaLink}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white text-neutral-900 font-medium text-sm hover:bg-neutral-100 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-blue-800 text-white font-medium text-sm hover:bg-neutral-900 transition-colors"
                 >
                   {slide.cta}
                   <ArrowRight size={18} />
                 </a>
                 <a
                   href="#apply"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-white/30 text-white font-medium text-sm hover:bg-white/10 transition-colors backdrop-blur-sm"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-yellow-400 rounded-lg border border-yellow-800/30 text-blue-800 font-medium text-sm hover:bg-white/10 transition-colors backdrop-blur-sm"
                 >
                   Apply Now
                 </a>
