@@ -3,7 +3,12 @@
 :root {
   font-family: 'Messina Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
-
+@theme {
+  --font-tech: "Inter", sans-serif;
+  --font-industrial: "IBM Plex Sans", sans-serif;
+  --font-header: "Montserrat", sans-serif;
+  --font-future: "Space Grotesk", sans-serif;
+}
 html {
   font-family: inherit;
   font-size: 16px;

@@ -64,15 +64,15 @@ export default function Footer() {
               <img
                 src={logo}
                 alt="University Logo"
-                className="h-12 w-auto object-contain bg-white/10 p-1.5 rounded"
+                className="h-20 w-auto object-contain bg-white/10 p-1.5 rounded"
               />
               <div>
-                <span className="block text-[11px] font-bold tracking-[0.14em] text-[#B26F2D] uppercase">
+                <span className="block text-[11px] font-bold tracking-[0.14em] text-yellow-400 uppercase">
                   University of Gondar
                 </span>
-                <h2 className="text-[22px] font-bold text-[#0D47A1] transition-colors leading-tight">
+                <span className="text-1.01rem text-industrial  font-bold uppercase tracking-tight text-blue-700 leading-tight">
                   Institute of Technology
-                </h2>
+                </span>
               </div>
             </Link>
 

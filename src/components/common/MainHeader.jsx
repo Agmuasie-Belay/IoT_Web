@@ -36,13 +36,13 @@ export default function Header() {
             />
 
             <div>
-              <p className="block text-xs font-semibold tracking-wider text-gray-500">
+              <span className="block text-[14px] font-bold tracking-[0.14em] text-yellow-400 uppercase">
                 UNIVERSITY OF GONDAR
-              </p>
+              </span>
 
-              <h3 className="text-xl md:text-xl font-bold text-blue-800 text-uppercase leading-tight">
-                INSTITUTE OF TECHNOLOGY
-              </h3>
+              <h4 className="text-1.21rem text-industrial  font-bold uppercase tracking-tight text-blue-700 leading-tight">
+                Institute of Technology
+              </h4>
             </div>
           </div>
 
@@ -105,13 +105,13 @@ export default function Header() {
                 />
 
                 <div>
-                  <p className="text-0.5rem font-semibold uppercase tracking-[0.18em] text-slate-500">
+                  <span className="block text-[13px] font-bold tracking-[0.14em] text-yellow-400 uppercase">
                     University of Gondar
-                  </p>
+                  </span>
 
-                  <h3 className="text-0.75rem tracking-[18em] font-bold uppercase tracking-tight text-blue-900 leading-tight">
+                  <h4 className="text-0.75rem text-industrial tracking-[18em] font-bold uppercase tracking-tight text-blue-800 leading-tight">
                     Institute of Technology
-                  </h3>
+                  </h4>
                 </div>
               </div>
             )}
