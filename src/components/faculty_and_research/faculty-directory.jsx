@@ -90,11 +90,11 @@ export default function FacultyDirectory() {
 
                             <div className="card-content">
                                 <h2>
-                                        {faculty.name}
+                                        {faculty.name} ({faculty.position})
                                         
                                     
                                 </h2>
-                                <span className="position">{faculty.department} ({faculty.position})</span>
+                                <span className="position">{faculty.department}</span>
                               
                             </div>
                             <Link
