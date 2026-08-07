@@ -6,7 +6,6 @@ import "../../css/FacultyDirectory.css";
 export default function FacultyDirectory() {
     const [searchTerm, setSearchTerm] = useState("");
     const [departmentFilter, setDepartmentFilter] = useState("All");
-
     const departments = useMemo(
         () => ["All", ...new Set(facultyData.map((faculty) => faculty.department).filter(Boolean))],
         []
@@ -23,7 +22,7 @@ export default function FacultyDirectory() {
                 faculty.position.toLowerCase().includes(query);
 
             const matchesDepartment =
-                departmentFilter === "All" || faculty.department === departmentFilter;
+                departmentFilter === "All" || faculty.department.trim() === departmentFilter.trim();
 
             return matchesSearch && matchesDepartment;
         });
@@ -38,17 +37,17 @@ export default function FacultyDirectory() {
         <div className="faculty-container">
             <div className="faculty-header">
                 <h2>Faculty Directory</h2>
-             
+                
             </div>
 
             <div className="faculty-controls">
                 <label className="search-wrapper">
-                    <span className="visually-hidden">Search faculty </span>
+                    <span className="visually-hidden">Search faculty</span>
                     <input
                         type="text"
                         value={searchTerm}
                         onChange={(event) => setSearchTerm(event.target.value)}
-                        placeholder="Search faculty by name, department, or title"
+                        placeholder="Search Faculty profile by name, department, or title."
                     />
                     {searchTerm && (
                         <button
@@ -91,14 +90,25 @@ export default function FacultyDirectory() {
 
                             <div className="card-content">
                                 <h2>
-                                    <Link to={`/faculty-research/faculty/${faculty.id}`} className="profile-link">
-                                        {faculty.name} ({faculty.position})
-                                        <span className="link-arrow">→</span>
-                                    </Link>
+                                        {faculty.name}
+                                        
+                                    
                                 </h2>
-                        
-                                <p className="text-gray-900">{faculty.department}</p>
+                                <span className="position">{faculty.department} ({faculty.position})</span>
+                              
                             </div>
+                            <Link
+                      to={`/faculty-research/faculty/${faculty.id}`}
+                      className="mt-auto inline-flex w-fit items-center gap-6 rounded-full bg-amber-300/80 py-2 pl-6 pr-2 text-sm font-semibold text-blue-900 transition hover:bg-amber-400/90"
+                    >
+                      Read More
+                   <span
+  aria-hidden="true"
+  className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-blue-900"
+>
+  →
+</span>
+                    </Link>
                         </div>
                     ))
                 ) : (

@@ -79,14 +79,15 @@
 
 
 .faculty-card:hover {
-
-    transform:translateY(-5px);
-
+  background-color: #12395f;
+  color: #f7f5fa;
+  border-bottom-color: #1672fc8c;
+  transform: translateY(-4px);
 }
 
-
-.faculty-card h3 {
-    color:#8c1515;
+.faculty-card:hover .card-content h2,
+.faculty-card:hover .position {
+  color: #ffffff;
 }
 
 @media (max-width: 900px) {

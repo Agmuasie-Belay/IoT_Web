@@ -190,6 +190,12 @@
   border-bottom-color: #FCD116;
 }
 
+.faculty-card:hover {
+  background-color: #12395f;
+  color: #f7f5fa;
+  border-bottom-color: #1672fc8c;
+  transform: translateY(-4px);
+}
 .link-arrow {
   font-size: 0.85rem;
   transition: transform 0.2s, color 0.2s;
