@@ -196,6 +196,14 @@
   border-bottom-color: #1672fc8c;
   transform: translateY(-4px);
 }
+<<<<<<< HEAD
+=======
+
+.faculty-card:hover .card-content h2,
+.faculty-card:hover .position {
+  color: #ffffff;
+}
+>>>>>>> feature/faculty-research
 .link-arrow {
   font-size: 0.85rem;
   transition: transform 0.2s, color 0.2s;

@@ -101,8 +101,8 @@ export default function FacultyDirectory() {
                       to={`/faculty-research/faculty/${faculty.id}`}
                       className="mt-auto inline-flex w-fit items-center gap-6 rounded-full bg-amber-300/80 py-2 pl-6 pr-2 text-sm font-semibold text-blue-900 transition hover:bg-amber-400/90"
                     >
-                      Read More
-                   <span
+                      Read more
+                    <span
   aria-hidden="true"
   className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-blue-900"
 >
