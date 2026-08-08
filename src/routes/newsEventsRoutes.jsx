@@ -1,4 +1,5 @@
-import { Route, Navigate } from "react-router-dom";
+
+import { Route } from "react-router-dom";
 
 import NewsEvents from "../pages/NewsEvents";
 import NewsList from "../components/news-and-events/news/NewsList";
@@ -11,17 +12,17 @@ import NewsDetails from "../components/news-and-events/news/NewsDetails";
 import EventDetails from "../components/news-and-events/events/EventDetails";
 
 const newsEventsRoutes = (
-  <Route path="/news-events" element={<NewsEvents />}>
-    <Route index element={<Navigate to="latest-news" replace />} />
-    <Route path="latest-news" element={<NewsList />} />
-    <Route path="announcements" element={<Announcements />} />
-    <Route path="conferences" element={<Conferences />} />
-    <Route path="workshops" element={<Workshops />} />
-    <Route path="events-calendar" element={<EventCalendar />} />
-    <Route path="news-archive" element={<NewsArchive />} />
-    <Route path="news/:id" element={<NewsDetails />} />
-    <Route path="events/:id" element={<EventDetails />} />
-  </Route>
+  <>
+    <Route path="news-events" element={<NewsEvents />} />
+    <Route path="news-events/latest-news" element={<NewsList />} />
+    <Route path="news-events/announcements" element={<Announcements />} />
+    <Route path="news-events/conferences" element={<Conferences />} />
+    <Route path="news-events/workshops" element={<Workshops />} />
+    <Route path="news-events/events-calendar" element={<EventCalendar />} />
+    <Route path="news-events/news-archive" element={<NewsArchive />} />
+    <Route path="news-events/news/:id" element={<NewsDetails />} />
+    <Route path="news-events/events/:id" element={<EventDetails />} />
+  </>
 );
 
 export default newsEventsRoutes;
