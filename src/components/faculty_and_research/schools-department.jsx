@@ -132,19 +132,16 @@ export default function SchoolsAndDepartments() {
 
   return (
     <div
-      className="min-h-screen max-w-7xl mx-auto px-4 py-10 sm:px-6 lg:px-8 bg-[#f9fafb] text-[#0D47A1]"
-      style={{ fontFamily: 'Messina Sans, "Helvetica Neue", Helvetica, Arial, sans-serif' }}
-    >
-      <header className="mb-10">
-        <h1 className="text-[40px] font-bold leading-[48px] tracking-[-0.02em] text-[#0D47A1]">
+      className="mx-auto mb-8 max-w-[1000px] bg-white py-0 sm:px-0 ">
+      <header className="bg-[#006DAE] text-white px-6 py-12 border-b-4 border-yellow-400">
+        <h1 className="mb-1 tracking-tight px-4 py-4 font-bold uppercase text-yellow-300 text-3xl sm:text-[2.6rem]">
           Schools & Departments
         </h1>
-        <p className="mt-3 text-[18px] leading-[28px] font-normal tracking-normal text-gray-600">
+        <p className="mt-3 text-[18px] leading-[28px] font-normal tracking-normal text-white">
           Explore our academic departments across engineering schools
         </p>
       </header>
-
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-10">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end px-6 py-12 border-b-4 border-b-yellow-400 lg:justify-between mb-10">
         <div className="w-full lg:w-2/5 min-w-0">
           <label htmlFor="sd-search" className="sr-only">
             Search departments
@@ -170,8 +167,7 @@ export default function SchoolsAndDepartments() {
             )}
           </div>
         </div>
-
-        <div className="flex w-full lg:w-3/5 flex-col gap-4 sm:flex-row sm:items-end lg:w-auto">
+        <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-end lg:w-auto">
           <div className="min-w-0 w-full sm:w-3/4">
             <label htmlFor="sd-school-filter" className="sr-only">
               Filter by school
@@ -189,7 +185,6 @@ export default function SchoolsAndDepartments() {
               ))}
             </select>
           </div>
-
           <button
             type="button"
             onClick={clearFilters}
@@ -199,36 +194,7 @@ export default function SchoolsAndDepartments() {
             Reset
           </button>
         </div>
-      </div>
-
-      <div className="flex flex-wrap gap-3 mb-6">
-        {schoolList.map((school) => (
-          <button
-            key={school}
-            type="button"
-            onClick={() => setSchoolFilter(school)}
-            className={`rounded-full px-4 py-2 text-[18px] leading-[28px] font-normal ${
-              schoolFilter === school
-                ? "bg-[#FFD54F] text-[#0D47A1]"
-                : "bg-[#f3f4f6] text-gray-900 hover:bg-[#0D47A1] hover:cursor-pointer hover:text-[#FFD54F] transition"
-            }`}
-          >
-            {school}
-          </button>
-        ))}
-        <button
-          type="button"
-          onClick={clearFilters}
-          className={`rounded-full px-4 py-2 text-[18px] leading-[28px] font-normal ${
-            schoolFilter === "All"
-              ? "bg-[#FFD54F] text-[#0D47A1]"
-              : "bg-[#f3f4f6] text-gray-900 hover:bg-[#0D47A1] hover:cursor-pointer hover:text-[#FFD54F] transition"
-          }`}
-        >
-          All schools
-        </button>
-      </div>
-
+      </div>      
       <div className="grid gap-8 sm:grid-cols-2">
         {filteredDepartments.length === 0 ? (
           <div className="col-span-full rounded-[1.5rem] bg-white p-10 text-center shadow-sm ring-1 ring-[#FFD54F]/40">

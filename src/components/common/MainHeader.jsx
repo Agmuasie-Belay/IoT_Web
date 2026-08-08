@@ -97,11 +97,11 @@ export default function Header() {
             {/* Sticky Logo */}
 
             {isScrolled && (
-              <div className="flex items-center gap-3 shrink-0 py-2">
+              <div className="flex items-center gap-3 shrink-0 py-4">
                 <img
                   src={logo}
                   alt="University Logo"
-                  className="h-12 w-12 object-contain"
+                  className="h-18 w-18 object-contain"
                 />
 
                 <div>

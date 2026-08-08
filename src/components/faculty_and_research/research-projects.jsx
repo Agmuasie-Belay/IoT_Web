@@ -53,11 +53,13 @@ export default function ResearchProjects() {
   );
 
   return (
-    <div className="research-page">
+    <div className="mx-auto mb-8 max-w-[1000px] bg-white py-0 sm:px-0 ">
       {/* Header */}
-      <div className="research-header">
-        <h1>Research Projects</h1>
-        <p>
+      <div className="bg-[#006DAE] text-white px-6 py-12 border-b-4 border-yellow-400 ">
+        <h1 className="mb-1 tracking-tight px-4 py-4 font-bold uppercase text-yellow-300 text-3xl sm:text-[2.6rem]">
+          Research Projects
+        </h1>
+        <p className="font-normal opacity-85 text-base sm:text-[1.1rem]">
           Discover our ongoing and completed research initiatives across various disciplines.
         </p>
       </div>
