@@ -39,10 +39,10 @@ function SidebarItem({ item }) {
       <NavLink
         to={item.path}
         className={({ isActive }) =>
-          `group block rounded-md px-4 py-2.5 text-[16px] font-medium transition-all duration-200
+          `group block px-4 py-2.5 text-[16px] font-medium transition-all duration-200 
           ${
             isActive
-              ? `border-l-6 border-blue-800  text-blue-900`
+              ? `border-l-6 border-l-blue-800  text-blue-900 bg-blue-50`
               : `text-gray-700 hover:bg-gray-50 hover:text-blue-800`
           }
 

@@ -45,7 +45,11 @@ const navigation = [
       {
         title: "Career Development",
         path: "/student-academics/career-development"
-      },    
+      },  
+      {
+        title: "Quality Assurance Office",
+        path: "/student-academics/quality-assurance"
+      },   
     ]
   },
 

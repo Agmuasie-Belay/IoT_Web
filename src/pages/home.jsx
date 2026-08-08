@@ -150,13 +150,12 @@ function VideoHero() {
 
             {/* Dark Overlay */}
             <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/45 to-black/55 z-[1]" />
-
             {/* Content */}
             <div className="relative z-[2] h-full flex flex-col justify-center items-center text-center px-6 max-w-3xl mx-auto ">
-              <span className="text-sm font-medium tracking-[0.08em] uppercase opacity-85 mb-3 text-white drop-shadow-md">
+              <span className="text-sm font-medium tracking-[0.08em] font-900 uppercase opacity-85 mb-3 text-white drop-shadow-md">
                 {slide.subtitle}
               </span>
-              <h1 className="text-yellow-400 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-600 leading-tight mb-4 drop-shadow-lg">
+              <h1 className="text-yellow-400 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-900 leading-tight mb-4 drop-shadow-lg">
                 {slide.title}
               </h1>
               <p className="text-white text-base sm:text-lg md:text-xl leading-relaxed opacity-90 max-w-2xl mb-7 drop-shadow-md">
