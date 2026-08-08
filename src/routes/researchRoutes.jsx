@@ -9,7 +9,9 @@ import ResearchProject from "../components/faculty_and_research/research-project
 import Publications from "../components/faculty_and_research/publication-and-repository";
 
 import FacultyProfile from "../components/faculty_and_research/faculty-profile/facultyprofile";
+import DepartmentLayout from "../layouts/DepartmentLayout";
 
+import DepartmentHome from "../pages/DepartmentHome";
 
 const researchRoutes = (
   <>
@@ -49,8 +51,16 @@ const researchRoutes = (
       path="faculty-research/faculty/:id"
       element={<FacultyProfile />}
     />
-
-
+<Route
+  path="/departments/:departmentSlug"
+  element={<DepartmentLayout />}
+>
+  <Route
+    index
+    element={<DepartmentHome />}
+  />
+  
+</Route>
     <Route
       path="faculty-research/publication-and-repository"
       element={<Publications />}
