@@ -17,6 +17,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
 import AtseFasil from "../assets//video/Atsefasil.mp4";
 import FasilLib from "../assets//video/FasilLibWork.mp4";
+import posterImage from "../assets/img/campus/iot-campus.jpg";
 import { video } from "framer-motion/client";
 const news = [
   { title: "Institute Launches AI and Robotics Laboratory", date: "July 15, 2026", link: "/news-and-events/digital-transformation" },
@@ -142,7 +143,7 @@ function VideoHero() {
               muted
               loop
               playsInline
-              poster={slide.poster}
+              poster={posterImage}
             >
             <source src={slide.video} type="video/mp4" />
             </video>

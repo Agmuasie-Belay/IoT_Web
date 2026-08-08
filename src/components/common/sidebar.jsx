@@ -16,15 +16,15 @@ export default function Sidebar() {
 
   return (
     <aside
-      className="<aside hidden lg:block lg:w-72 shrink-0 bg-[#f9fafd] p-6"
+      className="<aside hidden lg:block lg:w-105 shrink-0 bg-[#f9fafd] px-16"
 > 
       {/* Section Title */}
 
-      <h3 className="mb-5 border-b pb-4 text-xl font-semibold text-blue-800">
+      <h3 className="mb-5 border-b-4 border-b-yellow-400 py-4  pb-2 text-xl font-semibold text-slate-700">
         {currentSection.title}
       </h3>
 
-      <ul className="space-y-1">
+      <ul className="space-y-1 px-0">
         {currentSection.children.map((item) => (
           <SidebarItem key={item.title} item={item} />
         ))}

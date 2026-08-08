@@ -229,16 +229,27 @@ export default function Calendar({ onDateSelect, initialDate = new Date() }) {
   };
 
   return (
-    <div className="w-full max-w-5xl bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden font-sans flex flex-col lg:flex-row">
+  <div className="max-w-5x1 min-h-screen bg-[#F7F9FC] font-sans">
+   <section className="bg-[#006DAE] py-8 text-white border-b-4 border-[#FDB813]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-[#FDB813]">
+            Academic Calendar
+          </h1>
+          <p className="mt-4 text-lg md:text-xl text-blue-100 max-w-3xl leading-relaxed">
+            The calendar is for regular programs for both undergraduate and postgraduate students.
+          </p>
+        </div>
+    </section>
+    <div className="w-full max-w-5xl bg-white border border-gray-200 py-4 overflow-hidden font-sans flex flex-col lg:flex-row">
       
       {/* Left Panel: Primary ISO Calendar Grid */}
-      <div className="flex-1 border-b lg:border-b-0 lg:border-r border-gray-200">
+      <div className="flex-1 border-b lg:border-b-0 px-4 py-4 lg:border-r border-gray-200">
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <div className="flex items-center gap-2">
             <CalendarIcon className="w-5 h-5 text-indigo-600" />
-            <h2 className="text-lg font-semibold text-gray-800">
+            <h3 className="text-lg font-semibold text-gray-800">
               {MONTHS[month]} <span className="text-gray-500 font-normal">{year}</span>
-            </h2>
+            </h3>
           </div>
 
           <div className="flex items-center space-x-1">
@@ -308,10 +319,10 @@ export default function Calendar({ onDateSelect, initialDate = new Date() }) {
       </div>
 
       {/* Right Panel: Academic Schedule & Ethiopian Calendar Information */}
-      <div className="w-full lg:w-80 bg-gray-50/70 p-6 flex flex-col justify-between">
+      <div className="w-full lg:w-120 bg-gray-50/70 p-6 flex flex-col justify-between">
         <div>
           <div className="mb-4 pb-3 border-b border-gray-200">
-            <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-gray-600 uppercase tracking-tight">
               Selected Date Info
             </h3>
             {selectedDate && (
@@ -329,7 +340,7 @@ export default function Calendar({ onDateSelect, initialDate = new Date() }) {
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+            <h4 className="text-lg font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
               <CalendarDays className="w-3.5 h-3.5 text-indigo-500" />
               Academic Schedule
             </h4>
@@ -341,18 +352,18 @@ export default function Calendar({ onDateSelect, initialDate = new Date() }) {
                   className="bg-white p-3.5 rounded-lg border border-gray-200 shadow-sm space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-700">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[14px] font-semibold bg-indigo-50 text-indigo-700">
                       <Tag className="w-2.5 h-2.5" />
                       {event.category}
                     </span>
                   </div>
-                  <h5 className="font-semibold text-gray-800 text-sm leading-snug">
+                  <h5 className="font-semibold text-gray-800 text-normal leading-snug">
                     {event.title}
                   </h5>
                   <div className="text-xs text-indigo-600 font-medium">
                     {event.ethiopianDate}
                   </div>
-                  <p className="text-xs text-gray-500 leading-relaxed">
+                  <p className="text-medium text-gray-500 leading-relaxed">
                     {event.details}
                   </p>
                 </div>
@@ -367,5 +378,6 @@ export default function Calendar({ onDateSelect, initialDate = new Date() }) {
         </div>        
       </div>
     </div>
+  </div>
   );
 }
