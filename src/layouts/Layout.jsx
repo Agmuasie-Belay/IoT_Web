@@ -6,40 +6,40 @@ import Breadcrumb from "../components/common/Breadcrumb";
 
 export default function Layout() {
   const location = useLocation();
-  const isNewsRoute =
-    location.pathname === "/news-and-events" ||
-    location.pathname.startsWith("/news-and-events/");
 
+  const isHomeRoute = location.pathname === "/";
+  const isNewsRoute = location.pathname === "/news-and-events" || location.pathname.startsWith("/news-and-events/");
   const isContactRoute = location.pathname.startsWith("/contact");
-  const showSidebar = location.pathname !== "/" && !isNewsRoute && !isContactRoute;
-  const isFullWidthPage = location.pathname === "/" || isNewsRoute || isContactRoute;
+
+  const isFullWidthPage = isHomeRoute || isNewsRoute || isContactRoute;
 
   return (
-    <>
+    <div className="flex min-h-screen flex-col bg-slate-50">
       <Header />
 
       {isFullWidthPage ? (
-        <main className="w-full">
+        <main className="flex-1 w-full">
           <Outlet />
         </main>
       ) : (
-        <div className="w-full">
-          <div className="flex flex-col lg:flex-row items-start">
-            <aside className="w-full lg:w-105 lg:sticky shrink-0 bg-[#f3f5f6]">
-              <Sidebar />
-            </aside>
+        <main className="flex-1 w-full">
+          <div className="mx-auto w-full max-w-[1600px] ">
+            {/* <Breadcrumb /> */}
 
-            <main className="flex-1 min-w-0 w-full">
-              <div className="bg-white min-h-screen  w-full">
-                {/* <Breadcrumb /> */}
-                <Outlet />
-              </div>
-            </main>
+            <div className="flex items-start">
+              <Sidebar />
+
+              <section className="min-w-0 flex-1">
+                <div className="min-h-[calc(100vh-10rem)] overflow-hidden border border-slate-200 bg-white shadow-sm">
+                  <Outlet />
+                </div>
+              </section>
+            </div>
           </div>
-        </div>
+        </main>
       )}
 
       <Footer />
-    </>
+    </div>
   );
 }
