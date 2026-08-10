@@ -1,329 +1,182 @@
-// import React, { useState } from "react";
-// //import HeroBanner from "../layout/HeroBanner";
-// import HeroBanner from "../ui/layout/HeroBanner";
-// import SectionTitle from "../ui/layout/SectionTitle";
-// import QuickContactCard from "../ui/cards/QuickContactCard";
-// import { BookOpen, CheckCircle, FileText, Send } from "lucide-react";
 
-// export default function Undergraduate() {
-//   const [formData, setFormData] = useState({
-//     fullName: "",
-//     email: "",
-//     phone: "",
-//     program: "Software Engineering",
-//     gpa: "",
-//     documents: null,
-//   });
+import React, { useState } from 'react';
+import HeroBanner from '../ui/layout/HeroBanner.jsx';
+import SectionTitle from '../ui/layout/SectionTitle.jsx';
+import FaqAccordion from '../ui/FaqAccordion.jsx';
 
-//   const handleSubmit = (e) => {
-//     e.preventDefault();
-//     alert("Undergraduate application submitted successfully!");
-//   };
+export default function UndergraduateAdmission() {
+  const [activeTab, setActiveTab] = useState('regular');
 
-//   const contactData = {
-//     title: "Undergraduate Admissions Office",
-//     description: "Questions about entry requirements or the application process? Reach out to our dedicated support team.",
-//     email: "undergrad.admissions@uog.edu.et",
-//     phone: "+251 581 14 1234",
-//     icon: "graduation-cap",
-//     color: "blue"
-//   };
-
-//   return (
-//     <div className="space-y-12">
-//       <HeroBanner 
-//         title="Undergraduate Admissions" 
-//         subtitle="Start your engineering journey with our top-tier Bachelor of Science programs."
-//         breadcrumb={["Home", "Admission & Aid", "Undergraduate"]}
-//       />
-
-//       <div className="max-w-4xl mx-auto space-y-10 px-4">
-//         {/* Overview Section */}
-//         <section>
-//           <SectionTitle 
-//             title="Admission Requirements" 
-//             subtitle="Criteria for regular and transfer students entering our BSc programs."
-//           />
-//           <ul className="space-y-3 bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-//             <li className="flex items-start gap-3 text-gray-700">
-//               <CheckCircle className="text-green-600 mt-1 shrink-0" size={20} />
-//               <span>Completion of Ethiopian University Entrance Examination (EUEE) with passing cut-off marks.</span>
-//             </li>
-//             <li className="flex items-start gap-3 text-gray-700">
-//               <CheckCircle className="text-green-600 mt-1 shrink-0" size={20} />
-//               <span>Official High School Transcript (Grades 9–12).</span>
-//             </li>
-//             <li className="flex items-start gap-3 text-gray-700">
-//               <CheckCircle className="text-green-600 mt-1 shrink-0" size={20} />
-//               <span>Strong background in Mathematics, Physics, and English proficiency.</span>
-//             </li>
-//           </ul>
-//         </section>
-
-//         {/* Application Form */}
-//         <section className="bg-gray-50 p-8 rounded-2xl border border-gray-200">
-//           <div className="flex items-center gap-3 mb-6">
-//             <FileText className="text-[#0F4C81]" size={28} />
-//             <h2 className="text-2xl font-bold text-[#0F4C81]">Online Application Portal</h2>
-//           </div>
-          
-//           <form onSubmit={handleSubmit} className="space-y-6">
-//             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-//               <div>
-//                 <label className="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
-//                 <input 
-//                   type="text" 
-//                   required
-//                   className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#0F4C81] outline-none"
-//                   onChange={(e) => setFormData({...formData, fullName: e.target.value})}
-//                 />
-//               </div>
-//               <div>
-//                 <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
-//                 <input 
-//                   type="email" 
-//                   required
-//                   className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#0F4C81] outline-none"
-//                   onChange={(e) => setFormData({...formData, email: e.target.value})}
-//                 />
-//               </div>
-//             </div>
-
-//             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-//               <div>
-//                 <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
-//                 <input 
-//                   type="tel" 
-//                   required
-//                   className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#0F4C81] outline-none"
-//                   onChange={(e) => setFormData({...formData, phone: e.target.value})}
-//                 />
-//               </div>
-//               <div>
-//                 <label className="block text-sm font-medium text-gray-700 mb-2">Intended Program</label>
-//                 <select 
-//                   className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#0F4C81] outline-none bg-white"
-//                   onChange={(e) => setFormData({...formData, program: e.target.value})}
-//                 >
-//                   <option>Computer Engineering</option>
-//                   <option>Electrical Engineering</option>
-//                   <option>Software Engineering</option>
-//                   <option>Mechanical Engineering</option>
-//                   <option>Civil Engineering</option>
-//                 </select>
-//               </div>
-//             </div>
-
-//             <button 
-//               type="submit" 
-//               className="inline-flex items-center gap-2 bg-[#0F4C81] hover:bg-blue-900 text-white px-6 py-3 rounded-lg font-medium transition-colors cursor-pointer"
-//             >
-//               <Send size={18} />
-//               Submit Undergraduate Application
-//             </button>
-//           </form>
-//         </section>
-
-//         {/* Contact Info */}
-//         <QuickContactCard card={contactData} />
-//       </div>
-//     </div>
-//   );
-// }
-import React, { useState } from "react";
-import HeroBanner from "../ui/layout/HeroBanner";
-import SectionTitle from "../ui/layout/SectionTitle";
-import QuickContactCard from "../ui/cards/QuickContactCard";
-import { CheckCircle, FileText, Send, Calendar, HelpCircle, ChevronDown, ChevronUp, AlertCircle } from "lucide-react";
-
-export default function Undergraduate() {
-  const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    phone: "",
-    program: "Software Engineering",
-  });
-
-  // State for FAQ Accordion Toggle
-  const [openFaq, setOpenFaq] = useState(null);
-
-  const toggleFaq = (index) => {
-    setOpenFaq(openFaq === index ? null : index);
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    alert("Undergraduate application submitted successfully!");
-  };
-
-  // Important Dates Data
-  const importantDates = [
-    { title: "Application Opens", date: "September 01, 2026", status: "Upcoming", badge: "bg-blue-100 text-blue-800" },
-    { title: "Early Bird Deadline", date: "October 15, 2026", status: "Priority", badge: "bg-amber-100 text-amber-800" },
-    { title: "Final Closing Date", date: "November 30, 2026", status: "Strict", badge: "bg-red-100 text-red-800" },
-    { title: "Class Commencement", date: "January 10, 2027", status: "Info", badge: "bg-green-100 text-green-800" }
+  const pathways = [
+    { id: 'regular', name: 'Regular Program' },
+    { id: 'extension', name: 'Extension (Evening)' },
+    { id: 'inservice', name: 'In-Service (Kiremt/Summer)' },
+    { id: 'advanced', name: 'Advanced Standing' },
   ];
 
-  // Frequently Asked Questions
-  const faqs = [
+  const ugFaqs = [
     {
-      q: "What are the tuition fees for undergraduate self-sponsored programs?",
-      a: "Tuition fees are calculated per credit hour. Regular government-assigned students follow standard cost-sharing agreements, while self-sponsored students pay a designated rate per credit hour prior to registration."
+      q: 'How are regular undergraduate placements decided?',
+      a: 'Regular placements are centrally assigned by the Ministry of Education (MoE) based on national EHEEE examination cut-off scores.'
     },
     {
-      q: "When is the deadline for applying for undergraduate admission?",
-      a: "The final closing date for the upcoming academic intake is November 30, 2026. Early submissions before October 15 receive priority processing."
+      q: 'Do TVET/Diploma holders need a CoC certificate for Extension programs?',
+      a: 'Yes, Level 4 CoC certificate and at least 2 years of relevant post-diploma work experience are required. Exceptions apply to agriculture diploma holders or MoE-employed teachers upgrading in their major field.'
     },
     {
-      q: "Can I pay my tuition fees in installments?",
-      a: "Yes, tuition fees can be paid in two installments per semester. The first 50% is required during registration, and the remaining 50% before the mid-semester examination."
+      q: 'What is the residency credit requirement for Advanced Standing admission?',
+      a: 'Advanced standing candidates must take at least two-thirds (2/3) of the program\'s total credits as a regular student at UoG to be awarded a degree.'
     },
     {
-      q: "What official documents are required during application?",
-      a: "You must upload high school transcripts (Grades 9-12), EUEE result certificate, national ID or passport copy, and a passport-size photo."
+      q: 'What grade is required for course exemption in Advanced Standing?',
+      a: 'Exemptions for common courses require a minimum grade of "B" or better in equivalent credit courses from recognized institutions.'
     }
   ];
 
-  const contactData = {
-    title: "Undergraduate Admissions Office",
-    description: "Questions about entry requirements, deadlines, or tuition? Reach out to us.",
-    email: "undergrad.admissions@uog.edu.et",
-    phone: "+251 581 14 1234",
-    icon: "graduation-cap",
-    color: "blue"
-  };
-
   return (
-    <div className="space-y-12">
+    <div className="space-y-12 bg-gray-50 min-h-screen pb-12">
       <HeroBanner 
         title="Undergraduate Admissions" 
-        subtitle="Start your engineering journey with our top-tier Bachelor of Science programs."
+        subtitle="Detailed criteria, eligibility, and document requirements for prospective IoT engineering students."
         breadcrumb={["Home", "Admission & Aid", "Undergraduate"]}
       />
 
-      <div className="max-w-4xl mx-auto space-y-12 px-4">
-        
-        {/* Admission Timeline Banner */}
-        <section className="bg-gradient-to-r from-blue-900 to-[#0F4C81] text-white p-6 rounded-2xl shadow-md">
-          <div className="flex items-center gap-3 mb-6">
-            <Calendar className="text-amber-400" size={28} />
-            <div>
-              <h2 className="text-2xl font-bold">Important Admission Dates</h2>
-              <p className="text-blue-100 text-sm">Key deadlines for the 2026/2027 Academic Intake</p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-            {importantDates.map((item, idx) => (
-              <div key={idx} className="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/10">
-                <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${item.badge}`}>
-                  {item.status}
-                </span>
-                <p className="text-sm text-gray-200 mt-2">{item.title}</p>
-                <p className="text-lg font-bold text-white mt-1">{item.date}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Requirements Section */}
-        <section>
-          <SectionTitle 
-            title="Admission Requirements" 
-            subtitle="Criteria for regular and transfer students entering our BSc programs."
-          />
-          <ul className="space-y-3 bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-            <li className="flex items-start gap-3 text-gray-700">
-              <CheckCircle className="text-green-600 mt-1 shrink-0" size={20} />
-              <span>Completion of Ethiopian University Entrance Examination (EUEE) with passing cut-off marks.</span>
-            </li>
-            <li className="flex items-start gap-3 text-gray-700">
-              <CheckCircle className="text-green-600 mt-1 shrink-0" size={20} />
-              <span>Official High School Transcript (Grades 9–12).</span>
-            </li>
-          </ul>
-        </section>
-
-        {/* Application Form */}
-        <section className="bg-gray-50 p-8 rounded-2xl border border-gray-200">
-          <div className="flex items-center gap-3 mb-6">
-            <FileText className="text-[#0F4C81]" size={28} />
-            <h2 className="text-2xl font-bold text-[#0F4C81]">Online Application Portal</h2>
-          </div>
-          
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
-                <input 
-                  type="text" 
-                  required
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#0F4C81] outline-none"
-                  onChange={(e) => setFormData({...formData, fullName: e.target.value})}
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
-                <input 
-                  type="email" 
-                  required
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#0F4C81] outline-none"
-                  onChange={(e) => setFormData({...formData, email: e.target.value})}
-                />
-              </div>
-            </div>
-
-            <button 
-              type="submit" 
-              className="inline-flex items-center gap-2 bg-[#0F4C81] hover:bg-blue-900 text-white px-6 py-3 rounded-lg font-medium transition-colors cursor-pointer"
-            >
-              <Send size={18} />
-              Submit Application
-            </button>
-          </form>
-        </section>
-
-        {/* FAQ Section */}
+      <div className="max-w-6xl mx-auto px-4 space-y-10">
         <section className="space-y-6">
           <SectionTitle 
-            title="Frequently Asked Questions" 
-            subtitle="Find quick answers to common questions regarding tuition, registration, and deadlines."
+            title="Admission Modalities & Detailed Criteria" 
+            subtitle="Select an admission pathway to review complete official guidelines."
           />
 
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <div 
-                key={index} 
-                className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm transition-all"
+          <div className="flex flex-wrap border-b border-gray-200 bg-white rounded-t-lg p-2 gap-2 shadow-sm">
+            {pathways.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-5 py-2.5 text-sm font-semibold rounded-md transition-all ${
+                  activeTab === tab.id
+                    ? 'bg-amber-800 text-white shadow-sm'
+                    : 'text-gray-600 hover:text-amber-800 hover:bg-gray-100'
+                }`}
               >
-                <button
-                  onClick={() => toggleFaq(index)}
-                  className="w-full text-left p-5 flex justify-between items-center bg-white hover:bg-gray-50 transition-colors cursor-pointer"
-                >
-                  <span className="font-semibold text-gray-900 flex items-center gap-3">
-                    <HelpCircle className="text-[#0F4C81] shrink-0" size={20} />
-                    {faq.q}
-                  </span>
-                  {openFaq === index ? (
-                    <ChevronUp className="text-gray-500" size={20} />
-                  ) : (
-                    <ChevronDown className="text-gray-500" size={20} />
-                  )}
-                </button>
-
-                {openFaq === index && (
-                  <div className="px-5 pb-5 pt-2 text-gray-600 border-t border-gray-100 bg-gray-50/50 leading-relaxed text-sm">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
+                {tab.name}
+              </button>
             ))}
+          </div>
+
+          <div className="bg-white p-6 md:p-8 rounded-b-lg border border-gray-200 shadow-sm space-y-6">
+            {/* REGULAR PROGRAM */}
+            {activeTab === 'regular' && (
+              <div className="space-y-4">
+                <h3 className="font-serif text-2xl font-bold text-gray-900 border-b border-gray-100 pb-2">
+                  Regular Undergraduate Program
+                </h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  Placements into regular undergraduate engineering programs at the Institute of Technology (IoT) are centrally assigned by the Ministry of Education (MoE) based on national higher education entrance result cut-off points.
+                </p>
+                <div className="bg-amber-50 border-l-4 border-amber-800 p-4 rounded-r-md text-xs text-gray-700 space-y-1.5">
+                  <p className="font-bold text-gray-900 text-sm">General Directives:</p>
+                  <p>• Must meet national entrance exam cut-off points established by MoE for the given academic year.</p>
+                  <p>• Department assignments (Computer, Electrical, Civil, Mechanical, etc.) are processed following completion of common natural science courses.</p>
+                </div>
+              </div>
+            )}
+
+            {/* EXTENSION PROGRAM */}
+            {activeTab === 'extension' && (
+              <div className="space-y-6">
+                <div>
+                  <h3 className="font-serif text-2xl font-bold text-gray-900 border-b border-gray-100 pb-2">
+                    Extension (Evening / Weekend) Program
+                  </h3>
+                  <p className="text-gray-700 text-sm leading-relaxed mt-2">
+                    Open to self-sponsored candidates, preparatory graduates, and working professionals seeking evening or weekend engineering studies.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="border border-gray-200 p-5 rounded-lg bg-gray-50/50 space-y-3">
+                    <h4 className="font-serif font-bold text-amber-900 text-base border-b border-gray-200 pb-2">
+                      1. Preparatory High School Applicants
+                    </h4>
+                    <ul className="space-y-2 text-xs text-gray-700">
+                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Must meet the EHEEE score cut-off point set by the Ministry of Education.</span></li>
+                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Original & copy of EHEEE (12th grade) score card.</span></li>
+                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Original & copy of ESLCE (10th grade) score card.</span></li>
+                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Official preparatory high school transcript.</span></li>
+                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Complete online registration & present proof of required fee payment.</span></li>
+                    </ul>
+                  </div>
+
+                  <div className="border border-gray-200 p-5 rounded-lg bg-gray-50/50 space-y-3">
+                    <h4 className="font-serif font-bold text-amber-900 text-base border-b border-gray-200 pb-2">
+                      2. TVET / Diploma Holders
+                    </h4>
+                    <ul className="space-y-2 text-xs text-gray-700">
+                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Original & copy of Level 4 Diploma (10+4) and Level 4 CoC certificate.</span></li>
+                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Official academic transcript and original/copy EHEEE score card.</span></li>
+                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Documentation proving at least 2 years of work experience after obtaining diploma.</span></li>
+                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Pass university entrance exam and complete online portal registration.</span></li>
+                    </ul>
+                    <p className="text-[11px] text-amber-900 bg-amber-50 p-2 rounded border border-amber-200 italic">
+                      <strong>Exemptions:</strong> CoC requirement is waived for MoE-employed teachers upgrading in their original major or agriculture diploma holders.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* IN-SERVICE PROGRAM */}
+            {activeTab === 'inservice' && (
+              <div className="space-y-4">
+                <h3 className="font-serif text-2xl font-bold text-gray-900 border-b border-gray-100 pb-2">
+                  In-Service (Kiremt / Summer) Program
+                </h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  Admission requirements for Kiremt applicants (private or government sponsored) are <strong>identical to the Extension Undergraduate Program criteria</strong>.
+                </p>
+              </div>
+            )}
+
+            {/* ADVANCED STANDING */}
+            {activeTab === 'advanced' && (
+              <div className="space-y-6">
+                <h3 className="font-serif text-2xl font-bold text-gray-900 border-b border-gray-100 pb-2">
+                  Advanced Level (Advanced Standing) Admission
+                </h3>
+                <div className="space-y-3 text-xs text-gray-700">
+                  <p>• Requires minimum 1 academic year completed at recognized institution OR Diploma + Level 4 CoC with CGPA ≥ 3.0.</p>
+                  <p>• Exemptions granted for common courses with grade 'B' or better.</p>
+                  <p className="text-amber-900 font-semibold bg-amber-50 p-3 rounded border border-amber-200">
+                    Must complete at least two-thirds (2/3) of total program course credits as a regular student at UoG.
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
-        {/* Quick Contact */}
-        <QuickContactCard card={contactData} />
+        {/* Embedded Contextual FAQ Accordion */}
+        <FaqAccordion 
+          title="Undergraduate Admission FAQs" 
+          items={ugFaqs} 
+        />
 
+        {/* Official Portal Link Section */}
+        <section className="bg-gray-900 text-white p-6 rounded-lg shadow-sm flex flex-col md:flex-row justify-between items-center gap-4">
+          <div>
+            <h3 className="font-serif text-lg font-bold text-amber-400">Official Registrar Portal</h3>
+            <p className="text-xs text-gray-300">Submit application forms and payment receipts online via the UoG portal.</p>
+          </div>
+          <a
+            href="https://registrar.uog.edu.et/undergraduate-admission/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-5 py-2.5 bg-amber-800 hover:bg-amber-900 text-white font-medium text-xs rounded transition-colors shrink-0"
+          >
+            Go to UoG Registrar Page →
+          </a>
+        </section>
       </div>
     </div>
   );
