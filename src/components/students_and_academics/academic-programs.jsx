@@ -27,9 +27,11 @@ import { NavLink } from "react-router-dom";
    UNDERGRADUATE PROGRAMS
    Replace these example programs with your official UoG data.
 ============================================================ */
-{/*
 
-    <aside className="sidebar">
+
+
+
+{/* <aside className="sidebar"> 
 
       <NavLink
         to="/students-academics/academic-programs"
@@ -52,10 +54,12 @@ import { NavLink } from "react-router-dom";
         Academic Calendar
       </NavLink>
 
-    </aside>
+    </aside>*/}
+
+    
   
 
-*/}
+
 
 
 const undergraduatePrograms = [
@@ -209,6 +213,7 @@ const graduatePrograms = [
 ============================================================ */
 
 export default function AcademicPrograms() {
+
 
   /* ----------------------------------------------------------
      Active category
