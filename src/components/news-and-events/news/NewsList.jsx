@@ -31,17 +31,17 @@ export default function NewsList() {
     <div className="space-y-12 bg-gray-50 min-h-screen pb-12">
       {/* 1. Full-width Hero Banner */}
       <HeroBanner 
-        title="Latest News & Articles" 
+        title="Campus Stories & Press Releases" 
         subtitle="Explore coverage on campus developments, research highlights, and institutional progress."
         // breadcrumb={["Home", "News & Events", "Latest News"]}
       />
 
       {/* 2. Centered Page Content */}
       <div className="max-w-6xl mx-auto px-4 space-y-8">
-        <SectionTitle 
+        {/* <SectionTitle 
           title="Campus Stories & Press Releases" 
           subtitle="Filter through recent stories or search by specific keywords."
-        />
+        /> */}
 
         {/* Featured News Hero Block */}
         <FeaturedNews item={featured} />

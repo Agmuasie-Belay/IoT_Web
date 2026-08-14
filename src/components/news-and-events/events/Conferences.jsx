@@ -18,10 +18,10 @@ export default function Conferences() {
       />
 
       <div className="max-w-6xl mx-auto px-4 space-y-8">
-        <SectionTitle 
+        {/* <SectionTitle 
           title="Upcoming & Past Conferences" 
           subtitle="Join international scholars and industry leaders."
-        />
+        /> */}
 
         <div className="flex flex-col gap-4">
           {conferences.map((event) => (

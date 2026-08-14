@@ -17,10 +17,10 @@ export default function Workshops() {
       />
 
       <div className="max-w-6xl mx-auto px-4 space-y-8">
-        <SectionTitle 
+        {/* <SectionTitle 
           title="Skills & Technical Development" 
           subtitle="Explore hands-on learning opportunities."
-        />
+        /> */}
 
         <div className="flex flex-col gap-4">
           {workshops.map((event) => (

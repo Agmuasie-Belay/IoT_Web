@@ -10,17 +10,18 @@ export default function Announcements() {
     <div className="space-y-12 bg-gray-50 min-h-screen pb-12">
       {/* 1. Full-width Hero Banner */}
       <HeroBanner 
-        title="Announcements" 
+        //title="Announcements" 
+        title="Latest Circulars & Notices"
         subtitle="Official notices, academic updates, and department circulars."
         // breadcrumb={["Home", "News & Events", "Announcements"]}
       />
 
       {/* 2. Main Page Content */}
       <div className="max-w-6xl mx-auto px-4 space-y-8">
-        <SectionTitle 
+        {/* <SectionTitle 
           title="Latest Circulars & Notices" 
           subtitle="Stay informed with real-time institutional updates."
-        />
+        /> */}
 
         <div className="flex flex-col gap-4">
           {announcements.map((item) => (

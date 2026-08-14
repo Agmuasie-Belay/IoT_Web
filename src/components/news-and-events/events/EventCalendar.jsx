@@ -59,10 +59,10 @@ export default function EventCalendar() {
       />
 
       <div className="max-w-6xl mx-auto px-4 space-y-8">
-        <SectionTitle 
+        {/* <SectionTitle 
           title="Schedule of Events" 
           subtitle="Track key dates across the academic year."
-        />
+        /> */}
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-6 items-start">
           <div className="border border-gray-200 rounded-lg bg-white p-5 shadow-sm">
