@@ -2,11 +2,11 @@ export const departments = [
   {
     id: 1,
     slug: "civil-environmental-engineering",
-    name: "Department of Civil & Environmental Engineering",
+    name: "Department of Civil Engineering",
     shortName: "Civil & Environmental Engineering",
     description:
       "Designing resilient infrastructure and environmental systems for a changing planet and growing communities.",
-    school: "Architecture, Civil and Hydraulic Engineering",
+    school: "School of Civil and Hydraulic Engineering",
     facultyName: "Faculty of Civil and Environmental Engineering",
     heroImage: "/images/departments/civil-engineering.jpg",
 
@@ -33,7 +33,7 @@ export const departments = [
     shortName: "Hydraulic Engineering",
     description:
       "Specializing in water resources, flood control, and sustainable water management.",
-    school: "Architecture, Civil and Hydraulic Engineering",
+    school: "School of Civil and Hydraulic Engineering",
     facultyName: "Faculty of Civil and Environmental Engineering",
     heroImage: "/images/departments/hydraulic-engineering.jpg",
 
@@ -56,11 +56,11 @@ export const departments = [
   {
     id: 3,
     slug: "electrical-engineering",
-    name: "Department of Electrical Engineering",
+    name: "Department of Electrical and Computer Engineering",
     shortName: "Electrical Engineering",
     description:
       "Inventing the future of electronics, photonics, signal processing, and energy conversion systems.",
-    school: "Electrical and Computer Engineering",
+    //school: "Electrical and Computer Engineering",
     facultyName: "Faculty of Electrical and Computer Engineering",
     heroImage: "/images/departments/electrical-engineering.jpg",
 
@@ -80,7 +80,7 @@ export const departments = [
     },
   },
 
-  {
+  /*{
     id: 4,
     slug: "computer-engineering",
     name: "Department of Computer Engineering",
@@ -186,7 +186,7 @@ export const departments = [
       programs: 3,
       researchProjects: 9,
     },
-  },
+  },*/
 
   {
     id: 8,
@@ -195,7 +195,7 @@ export const departments = [
     shortName: "Mechanical Engineering",
     description:
       "Creating machines, robotics, thermal systems, and manufacturing processes that define modern industry.",
-    school: "Mechanical and Industrial Engineering",
+    //school: "Mechanical and Industrial Engineering",
     facultyName: "Faculty of Mechanical and Industrial Engineering",
     heroImage: "/images/departments/mechanical-engineering.jpg",
 
@@ -222,7 +222,7 @@ export const departments = [
     shortName: "Industrial Engineering",
     description:
       "Optimizing complex systems, supply chains, and operations for efficiency and sustainability.",
-    school: "Mechanical and Industrial Engineering",
+   // school: "Mechanical and Industrial Engineering",
     facultyName: "Faculty of Mechanical and Industrial Engineering",
     heroImage: "/images/departments/industrial-engineering.jpg",
 
@@ -249,7 +249,7 @@ export const departments = [
     shortName: "Chemical Engineering",
     description:
       "Pioneering sustainable processes, materials, and energy solutions with a foundation in molecular science.",
-    school: "Chemical and Bioengineering",
+   // school: "Chemical and Bioengineering",
     facultyName: "Faculty of Chemical and Bioengineering",
     heroImage: "/images/departments/chemical-engineering.jpg",
 
@@ -271,12 +271,13 @@ export const departments = [
 
   {
     id: 11,
-    slug: "materials-science-engineering",
-    name: "Department of Materials Science & Engineering",
-    shortName: "Materials Science & Engineering",
+    slug: "construction-management-engineering",
+    name: "Department of Construction Management Engineering",
+    shortName: "COTM Engineering",
     description:
-      "Discovering and designing advanced materials for energy, electronics, biomedicine, and manufacturing.",
-    school: "Materials Science and Engineering",
+      "Designing resilient infrastructure and environmental systems for a changing planet and growing communities.",
+    //school: "School of Civil and Hydraulic Engineering",
+   // school: "Materials Science and Engineering",
     facultyName: "Faculty of Materials Science and Engineering",
     heroImage: "/images/departments/materials-science.jpg",
 
@@ -284,8 +285,8 @@ export const departments = [
     badge: "Innovation",
 
     programs: [
-      "BSc in Materials Science and Engineering",
-      "MSc in Materials Science and Engineering",
+      "BSc in construction management Engineering",
+      "MSc in Construction Management and Engineering",
     ],
 
     stats: {
@@ -303,7 +304,7 @@ export const departments = [
     shortName: "Biomedical Engineering",
     description:
       "Applying engineering principles to healthcare, medical devices, and diagnostic systems.",
-    school: "Electrical and Computer Engineering",
+    //school: "Electrical and Computer Engineering",
     facultyName: "Faculty of Electrical and Computer Engineering",
     heroImage: "/images/departments/biomedical-engineering.jpg",
 
@@ -330,7 +331,7 @@ export const departments = [
     shortName: "Architecture",
     description:
       "Integrating design, engineering, and sustainability to create innovative built environments.",
-    school: "Architecture, Civil and Hydraulic Engineering",
+   // school: "Architecture, Civil and Hydraulic Engineering",
     facultyName: "Faculty of Architecture",
     heroImage: "/images/departments/architecture.jpg",
 
