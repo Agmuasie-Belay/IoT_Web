@@ -8,7 +8,6 @@ import aboutRoutes from "./aboutRoutes";
 import admissionRoutes from "./admissionRoutes";
 import academicRoutes from "./academicRoutes";
 import researchRoutes from "./researchRoutes";
-//import {commonRoutes} from "./commonRoutes";
 import contactRoutes from "./contactRoutes"
 import newsEventsRoutes  from './newsEventsRoutes.jsx'
 
