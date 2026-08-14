@@ -21,7 +21,7 @@ export default function Tuition() {
       <HeroBanner 
         title="Tuition & Fees" 
         subtitle="Transparent pricing and structured payment schedules for all academic programs."
-        breadcrumb={["Home", "Admission & Aid", "Tuition"]}
+        // breadcrumb={["Home", "Admission & Aid", "Tuition"]}
       />
 
       <div className="max-w-5xl mx-auto space-y-12 px-4">

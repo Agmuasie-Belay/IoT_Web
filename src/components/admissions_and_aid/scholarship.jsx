@@ -39,7 +39,7 @@ export default function Scholarship() {
       <HeroBanner 
         title="Scholarships & Financial Aid" 
         subtitle="Empowering exceptional students through merit-based and need-based financial programs."
-        breadcrumb={["Home", "Admission & Aid", "Scholarships"]}
+        // breadcrumb={["Home", "Admission & Aid", "Scholarships"]}
       />
 
       <div className="max-w-5xl mx-auto space-y-12 px-4">
