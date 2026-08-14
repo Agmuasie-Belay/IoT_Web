@@ -20,16 +20,16 @@ export default function NewsArchive() {
   return (
     <div className="space-y-12 bg-gray-50 min-h-screen pb-12">
       <HeroBanner 
-        title="News Archive" 
-        subtitle="Browse through past stories, reports, and historic releases."
+        title="Archived Stories" 
+        subtitle="Browse through past stories, reports, and historic releases categorized by month."
         // breadcrumb={["Home", "News & Events", "News Archive"]}
       />
 
       <div className="max-w-6xl mx-auto px-4 space-y-8">
-        <SectionTitle 
+        {/* <SectionTitle 
           title="Archived Stories" 
           subtitle="Explore past articles categorized by month."
-        />
+        /> */}
 
         <div className="flex flex-col gap-3">
           {monthKeys.map((month) => {

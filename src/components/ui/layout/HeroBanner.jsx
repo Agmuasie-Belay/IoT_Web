@@ -40,7 +40,10 @@ export default function HeroBanner({ title, subtitle, backgroundImage, breadcrum
           )}
 
           {/* Title - H1: 40px Bold, 48px line-height */}
-          <h1 className="text-3xl sm:text-4xl md:text-[40px] font-bold leading-[1.2] tracking-[-0.02em]">
+          {/* <h1 className="text-3xl sm:text-4xl md:text-[40px] font-bold leading-[1.2] tracking-[-0.02em]">
+            {title}
+          </h1> */}
+          <h1 className="text-xl sm:text-3xl md:text-[40px] font-bold leading-[1.2] tracking-[-0.02em] whitespace-nowrap">
             {title}
           </h1>
           
