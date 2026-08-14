@@ -22,7 +22,7 @@ export default function NewsArchive() {
       <HeroBanner 
         title="News Archive" 
         subtitle="Browse through past stories, reports, and historic releases."
-        breadcrumb={["Home", "News & Events", "News Archive"]}
+        // breadcrumb={["Home", "News & Events", "News Archive"]}
       />
 
       <div className="max-w-6xl mx-auto px-4 space-y-8">

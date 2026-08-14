@@ -20,7 +20,7 @@ export default function NewsDetails() {
       <HeroBanner 
         title={item ? item.title : "News Details"} 
         subtitle={item ? `Category: ${item.category}` : "Press Release"}
-        breadcrumb={["Home", "News & Events", "Latest News", item ? item.title : "Details"]}
+        // breadcrumb={["Home", "News & Events", "Latest News", item ? item.title : "Details"]}
       />
 
       <div className="max-w-4xl mx-auto px-4">

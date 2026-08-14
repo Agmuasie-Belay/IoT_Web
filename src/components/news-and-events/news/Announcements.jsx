@@ -12,7 +12,7 @@ export default function Announcements() {
       <HeroBanner 
         title="Announcements" 
         subtitle="Official notices, academic updates, and department circulars."
-        breadcrumb={["Home", "News & Events", "Announcements"]}
+        // breadcrumb={["Home", "News & Events", "Announcements"]}
       />
 
       {/* 2. Main Page Content */}

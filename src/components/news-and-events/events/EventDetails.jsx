@@ -22,7 +22,7 @@ export default function EventDetails() {
       <HeroBanner 
         title={event ? event.title : "Event Details"} 
         subtitle={event ? `Category: ${event.type}` : "Event Information"}
-        breadcrumb={["Home", "News & Events", "Events", event ? event.title : "Details"]}
+        // breadcrumb={["Home", "News & Events", "Events", event ? event.title : "Details"]}
       />
 
       <div className="max-w-4xl mx-auto px-4">

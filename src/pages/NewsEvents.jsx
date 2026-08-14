@@ -50,7 +50,7 @@ export default function NewsEvents() {
       <HeroBanner 
         title="News & Events" 
         subtitle="Stay updated with the latest institutional announcements, academic workshops, conferences, and event schedules."
-        breadcrumb={["Home", "News & Events"]}
+        // breadcrumb={["Home", "News & Events"]}
       />
 
       {/* 2. Main Grid Overview */}
