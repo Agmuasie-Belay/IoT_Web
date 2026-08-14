@@ -33,7 +33,7 @@ export default function NewsList() {
       <HeroBanner 
         title="Latest News & Articles" 
         subtitle="Explore coverage on campus developments, research highlights, and institutional progress."
-        breadcrumb={["Home", "News & Events", "Latest News"]}
+        // breadcrumb={["Home", "News & Events", "Latest News"]}
       />
 
       {/* 2. Centered Page Content */}

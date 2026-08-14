@@ -14,7 +14,7 @@ export default function Conferences() {
       <HeroBanner 
         title="Academic Conferences" 
         subtitle="Gatherings, symposiums, and keynotes organized by the institute."
-        breadcrumb={["Home", "News & Events", "Conferences"]}
+        // breadcrumb={["Home", "News & Events", "Conferences"]}
       />
 
       <div className="max-w-6xl mx-auto px-4 space-y-8">

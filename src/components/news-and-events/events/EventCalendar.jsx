@@ -55,7 +55,7 @@ export default function EventCalendar() {
       <HeroBanner 
         title="Events Calendar" 
         subtitle="View scheduled academic deadlines, departmental activities, and upcoming events."
-        breadcrumb={["Home", "News & Events", "Events Calendar"]}
+        // breadcrumb={["Home", "News & Events", "Events Calendar"]}
       />
 
       <div className="max-w-6xl mx-auto px-4 space-y-8">

@@ -13,7 +13,7 @@ export default function Workshops() {
       <HeroBanner 
         title="Hands-On Workshops" 
         subtitle="Practical training sessions, coding bootcamps, and technical seminars."
-        breadcrumb={["Home", "News & Events", "Workshops"]}
+        // breadcrumb={["Home", "News & Events", "Workshops"]}
       />
 
       <div className="max-w-6xl mx-auto px-4 space-y-8">
