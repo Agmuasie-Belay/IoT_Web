@@ -9,174 +9,209 @@ export default function UndergraduateAdmission() {
 
   const pathways = [
     { id: 'regular', name: 'Regular Program' },
-    { id: 'extension', name: 'Extension (Evening)' },
-    { id: 'inservice', name: 'In-Service (Kiremt/Summer)' },
-    { id: 'advanced', name: 'Advanced Standing' },
+    { id: 'extension', name: 'Extension (Evening / Weekend)' },
   ];
 
   const ugFaqs = [
     {
       q: 'How are regular undergraduate placements decided?',
-      a: 'Regular placements are centrally assigned by the Ministry of Education (MoE) based on national EHEEE examination cut-off scores.'
+      a: 'Regular placements at the Institute of Technology (IoT) are centrally assigned by the Ministry of Education (MoE) based on national EHEEE examination cut-off scores.'
     },
     {
-      q: 'Do TVET/Diploma holders need a CoC certificate for Extension programs?',
-      a: 'Yes, Level 4 CoC certificate and at least 2 years of relevant post-diploma work experience are required. Exceptions apply to agriculture diploma holders or MoE-employed teachers upgrading in their major field.'
+      q: 'Do TVET / Level 4 Diploma holders need a CoC certificate for Extension programs?',
+      a: 'Yes, a Level 4 CoC certificate along with at least 2 years of relevant post-diploma work experience is mandatory for TVET graduates.'
     },
     {
-      q: 'What is the residency credit requirement for Advanced Standing admission?',
-      a: 'Advanced standing candidates must take at least two-thirds (2/3) of the program\'s total credits as a regular student at UoG to be awarded a degree.'
-    },
-    {
-      q: 'What grade is required for course exemption in Advanced Standing?',
-      a: 'Exemptions for common courses require a minimum grade of "B" or better in equivalent credit courses from recognized institutions.'
+      q: 'Where do I submit my application for Extension programs?',
+      a: 'All applications, transcripts, and registration details must be submitted online through the official University of Gondar Registrar portal.'
     }
   ];
 
   return (
-    <div className="space-y-12 bg-gray-50 min-h-screen pb-12">
+    <div className="space-y-12 bg-gray-50 min-h-screen pb-16">
+      {/* Hero Banner with breadcrumbs commented out as requested */}
       <HeroBanner 
         title="Undergraduate Admissions" 
-        subtitle="Detailed criteria, eligibility, and document requirements for prospective IoT engineering students."
-        // breadcrumb={["Home", "Admission & Aid", "Undergraduate"]}
+        subtitle="Eligibility criteria, admission pathways, and requirements for prospective Institute of Technology (IoT) students."
       />
 
       <div className="max-w-6xl mx-auto px-4 space-y-10">
+        
+        {/* Admission Modalities Section */}
         <section className="space-y-6">
           <SectionTitle 
-            title="Admission Modalities & Detailed Criteria" 
-            subtitle="Select an admission pathway to review complete official guidelines."
+            title="Admission Pathways & Requirements" 
+            subtitle="Select an active study pathway below to view detailed entry guidelines for IoT."
           />
 
-          <div className="flex flex-wrap border-b border-gray-200 bg-white rounded-t-lg p-2 gap-2 shadow-sm">
+          {/* Navigation Tabs */}
+          <div className="flex border-b border-gray-200 bg-white rounded-t-xl p-2 gap-2 shadow-sm">
             {pathways.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-5 py-2.5 text-sm font-semibold rounded-md transition-all ${
+                className={`px-6 py-3 text-sm font-semibold rounded-lg transition-all duration-200 flex items-center gap-2 ${
                   activeTab === tab.id
                     ? 'bg-amber-800 text-white shadow-sm'
-                    : 'text-gray-600 hover:text-amber-800 hover:bg-gray-100'
+                    : 'text-gray-600 hover:text-amber-800 hover:bg-amber-50/50'
                 }`}
               >
+                <span className={`w-2 h-2 rounded-full ${activeTab === tab.id ? 'bg-amber-300' : 'bg-gray-300'}`}></span>
                 {tab.name}
               </button>
             ))}
           </div>
 
-          <div className="bg-white p-6 md:p-8 rounded-b-lg border border-gray-200 shadow-sm space-y-6">
-            {/* REGULAR PROGRAM */}
+          {/* Tab Content Box */}
+          <div className="bg-white p-6 md:p-8 rounded-b-xl border border-gray-200 shadow-sm transition-all duration-300">
+            
+            {/* 1. REGULAR PROGRAM */}
             {activeTab === 'regular' && (
-              <div className="space-y-4">
-                <h3 className="font-serif text-2xl font-bold text-gray-900 border-b border-gray-100 pb-2">
-                  Regular Undergraduate Program
-                </h3>
-                <p className="text-gray-700 text-sm leading-relaxed">
-                  Placements into regular undergraduate engineering programs at the Institute of Technology (IoT) are centrally assigned by the Ministry of Education (MoE) based on national higher education entrance result cut-off points.
-                </p>
-                <div className="bg-amber-50 border-l-4 border-amber-800 p-4 rounded-r-md text-xs text-gray-700 space-y-1.5">
-                  <p className="font-bold text-gray-900 text-sm">General Directives:</p>
-                  <p>• Must meet national entrance exam cut-off points established by MoE for the given academic year.</p>
-                  <p>• Department assignments (Computer, Electrical, Civil, Mechanical, etc.) are processed following completion of common natural science courses.</p>
-                </div>
-              </div>
-            )}
-
-            {/* EXTENSION PROGRAM */}
-            {activeTab === 'extension' && (
               <div className="space-y-6">
-                <div>
-                  <h3 className="font-serif text-2xl font-bold text-gray-900 border-b border-gray-100 pb-2">
-                    Extension (Evening / Weekend) Program
-                  </h3>
-                  <p className="text-gray-700 text-sm leading-relaxed mt-2">
-                    Open to self-sponsored candidates, preparatory graduates, and working professionals seeking evening or weekend engineering studies.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="border border-gray-200 p-5 rounded-lg bg-gray-50/50 space-y-3">
-                    <h4 className="font-serif font-bold text-amber-900 text-base border-b border-gray-200 pb-2">
-                      1. Preparatory High School Applicants
-                    </h4>
-                    <ul className="space-y-2 text-xs text-gray-700">
-                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Must meet the EHEEE score cut-off point set by the Ministry of Education.</span></li>
-                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Original & copy of EHEEE (12th grade) score card.</span></li>
-                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Original & copy of ESLCE (10th grade) score card.</span></li>
-                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Official preparatory high school transcript.</span></li>
-                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Complete online registration & present proof of required fee payment.</span></li>
-                    </ul>
-                  </div>
-
-                  <div className="border border-gray-200 p-5 rounded-lg bg-gray-50/50 space-y-3">
-                    <h4 className="font-serif font-bold text-amber-900 text-base border-b border-gray-200 pb-2">
-                      2. TVET / Diploma Holders
-                    </h4>
-                    <ul className="space-y-2 text-xs text-gray-700">
-                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Original & copy of Level 4 Diploma (10+4) and Level 4 CoC certificate.</span></li>
-                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Official academic transcript and original/copy EHEEE score card.</span></li>
-                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Documentation proving at least 2 years of work experience after obtaining diploma.</span></li>
-                      <li className="flex items-start gap-2"><span className="text-amber-800 font-bold">•</span><span>Pass university entrance exam and complete online portal registration.</span></li>
-                    </ul>
-                    <p className="text-[11px] text-amber-900 bg-amber-50 p-2 rounded border border-amber-200 italic">
-                      <strong>Exemptions:</strong> CoC requirement is waived for MoE-employed teachers upgrading in their original major or agriculture diploma holders.
+                <div className="flex items-center justify-between border-b border-gray-100 pb-4">
+                  <div>
+                    <h3 className="font-serif text-2xl font-bold text-gray-900">
+                      Regular Undergraduate Program
+                    </h3>
+                    <p className="text-gray-600 text-sm mt-1">
+                      Full-time campus-based engineering degree programs.
                     </p>
                   </div>
+                  <span className="hidden sm:inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full border border-emerald-200">
+                    MoE Central Placement
+                  </span>
                 </div>
-              </div>
-            )}
 
-            {/* IN-SERVICE PROGRAM */}
-            {activeTab === 'inservice' && (
-              <div className="space-y-4">
-                <h3 className="font-serif text-2xl font-bold text-gray-900 border-b border-gray-100 pb-2">
-                  In-Service (Kiremt / Summer) Program
-                </h3>
                 <p className="text-gray-700 text-sm leading-relaxed">
-                  Admission requirements for Kiremt applicants (private or government sponsored) are <strong>identical to the Extension Undergraduate Program criteria</strong>.
+                  Placements into regular undergraduate engineering programs at the Institute of Technology (IoT) are managed directly and centrally by the Ministry of Education (MoE) based on national higher education entrance result cut-off points.
                 </p>
-              </div>
-            )}
 
-            {/* ADVANCED STANDING */}
-            {activeTab === 'advanced' && (
-              <div className="space-y-6">
-                <h3 className="font-serif text-2xl font-bold text-gray-900 border-b border-gray-100 pb-2">
-                  Advanced Level (Advanced Standing) Admission
-                </h3>
-                <div className="space-y-3 text-xs text-gray-700">
-                  <p>• Requires minimum 1 academic year completed at recognized institution OR Diploma + Level 4 CoC with CGPA ≥ 3.0.</p>
-                  <p>• Exemptions granted for common courses with grade 'B' or better.</p>
-                  <p className="text-amber-900 font-semibold bg-amber-50 p-3 rounded border border-amber-200">
-                    Must complete at least two-thirds (2/3) of total program course credits as a regular student at UoG.
-                  </p>
+                <div className="bg-amber-50/80 border-l-4 border-amber-800 p-5 rounded-r-lg space-y-3">
+                  <h4 className="font-bold text-amber-900 text-sm flex items-center gap-2">
+                    <svg className="w-4 h-4 text-amber-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Key Program Directives & Rules
+                  </h4>
+                  <ul className="space-y-2 text-xs text-gray-700">
+                    <li className="flex items-start gap-2">
+                      <span className="text-amber-800 font-bold">•</span>
+                      <span>Must meet the national Ethiopian Secondary Education Completion Examination (EHEEE) cut-off points established for the given academic year.</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-amber-800 font-bold">•</span>
+                      <span>Department assignments (e.g., Computer, Electrical, Civil, Mechanical) are finalized following the completion of core common natural science courses.</span>
+                    </li>
+                  </ul>
                 </div>
               </div>
             )}
+
+            {/* 2. EXTENSION PROGRAM */}
+            {activeTab === 'extension' && (
+              <div className="space-y-6">
+                <div className="flex items-center justify-between border-b border-gray-100 pb-4">
+                  <div>
+                    <h3 className="font-serif text-2xl font-bold text-gray-900">
+                      Extension Program (Evening / Weekend)
+                    </h3>
+                    <p className="text-gray-600 text-sm mt-1">
+                      Flexible evening or weekend programs tailored for working professionals and self-sponsored applicants.
+                    </p>
+                  </div>
+                  <span className="hidden sm:inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full border border-amber-200">
+                    Self-Sponsored
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                  
+                  {/* Preparatory Card */}
+                  <div className="border border-gray-200 rounded-xl p-6 bg-gradient-to-b from-white to-gray-50/50 shadow-sm hover:shadow-md transition-shadow space-y-4">
+                    <div className="flex items-center gap-2 border-b border-gray-100 pb-3">
+                      <span className="w-7 h-7 rounded-full bg-amber-100 text-amber-800 text-xs font-bold flex items-center justify-center">1</span>
+                      <h4 className="font-serif font-bold text-amber-900 text-base">
+                        Preparatory High School Applicants
+                      </h4>
+                    </div>
+                    <ul className="space-y-2.5 text-xs text-gray-700">
+                      <li className="flex items-start gap-2">
+                        <span className="text-amber-800 font-bold">✓</span>
+                        <span>Must meet the EHEEE score cut-off point set by the Ministry of Education for non-regular admissions.</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-amber-800 font-bold">✓</span>
+                        <span>Original & copy of Grade 12 (EHEEE) score card.</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-amber-800 font-bold">✓</span>
+                        <span>Original & copy of Grade 10 (ESLCE) score card.</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-amber-800 font-bold">✓</span>
+                        <span>Official high school transcript covering Grades 9–12.</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* TVET / Diploma Card */}
+                  <div className="border border-gray-200 rounded-xl p-6 bg-gradient-to-b from-white to-gray-50/50 shadow-sm hover:shadow-md transition-shadow space-y-4">
+                    <div className="flex items-center gap-2 border-b border-gray-100 pb-3">
+                      <span className="w-7 h-7 rounded-full bg-amber-100 text-amber-800 text-xs font-bold flex items-center justify-center">2</span>
+                      <h4 className="font-serif font-bold text-amber-900 text-base">
+                        TVET / Level 4 Diploma Holders
+                      </h4>
+                    </div>
+                    <ul className="space-y-2.5 text-xs text-gray-700">
+                      <li className="flex items-start gap-2">
+                        <span className="text-amber-800 font-bold">✓</span>
+                        <span>Original & copy of Level 4 Diploma (10+4) and Level 4 CoC certificate.</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-amber-800 font-bold">✓</span>
+                        <span>Official academic transcript and Grade 12 score card.</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-amber-800 font-bold">✓</span>
+                        <span>Proof of at least 2 years of relevant work experience after obtaining the diploma.</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-amber-800 font-bold">✓</span>
+                        <span>Pass the university entrance examination where applicable.</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                </div>
+              </div>
+            )}
+
           </div>
         </section>
 
-        {/* Embedded Contextual FAQ Accordion */}
+        {/* Embedded FAQ Accordion */}
         <FaqAccordion 
           title="Undergraduate Admission FAQs" 
           items={ugFaqs} 
         />
 
-        {/* Official Portal Link Section */}
-        <section className="bg-gray-900 text-white p-6 rounded-lg shadow-sm flex flex-col md:flex-row justify-between items-center gap-4">
-          <div>
-            <h3 className="font-serif text-lg font-bold text-amber-400">Official Registrar Portal</h3>
-            <p className="text-xs text-gray-300">Submit application forms and payment receipts online via the UoG portal.</p>
+        {/* Official Portal Link Callout */}
+        <section className="bg-gray-900 text-white p-6 md:p-8 rounded-xl shadow-md flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="space-y-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-amber-400">Application Portal</span>
+            <h3 className="font-serif text-xl font-bold">Ready to Apply for Undergraduate Studies?</h3>
+            <p className="text-xs text-gray-300">Submit your application documents and verify admission dates on the official University Registrar portal.</p>
           </div>
           <a
             href="https://registrar.uog.edu.et/undergraduate-admission/"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 bg-amber-800 hover:bg-amber-900 text-white font-medium text-xs rounded transition-colors shrink-0"
+            className="px-6 py-3 bg-amber-800 hover:bg-amber-900 text-white font-medium text-xs rounded-lg transition-colors shrink-0 shadow-sm flex items-center gap-2"
           >
-            Go to UoG Registrar Page →
+            Visit Registrar Portal →
           </a>
         </section>
+
       </div>
     </div>
   );
