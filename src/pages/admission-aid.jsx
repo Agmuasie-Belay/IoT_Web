@@ -53,7 +53,7 @@ export default function AdmissionAid() {
       <HeroBanner 
         title="Admission & Aid Overview" 
         subtitle="Your path to engineering excellence begins here. Learn about requirements, enrollment, and support."
-        breadcrumb={["Home", "Admission & Aid"]}
+        //breadcrumb={["Home", "Admission & Aid"]}
       />
 
       <div className="max-w-6xl mx-auto space-y-12 px-4">
