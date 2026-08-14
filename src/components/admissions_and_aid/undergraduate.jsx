@@ -38,7 +38,7 @@ export default function UndergraduateAdmission() {
       <HeroBanner 
         title="Undergraduate Admissions" 
         subtitle="Detailed criteria, eligibility, and document requirements for prospective IoT engineering students."
-        breadcrumb={["Home", "Admission & Aid", "Undergraduate"]}
+        // breadcrumb={["Home", "Admission & Aid", "Undergraduate"]}
       />
 
       <div className="max-w-6xl mx-auto px-4 space-y-10">
