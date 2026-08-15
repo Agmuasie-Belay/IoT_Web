@@ -1,3 +1,4 @@
+// src/components/contact/MainOfficeInfo.jsx
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Building, Copy, Check } from 'lucide-react';
 import { mainOffice } from '../../data/contactData';
@@ -20,15 +21,15 @@ export default function MainOfficeInfo() {
   ];
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
-      <div className="h-1 bg-gradient-to-r from-[#0F4C81] to-[#FDB813]" />
+    <div className="bg-white rounded-2xl shadow-xl border-2 border-gray-100 overflow-hidden">
+      <div className="h-1 bg-gradient-to-r from-[#0F4C81] via-[#1A6BA8] to-[#FDB813]" />
       <div className="p-4 md:p-5 border-b border-gray-100">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#0F4C81] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-r from-[#0F4C81] to-[#1A6BA8] flex items-center justify-center">
             <Building className="text-white" size={18} />
           </div>
           <div>
-            <h3 className="font-bold text-[#17324D]">Main Office</h3>
+            <h3 className="font-bold text-gray-900">{mainOffice.name}</h3>
             <p className="text-xs text-gray-500">Institute of Technology</p>
           </div>
         </div>
@@ -37,7 +38,7 @@ export default function MainOfficeInfo() {
       <div className="p-4 md:p-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {methods.map(({ icon: Icon, label, value, color, bg }) => (
-            <div key={label} className="bg-white rounded-xl border border-gray-100 p-3 hover:shadow-md transition">
+            <div key={label} className="bg-white rounded-xl border-2 border-gray-100 p-3 hover:shadow-md transition">
               <div className="flex items-start gap-2">
                 <div className={`p-1.5 rounded-lg ${bg} flex-shrink-0`}>
                   <Icon size={15} className={color} />
@@ -47,9 +48,15 @@ export default function MainOfficeInfo() {
                   <p className="text-xs font-medium text-gray-800 mt-0.5 break-words">{value}</p>
                 </div>
               </div>
-              <button onClick={() => handleCopy(value, label)}
-                className="mt-2 w-full flex items-center justify-center gap-1.5 text-[10px] text-gray-400 hover:text-[#0F4C81] transition border-t border-gray-50 pt-2">
-                {copied === label ? <><Check size={12} className="text-green-500" /><span className="text-green-500">Copied!</span></> : <><Copy size={12} /> Copy {label}</>}
+              <button 
+                onClick={() => handleCopy(value, label)}
+                className="mt-2 w-full flex items-center justify-center gap-1.5 text-[10px] text-gray-400 hover:text-[#0F4C81] transition border-t border-gray-50 pt-2"
+              >
+                {copied === label ? (
+                  <><Check size={12} className="text-green-500" /><span className="text-green-500">Copied!</span></>
+                ) : (
+                  <><Copy size={12} /> Copy {label}</>
+                )}
               </button>
             </div>
           ))}

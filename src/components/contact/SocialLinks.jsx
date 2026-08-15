@@ -1,6 +1,7 @@
+// src/components/contact/SocialLinks.jsx
 import React from 'react';
 import { Heart } from 'lucide-react';
-import { socialMediaLinks } from '../../data/contactData';
+import { socialMediaLinks as defaultSocialLinks } from '../../data/contactData';
 
 const SocialIcon = ({ platform, className }) => {
   const icons = {
@@ -29,11 +30,6 @@ const SocialIcon = ({ platform, className }) => {
         <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
       </svg>
     ),
-    send: (
-      <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-      </svg>
-    )
   };
   return icons[platform] || icons.facebook;
 };
@@ -44,35 +40,55 @@ const platformConfig = {
   linkedin: { bg: 'bg-[#0a66c2]', hover: 'hover:bg-[#084a8f]', label: 'LinkedIn' },
   youtube: { bg: 'bg-[#ff0000]', hover: 'hover:bg-[#cc0000]', label: 'YouTube' },
   instagram: { bg: 'bg-gradient-to-br from-[#405de6] via-[#e1306c] to-[#f77737]', hover: 'hover:brightness-90', label: 'Instagram' },
-  send: { bg: 'bg-[#0088cc]', hover: 'hover:bg-[#006699]', label: 'Telegram' }
 };
 
-export default function SocialLinks() {
-  const totalFollowers = socialMediaLinks.reduce((acc, link) => {
-    const num = parseInt(link.followers);
-    return acc + (isNaN(num) ? 0 : num);
-  }, 0);
+export default function SocialLinks({ department, customLinks }) {
+  const socialLinks = customLinks || department?.contact?.social || {};
+  
+  const platforms = [
+    { id: 'facebook', icon: 'facebook', url: socialLinks.facebook || defaultSocialLinks.find(s => s.icon === 'facebook')?.url, label: 'Facebook' },
+    { id: 'twitter', icon: 'twitter', url: socialLinks.twitter || defaultSocialLinks.find(s => s.icon === 'twitter')?.url, label: 'Twitter' },
+    { id: 'linkedin', icon: 'linkedin', url: socialLinks.linkedin || defaultSocialLinks.find(s => s.icon === 'linkedin')?.url, label: 'LinkedIn' },
+    { id: 'youtube', icon: 'youtube', url: socialLinks.youtube || defaultSocialLinks.find(s => s.icon === 'youtube')?.url, label: 'YouTube' },
+    { id: 'instagram', icon: 'instagram', url: socialLinks.instagram || defaultSocialLinks.find(s => s.icon === 'instagram')?.url, label: 'Instagram' },
+  ];
+
+  const activePlatforms = platforms.filter(p => p.url && p.url !== '#');
+
+  if (activePlatforms.length === 0) {
+    return null;
+  }
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-6 md:p-8">
+    <div className="bg-white rounded-2xl shadow-xl border-2 border-gray-100 p-6 md:p-8">
       <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-100">
         <div>
-          <h3 className="font-bold text-[#17324D] text-lg">Follow Us</h3>
+          <h3 className="font-bold text-gray-900 text-lg">Follow Us</h3>
           <p className="text-sm text-gray-500">Join our community</p>
         </div>
-        <span className="text-sm font-medium text-[#0F4C81]">{totalFollowers.toLocaleString()} followers</span>
+        <span className="text-sm font-medium text-[#0F4C81]">
+          {defaultSocialLinks.reduce((acc, link) => acc + parseInt(link.followers || 0), 0).toLocaleString()} followers
+        </span>
       </div>
 
-      <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 md:gap-4">
-        {socialMediaLinks.map((social) => {
-          const config = platformConfig[social.icon] || platformConfig.send;
+      <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 md:gap-4">
+        {activePlatforms.map((platform) => {
+          const config = platformConfig[platform.id] || platformConfig.facebook;
           return (
-            <a key={social.id} href={social.url} target="_blank" rel="noopener noreferrer" 
-               className="group flex flex-col items-center gap-2 transition-all duration-300 hover:-translate-y-1" title={social.platform}>
+            <a 
+              key={platform.id}
+              href={platform.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col items-center gap-2 transition-all duration-300 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-[#0F4C81] focus:ring-offset-2 rounded-lg p-1"
+              aria-label={`Follow us on ${platform.label}`}
+            >
               <div className={`w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-sm group-hover:shadow-lg ${config.bg} ${config.hover} group-hover:scale-110`}>
-                <SocialIcon platform={social.icon} className="w-6 h-6 md:w-7 md:h-7 text-white" />
+                <SocialIcon platform={platform.icon} className="w-6 h-6 md:w-7 md:h-7 text-white" />
               </div>
-              <span className="text-[10px] md:text-xs text-gray-500 group-hover:text-[#0F4C81] transition-colors font-medium">{social.platform}</span>
+              <span className="text-[10px] md:text-xs text-gray-500 group-hover:text-[#0F4C81] transition-colors font-medium">
+                {platform.label}
+              </span>
             </a>
           );
         })}
