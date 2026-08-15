@@ -13,6 +13,10 @@ import DepartmentLayout from "../layouts/DepartmentLayout";
 
 import DepartmentHome from "../pages/DepartmentHome";
 
+// this import is for department Administration imported by wondimu
+import DepartmentAdministration from "../components/faculty_and_research/DepartmentAdministration";
+
+
 const researchRoutes = (
   <>
 
@@ -64,6 +68,11 @@ const researchRoutes = (
     <Route
       path="faculty-research/publication-and-repository"
       element={<Publications />}
+    />
+    //this is for department administration imported by wondimu
+    <Route
+      path="departments/:departmentSlug/administration"
+      element={<DepartmentAdministration />}
     />
 
   </>
