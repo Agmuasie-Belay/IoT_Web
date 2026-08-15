@@ -1,7 +1,9 @@
+// src/components/contact/ContactContent.jsx
 import React, { useState, useEffect } from "react";
 import { 
   Mail, Phone, MapPin, Building, Users, GraduationCap, 
-  Handshake, FlaskConical, Clipboard, Search, X, Menu 
+  Handshake, FlaskConical, Clipboard, Search, X, Menu,
+  Shield // ← ADD THIS IMPORT
 } from "lucide-react";
 import { 
   departmentContacts, quickContactCards, mainOffice, socialMediaLinks 
@@ -12,6 +14,7 @@ import MainOfficeInfo from "./MainOfficeInfo";
 import DepartmentContactList from "./DepartmentContactList";
 import SocialLinks from "./SocialLinks";
 import ContactForm from "./ContactForm";
+import CampusMap from "./CampusMap";
 import bgImage from "../../assets/img/campus/iot-campus.jpg";
 
 const contactMethods = [
@@ -50,6 +53,7 @@ export default function ContactContent() {
     { id: 'contact-form', label: 'Contact Form' },
     { id: 'departments', label: 'Department Contacts' },
     { id: 'social-media', label: 'Social Media' },
+    { id: 'campus-map', label: 'Campus Map' },
   ];
 
   const scrollToSection = (sectionId) => {
@@ -61,10 +65,9 @@ export default function ContactContent() {
   return (
     <div className="flex w-full min-h-screen bg-white">
       
-      {/* ===== SIDEBAR - LEFT (EXACTLY LIKE ABOUT PAGE) ===== */}
+      {/* ===== SIDEBAR - LEFT ===== */}
       <aside className="hidden lg:block w-[280px] min-h-screen border-r border-gray-200 bg-white flex-shrink-0">
         <div className="sticky top-24 p-6">
-          {/* Section Title - Like About Page */}
           <h3 className="text-lg font-bold text-blue-800 mb-6">Contact</h3>
           
           <nav className="space-y-1">
@@ -193,13 +196,54 @@ export default function ContactContent() {
             </div>
           </section>
 
-          {/* Contact Form */}
+          {/* ============================================
+              CONTACT FORM - WITH TEXT ABOVE
+              ============================================ */}
           <section id="contact-form" className="mb-12 md:mb-16">
             <SectionTitle
               title="We'd Love to Hear From You"
               subtitle="Fill out the form below and we'll get back to you as soon as possible."
               centered
             />
+            
+            {/* ============================================
+                TEXT: Who receives the form
+                ============================================ */}
+            <div className="mt-4 mb-6 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-4 md:p-5">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#0F4C81] text-white flex items-center justify-center flex-shrink-0">
+                  <Mail size={18} />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-gray-900 text-sm">Your Inquiry Will Be Directed to the Appropriate Office</h4>
+                  <p className="text-sm text-gray-600 mt-1">
+                    Based on your selection in the "I am a" field, your message will be sent to the relevant department:
+                  </p>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    <span className="inline-flex items-center gap-1 bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">
+                      <GraduationCap size={12} /> Student → Admissions Office
+                    </span>
+                    <span className="inline-flex items-center gap-1 bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs">
+                      <Building size={12} /> Visitor → Main Office
+                    </span>
+                    <span className="inline-flex items-center gap-1 bg-teal-100 text-teal-800 px-2 py-1 rounded-full text-xs">
+                      <Handshake size={12} /> Partner → Industry Partnerships
+                    </span>
+                    <span className="inline-flex items-center gap-1 bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs">
+                      <FlaskConical size={12} /> Researcher → Research & Innovation
+                    </span>
+                    <span className="inline-flex items-center gap-1 bg-gray-100 text-gray-800 px-2 py-1 rounded-full text-xs">
+                      📝 Other → Main Office
+                    </span>
+                  </div>
+                  <p className="text-xs text-gray-500 mt-2">
+                    <Shield size={12} className="inline mr-1" />
+                    Your information is secure and will only be used to respond to your inquiry.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <div className="mt-6 md:mt-8">
               <ContactForm />
             </div>
@@ -220,7 +264,7 @@ export default function ContactContent() {
           </section>
 
           {/* Social Media */}
-          <section id="social-media">
+          <section id="social-media" className="mb-12 md:mb-16">
             <SectionTitle
               title="Follow Us on Social Media"
               subtitle="Stay updated with the latest news, events, and announcements from the Institute of Technology."
@@ -229,6 +273,15 @@ export default function ContactContent() {
             <div className="mt-6 md:mt-8">
               <SocialLinks />
             </div>
+          </section>
+
+          {/* Campus Map */}
+          <section id="campus-map" className="pt-4">
+            <div className="text-center mb-8">
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900">Find Us on Campus</h2>
+              <p className="text-gray-600 mt-2">Visit the Institute of Technology at the University of Gondar</p>
+            </div>
+            <CampusMap />
           </section>
 
         </div>
