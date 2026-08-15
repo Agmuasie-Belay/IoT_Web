@@ -17,16 +17,13 @@ import FacultyProfile from "../components/faculty_and_research/faculty-profile/f
 import DepartmentLayout from "../layouts/DepartmentLayout";
 import DepartmentHome from "../pages/DepartmentHome";
 
-// this import is for department Administration imported by wondimu
-import DepartmentAdministration from "../components/faculty_and_research/DepartmentAdministration";
-
 
 const researchRoutes = (
   <>
 
-    {/* =========================
+    {/* =====================================================
         FACULTY & RESEARCH
-    ========================== */}
+    ====================================================== */}
 
     <Route
       path="faculty-research"
@@ -58,54 +55,51 @@ const researchRoutes = (
       element={<Publications />}
     />
 
-    {/* Dynamic faculty profile */}
     <Route
       path="faculty-research/faculty/:id"
       element={<FacultyProfile />}
     />
 
 
-    {/* =========================
+    {/* =====================================================
         DEPARTMENT
-    ========================== */}
+    ====================================================== */}
 
     <Route
       path="/departments/:departmentSlug"
       element={<DepartmentLayout />}
     >
+
+      {/* Department Home */}
       <Route
         index
         element={<DepartmentHome />}
       />
+
+
+      {/* =================================================
+          DEPARTMENT RESEARCH
+      ================================================== */}
+
+      {/* Projects */}
+      <Route
+        path="projects"
+        element={<Projects />}
+      />
+
+      {/* Research and Publications */}
+      <Route
+        path="research-publications"
+        element={<ResearchPublications />}
+      />
+
+      {/* Seminar Presentations */}
+      <Route
+        path="seminar-presentations"
+        element={<SeminarPresentations />}
+      />
+
     </Route>
-
-
-    {/* =========================
-        DEPARTMENT RESEARCH
-    ========================== */}
-
-    {/* Projects */}
-    <Route
-      path="/departments/:departmentSlug/projects"
-      element={<Projects />}
-    />
-
-    {/* Research and Publications */}
-    <Route
-      path="/departments/:departmentSlug/research-publications"
-      element={<ResearchPublications />}
-    />
-
-    {/* Seminar Presentations */}
-    <Route
-      path="/departments/:departmentSlug/seminar-presentations"
-      element={<SeminarPresentations />}
-    />
-    //this is for department administration imported by wondimu
-    <Route
-      path="departments/:departmentSlug/administration"
-      element={<DepartmentAdministration />}
-    />
 
   </>
 );
