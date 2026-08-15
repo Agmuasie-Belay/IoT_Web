@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getDepartmentBySlug } from "../../data/departmentsData";
 import logo from "../../assets/logo.png";
@@ -5,8 +6,9 @@ import logo from "../../assets/logo.png";
 export default function DepartmentHeader() {
   const { departmentSlug } = useParams();
 
-  const department =
-    getDepartmentBySlug(departmentSlug);
+  const [researchOpen, setResearchOpen] = useState(false);
+
+  const department = getDepartmentBySlug(departmentSlug);
 
   if (!department) {
     return null;
@@ -15,10 +17,13 @@ export default function DepartmentHeader() {
   return (
     <header className="w-full bg-white">
 
-      {/* Top bar */}
+      {/* =========================
+          TOP BAR
+      ========================== */}
       <div className="bg-slate-800 text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 text-xs">
 
+          {/* University Link */}
           <Link
             to="/"
             className="hover:text-cyan-300"
@@ -26,6 +31,7 @@ export default function DepartmentHeader() {
             ← University of Gondar Institute of Technology
           </Link>
 
+          {/* Right Side */}
           <div className="flex gap-4">
             <span>🌐 EN</span>
             <span>Login</span>
@@ -34,7 +40,10 @@ export default function DepartmentHeader() {
         </div>
       </div>
 
-      {/* Department identity */}
+
+      {/* =========================
+          DEPARTMENT IDENTITY
+      ========================== */}
       <div className="border-b bg-white">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-4">
 
@@ -43,8 +52,9 @@ export default function DepartmentHeader() {
             src={logo}
             alt="University of Gondar"
             className="h-20 w-20 rounded-full bg-white p-2 object-contain"
-        />
+          />
 
+          {/* Department Information */}
           <div>
             <p className="text-xs font-medium uppercase tracking-wider text-cyan-700">
               University of Gondar Institute of Technology
@@ -62,11 +72,15 @@ export default function DepartmentHeader() {
         </div>
       </div>
 
-      {/* Department navigation */}
-      <nav className="bg-slate-900 text-white">
 
-        <div className="mx-auto flex max-w-7xl items-center gap-8 overflow-x-auto px-4">
+      {/* =========================
+          DEPARTMENT NAVIGATION
+      ========================== */}
+      <nav className="relative bg-slate-900 text-white">
 
+        <div className="mx-auto flex max-w-7xl items-center gap-8 px-4">
+
+          {/* HOME */}
           <Link
             to={`/departments/${department.slug}`}
             className="whitespace-nowrap py-4 text-sm hover:text-cyan-300"
@@ -74,6 +88,8 @@ export default function DepartmentHeader() {
             Home
           </Link>
 
+
+          {/* ABOUT US */}
           <Link
             to={`/departments/${department.slug}/about`}
             className="whitespace-nowrap py-4 text-sm hover:text-cyan-300"
@@ -81,20 +97,81 @@ export default function DepartmentHeader() {
             About Us
           </Link>
 
-        <Link
+
+          {/* ADMINISTRATION */}
+          <Link
             to={`/departments/${department.slug}/administration`}
             className="whitespace-nowrap py-4 text-sm hover:text-cyan-300"
           >
             Administration
           </Link>
 
-        <Link
-            to={`/departments/${department.slug}/research`}
-            className="whitespace-nowrap py-4 text-sm hover:text-cyan-300"
-          >
-            Research
-          </Link>
 
+          {/* =========================
+              RESEARCH DROPDOWN
+          ========================== */}
+          <div className="relative">
+
+            {/* Research Button */}
+            <button
+              type="button"
+              onClick={() => setResearchOpen(!researchOpen)}
+              className="flex items-center gap-2 whitespace-nowrap py-4 text-sm hover:text-cyan-300"
+            >
+              Research
+
+              {/* Arrow */}
+              <span
+                className={`text-xs transition-transform duration-200 ${
+                  researchOpen ? "rotate-180" : ""
+                }`}
+              >
+                ▼
+              </span>
+            </button>
+
+
+            {/* Dropdown Menu */}
+            {researchOpen && (
+              <div className="absolute left-0 top-full z-[9999] w-72 border border-slate-200 bg-white shadow-xl">
+
+
+                {/* Projects */}
+                <Link
+                  to={`/departments/${department.slug}/projects`}
+                  onClick={() => setResearchOpen(false)}
+                  className="block border-b border-slate-100 px-5 py-3 text-sm text-slate-700 transition hover:bg-slate-100 hover:text-cyan-700"
+                >
+                  Projects
+                </Link>
+
+
+                {/* Research and Publications */}
+                <Link
+                  to={`/departments/${department.slug}/research-publications`}
+                  onClick={() => setResearchOpen(false)}
+                  className="block border-b border-slate-100 px-5 py-3 text-sm text-slate-700 transition hover:bg-slate-100 hover:text-cyan-700"
+                >
+                  Research and Publications
+                </Link>
+
+
+                {/* Seminar Presentation */}
+                <Link
+                  to={`/departments/${department.slug}/seminar-presentations`}
+                  onClick={() => setResearchOpen(false)}
+                  className="block px-5 py-3 text-sm text-slate-700 transition hover:bg-slate-100 hover:text-cyan-700"
+                >
+                  Seminar Presentation
+                </Link>
+
+              </div>
+            )}
+
+          </div>
+
+
+          {/* STAFFS */}
           <Link
             to={`/departments/${department.slug}/staffs`}
             className="whitespace-nowrap py-4 text-sm hover:text-cyan-300"
@@ -102,6 +179,8 @@ export default function DepartmentHeader() {
             Staffs
           </Link>
 
+
+          {/* ACADEMICS */}
           <Link
             to={`/departments/${department.slug}/academics`}
             className="whitespace-nowrap py-4 text-sm hover:text-cyan-300"
@@ -109,13 +188,17 @@ export default function DepartmentHeader() {
             Academics
           </Link>
 
+
+          {/* FACILITIES */}
           <Link
             to={`/departments/${department.slug}/facilities`}
             className="whitespace-nowrap py-4 text-sm hover:text-cyan-300"
           >
-            Fasilities & Services
+            Facilities & Services
           </Link>
 
+
+          {/* CONTACT */}
           <Link
             to={`/departments/${department.slug}/contact`}
             className="whitespace-nowrap py-4 text-sm hover:text-cyan-300"
