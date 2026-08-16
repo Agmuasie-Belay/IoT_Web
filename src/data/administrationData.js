@@ -318,7 +318,7 @@ export const administrationData = {
   },
 
   // 7. HYDRAULICS & WATER RESOURCE ENGINEERING
-  "hydraulics-and-water-resource-engineering": {
+  "hydraulic-engineering": {
     departmentHead: {
       name: "Dr. Getnet Assefa",
       title: "Head, Department of Hydraulics & Water Resource Engineering",
@@ -363,9 +363,9 @@ export const administrationData = {
   // 8. CIVIL ENGINEERING
   "civil-engineering": {
     departmentHead: {
-      name: "Dr. Solomon Wolde",
+      name: "Mr. Getahun",
       title: "Head, Department of Civil Engineering",
-      qualification: "PhD in Structural Engineering",
+      qualification: "MSc. in Structural Engineering",
       email: "civil.head@uog.edu.et",
       phone: "+251 58 111 3300",
       office: "Block 101, Office No. 01",
@@ -414,9 +414,9 @@ export const administrationData = {
   },
 
   // 9. ARCHITECTURE ENGINEERING
-  "architecture-engineering": {
+  "architecture": {
     departmentHead: {
-      name: "Ar. Daniel Mengesha",
+      name: "Mrs. Raheal",
       title: "Head, Department of Architecture Engineering",
       qualification: "M.Arch in Sustainable Architectural Design",
       email: "arch.head@uog.edu.et",
@@ -464,6 +464,59 @@ export const administrationData = {
       }
     ],
     supportStaff: []
+  },
+  //10 construction technology and management 
+  "construction-management":{
+    departmentHead: {
+      name: "Mrs. Raheal",
+      title: "Head, Department of Construction Technology and Management",
+      qualification: "MSc. in Construction Technology and Management ",
+      email: "arch.head@uog.edu.et",
+      phone: "+251 58 111 3311",
+      office: "IoT building  Block, Office No. 01",
+      officeHours: "Mon - Thu: 1:30 PM - 4:30 PM",
+      image: defaultProfileImg,
+      bio: "Fostering sustainable architecture, urban design heritage, and innovative architectural studio practice.",
+      responsibilities: [
+        "Managing architectural design studios, model-making workshops, and CAD/3D rendering labs.",
+        "Organizing annual architectural design exhibitions and portfolio juries.",
+        "Facilitating urban heritage conservation research and sustainable design initiatives."
+      ]
+    },
+    streamChairs: [
+      {
+        id: "architectural-design",
+        stream: "Architectural Design & History Stream",
+        chairName: "Ar. Bethlehem Girma",
+        position: "Chair, Architectural Design Stream",
+        email: "arch.design@uog.edu.et",
+        office: "Studio Block, Office No. 04",
+        image: defaultProfileImg,
+        role: "Coordinates design studio sequences, architectural graphics, theory, and history of Ethiopian architecture."
+      },
+      {
+        id: "urban-planning-landscape",
+        stream: "Urban Design & Landscape Architecture Stream",
+        chairName: "Ar. Samuel Yilma",
+        position: "Chair, Urban Design Stream",
+        email: "arch.urban@uog.edu.et",
+        office: "Studio Block, Office No. 05",
+        image: defaultProfileImg,
+        role: "Oversees urban planning studios, GIS mapping, landscape design, and regional development projects."
+      },
+      {
+        id: "building-technology-env",
+        stream: "Building Technology & Environmental Control Stream",
+        chairName: "Ar. Hanna Worku",
+        position: "Chair, Environmental Control Stream",
+        email: "arch.tech@uog.edu.et",
+        office: "Studio Block, Office No. 06",
+        image: defaultProfileImg,
+        role: "Manages building acoustics, lighting, HVAC systems, eco-friendly materials, and working drawing courses."
+      }
+    ],
+    supportStaff: []
+ 
   }
 };
 
