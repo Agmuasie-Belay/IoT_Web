@@ -1,3 +1,4 @@
+// src/components/contact/CampusMap.jsx
 import React, { useState } from 'react';
 import { 
   MapPin, Phone, Mail, Clock, Maximize2, Minimize2, 
@@ -14,12 +15,18 @@ export default function CampusMap() {
   };
 
   const openInGoogleMaps = () => {
-    const query = encodeURIComponent(`${campusAddress.street}, ${campusAddress.city}, ${campusAddress.country}`);
+    // ============================================
+    // CHANGED: Mariam Shewito Campus → Fasil Campus, University of Gondar
+    // ============================================
+    const query = encodeURIComponent(`Fasil Campus, University of Gondar, Gondar, Ethiopia`);
     window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank');
   };
 
+  // ============================================
+  // CHANGED: Updated address in location details
+  // ============================================
   const locationDetails = [
-    { icon: MapPin, label: 'Address', value: `${campusAddress.street}, ${campusAddress.city}` },
+    { icon: MapPin, label: 'Address', value: `Fasil Campus, University of Gondar, Gondar` },
     { icon: Phone, label: 'Phone', value: mainOffice.phone, link: `tel:${mainOffice.phone}` },
     { icon: Mail, label: 'Email', value: mainOffice.email, link: `mailto:${mainOffice.email}` },
     { icon: Clock, label: 'Hours', value: '8:00 AM - 5:00 PM', sub: 'Mon - Fri' },
@@ -59,7 +66,9 @@ export default function CampusMap() {
           <span className="text-xs font-medium text-gray-700">Satellite</span>
         </div>
 
-        {/* Address Overlay */}
+        {/* ============================================
+            CHANGED: Updated Address Overlay
+            ============================================ */}
         <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent p-4">
           <div className="flex items-center gap-3 text-white">
             <div className="w-10 h-10 rounded-lg bg-[#0F4C81]/90 backdrop-blur flex items-center justify-center flex-shrink-0">
@@ -67,7 +76,8 @@ export default function CampusMap() {
             </div>
             <div className="flex-1 min-w-0">
               <h4 className="font-semibold text-sm">Institute of Technology</h4>
-              <p className="text-white/80 text-xs truncate">{campusAddress.street}, {campusAddress.city}</p>
+              {/* CHANGED: Mariam Shewito Campus → Fasil Campus, University of Gondar */}
+              <p className="text-white/80 text-xs truncate">Fasil Campus, University of Gondar, Gondar</p>
             </div>
             <button
               onClick={openInGoogleMaps}
@@ -104,8 +114,9 @@ export default function CampusMap() {
 
         {/* Footer Actions */}
         <div className="flex justify-between items-center mt-3 pt-3 border-t border-gray-100">
+          {/* CHANGED: Updated city name */}
           <span className="text-xs text-gray-400 flex items-center gap-1">
-            <MapPin size={12} className="text-[#0F4C81]" /> {campusAddress.city}
+            <MapPin size={12} className="text-[#0F4C81]" /> Gondar, Ethiopia
           </span>
           <button
             onClick={openInGoogleMaps}
