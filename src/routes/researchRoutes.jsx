@@ -16,6 +16,8 @@ import FacultyProfile from "../components/faculty_and_research/faculty-profile/f
 
 import DepartmentLayout from "../layouts/DepartmentLayout";
 import DepartmentHome from "../pages/DepartmentHome";
+//this DepartmentAdministration is imported by wondimu so please don't remove
+import DepartmentAdministration from "../components/faculty_and_research/DepartmentAdministration";
 
 
 const researchRoutes = (
@@ -24,6 +26,11 @@ const researchRoutes = (
     {/* =====================================================
         FACULTY & RESEARCH
     ====================================================== */}
+    //this DepartmentAdministration route is added by wondimu
+    <Route
+      path="departments/:departmentSlug/administration"
+      element={<DepartmentAdministration />}
+    />
 
     <Route
       path="faculty-research"
