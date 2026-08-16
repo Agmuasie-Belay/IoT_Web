@@ -1,7 +1,8 @@
 // src/routes/departmentContactRoutes.jsx
 import { Routes, Route } from "react-router-dom";
-import DepartmentLayout from "../layouts/DepartmentLayout";
+
 import DepartmentContact from "../pages/DepartmentContact";
+import AboutHero from "../components/about/AboutHero";
 
 export default function DepartmentContactRoutes() {
   return (

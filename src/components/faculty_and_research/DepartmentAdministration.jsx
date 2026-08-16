@@ -1,31 +1,40 @@
-// src/components/faculty_and_research/DepartmentAdministration.jsx
-
 import React from "react";
 import { useParams } from "react-router-dom";
 import { getDepartmentBySlug } from "../../data/departmentsData";
 import { getAdministrationBySlug } from "../../data/administrationData";
-import DepartmentHeader from "./DepartmentHeader";
-
 
 export default function DepartmentAdministration() {
-  const { departmentSlug } = useParams();
-  const department = getDepartmentBySlug(departmentSlug);
-  const adminInfo = getAdministrationBySlug(departmentSlug);
+  const { slug } = useParams();
+
+  const department = getDepartmentBySlug(slug);
+  const adminInfo = getAdministrationBySlug(slug);
 
   if (!department) {
     return (
-      <div className="flex h-64 items-center justify-center text-slate-600">
+      <div className="flex min-h-64 items-center justify-center text-slate-600">
         Department not found.
       </div>
     );
   }
 
-  const { departmentHead, streamChairs, supportStaff } = adminInfo;
+  if (!adminInfo) {
+    return (
+      <div className="flex min-h-64 items-center justify-center text-slate-600">
+        Administration information not found.
+      </div>
+    );
+  }
+
+  const {
+    departmentHead,
+    streamChairs = [],
+    supportStaff = [],
+  } = adminInfo;
 
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Department Top Header Navigation */}
-      <DepartmentHeader />
+     
 
       {/* Main Banner */}
       <section className="bg-slate-800 py-12 text-white">

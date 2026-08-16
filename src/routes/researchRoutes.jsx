@@ -14,7 +14,6 @@ import Publications from "../components/faculty_and_research/publication-and-rep
 
 import FacultyProfile from "../components/faculty_and_research/faculty-profile/facultyprofile";
 
-import DepartmentLayout from "../layouts/DepartmentLayout";
 import DepartmentHome from "../pages/DepartmentHome";
 //DepartmentAdministration is imported by wondimu so please don't remove it 
 import DepartmentAdministration from "../components/faculty_and_research/DepartmentAdministration";
@@ -22,9 +21,9 @@ import DepartmentAdministration from "../components/faculty_and_research/Departm
 
 const researchRoutes = (
   <>
-  //this DepartmentAdministration is added by wondimu, so please don't remove it 
+  {/* //this DepartmentAdministration is added by wondimu, so please don't remove it  */}
   <Route
-      path="departments/:departmentSlug/administration"
+      path="departments/:slug/administration"
       element={<DepartmentAdministration />}
     />
 
@@ -74,8 +73,8 @@ const researchRoutes = (
     ====================================================== */}
 
     <Route
-      path="/departments/:departmentSlug"
-      element={<DepartmentLayout />}
+      path="/departments/:slug"
+      element={<DepartmentHome />}
     >
 
       {/* Department Home */}

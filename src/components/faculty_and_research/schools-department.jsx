@@ -1,342 +1,341 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { useMemo, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 import { departments } from "../../data/departmentsData";
 
 export default function SchoolsAndDepartments() {
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState("all");
 
-  /*
-   * Get all schools from the department data.
-   *
-   * filter(Boolean) removes undefined/null school values
-   * from departments that don't currently have a school.
-   */
-  const schools = [
-    ...new Set(
-      departments
-        .map((department) => department.school)
-        .filter(Boolean)
-    ),
-  ];
+  const navigate = useNavigate();
 
-  /*
-   * Filter departments by:
-   *
-   * 1. Search text
-   * 2. Selected school OR selected department
-   */
-  const filteredDepartments = departments.filter((dept) => {
-    const query = search.toLowerCase().trim();
+  // ==========================================
+  // SCHOOLS
+  // ==========================================
 
-    /*
-     * Search department name, description, or school.
-     */
-    const matchSearch =
-      !query ||
-      dept.name?.toLowerCase().includes(query) ||
-      dept.description?.toLowerCase().includes(query) ||
-      dept.school?.toLowerCase().includes(query);
+  const schools = useMemo(() => {
+    return [...new Set(departments.map((dept) => dept.school))]
+      .filter(Boolean)
+      .sort();
+  }, []);
 
-    /*
-     * "All" means don't apply the dropdown filter.
-     */
-    if (filter === "All") {
-      return matchSearch;
+  // ==========================================
+  // FILTERED DEPARTMENTS
+  // ==========================================
+
+  const filteredDepartments = useMemo(() => {
+    return departments.filter((dept) => {
+      const matchesSearch =
+        dept.name.toLowerCase().includes(search.toLowerCase()) ||
+        dept.school?.toLowerCase().includes(search.toLowerCase()) ||
+        dept.facultyName?.toLowerCase().includes(search.toLowerCase());
+
+      const matchesFilter =
+        filter === "all" ||
+        filter === `school:${dept.school}`;
+
+      return matchesSearch && matchesFilter;
+    });
+  }, [search, filter]);
+
+  // ==========================================
+  // DEPARTMENT SELECTION
+  // ==========================================
+
+  const handleDepartmentChange = (event) => {
+    const value = event.target.value;
+
+    // Reset
+    if (value === "all") {
+      setFilter("all");
+      return;
     }
 
-    /*
-     * If the selected value is a school,
-     * show all departments belonging to that school.
-     */
-    if (filter.startsWith("school:")) {
-      const selectedSchool = filter.replace("school:", "");
-
-      return (
-        matchSearch &&
-        dept.school === selectedSchool
-      );
+    // School filter
+    if (value.startsWith("school:")) {
+      setFilter(value);
+      return;
     }
 
-    /*
-     * If the selected value is a department,
-     * show only that department.
-     */
-    if (filter.startsWith("department:")) {
-      const selectedDepartment = filter.replace(
-        "department:",
-        ""
-      );
+    // Department navigation
+    if (value.startsWith("department:")) {
+      const slug = value.replace("department:", "");
 
-      return (
-        matchSearch &&
-        dept.slug === selectedDepartment
-      );
+      navigate(`/departments/${slug}`);
     }
-
-    return matchSearch;
-  });
-
-  /*
-   * Reset search and dropdown.
-   */
-  const clearFilters = () => {
-    setSearch("");
-    setFilter("All");
   };
 
   return (
-    <section className="py-16">
-      <div className="mx-auto max-w-7xl px-4">
+    <div className="min-h-screen bg-slate-50">
 
-        {/* Header */}
-        <div className="mb-10">
-          <p className="text-sm font-bold uppercase tracking-wider text-cyan-700">
-            Institute of Technology
+      {/* ==================================================
+          HERO
+      ================================================== */}
+
+      <section className="bg-[#0D47A1] text-white">
+
+        <div className="mx-auto max-w-7xl px-6 py-16">
+
+          <p className="text-sm font-semibold uppercase tracking-wider text-cyan-300">
+            Faculty & Research
           </p>
 
-          <h1 className="mt-2 text-4xl font-bold text-slate-900">
+          <h1 className="mt-3 text-4xl font-bold md:text-5xl">
             Schools & Departments
           </h1>
 
-          <p className="mt-4 max-w-3xl text-lg text-slate-600">
-            Explore our academic departments across engineering schools.
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-blue-100">
+            Explore the schools and departments of the University of
+            Gondar Institute of Technology.
           </p>
+
         </div>
 
-        {/* Search and filter */}
-        <div className="mb-8 grid gap-6 md:grid-cols-2">
+      </section>
 
-          {/* Search */}
-          <div>
-            <label
-              htmlFor="sd-search"
-              className="mb-2 block text-sm font-bold text-slate-800"
-            >
-              Search departments
-            </label>
 
-            <div className="relative">
+      {/* ==================================================
+          SEARCH & FILTER
+      ================================================== */}
+
+      <section className="border-b border-slate-200 bg-white">
+
+        <div className="mx-auto max-w-7xl px-6 py-8">
+
+          <div className="grid gap-4 md:grid-cols-2">
+
+            {/* SEARCH */}
+
+            <div>
+
+              <label
+                htmlFor="department-search"
+                className="mb-2 block text-sm font-semibold text-slate-700"
+              >
+                Search
+              </label>
+
               <input
-                id="sd-search"
-                type="text"
-                placeholder="Search by department name, description, or school..."
+                id="department-search"
+                type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full rounded-full border border-[#FFD54F] bg-white py-3 pl-4 pr-12 text-[18px] leading-[28px] text-gray-900 shadow-sm outline-none transition focus:border-[#FFD54F] focus:ring-4 focus:ring-[#FFD54F]/40"
+                placeholder="Search school or department..."
+                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-[#0D47A1] focus:ring-2 focus:ring-[#0D47A1]/20"
               />
 
-              {search && (
-                <button
-                  type="button"
-                  onClick={() => setSearch("")}
-                  aria-label="Clear search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full px-2 py-1 text-lg font-semibold text-[#0D47A1] transition hover:text-[#0D47A1]"
-                >
-                  ×
-                </button>
-              )}
             </div>
-          </div>
 
-          {/* School + Department filter */}
-          <div>
-            <label
-              htmlFor="sd-filter"
-              className="mb-2 block text-sm font-bold text-slate-800"
-            >
-              Filter by school or department
-            </label>
 
-            <select
-              id="sd-filter"
-              value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-              className="w-full cursor-pointer rounded-full border border-[#FFD54F] bg-white px-4 py-4 pr-10 text-[18px] leading-[28px] text-gray-900 shadow-sm outline-none transition focus:border-[#FFD54F] focus:ring-4 focus:ring-[#FFD54F]/40"
-            >
-              {/* All option */}
-              <option value="All">
-                All Schools & Departments
-              </option>
+            {/* FILTER / DEPARTMENT SELECT */}
 
-              {/* Schools and departments */}
-              {schools.map((school) => {
-                const schoolDepartments = departments.filter(
-                  (dept) => dept.school === school
-                );
+            <div>
 
-                return (
-                  <optgroup
+              <label
+                htmlFor="department-filter"
+                className="mb-2 block text-sm font-semibold text-slate-700"
+              >
+                Schools & Departments
+              </label>
+
+              <select
+                id="department-filter"
+                value={filter}
+                onChange={handleDepartmentChange}
+                className="w-full cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#0D47A1] focus:ring-2 focus:ring-[#0D47A1]/20"
+              >
+
+                <option value="all">
+                  All Schools & Departments
+                </option>
+
+
+                {/* ==============================
+                    SCHOOLS
+                ============================== */}
+
+                {schools.map((school) => (
+                  <option
                     key={school}
-                    label={school}
+                    value={`school:${school}`}
                   >
-                    {/* School itself */}
-                    <option value={`school:${school}`}>
-                      All departments in {school}
-                    </option>
+                    All departments in {school}
+                  </option>
+                ))}
 
-                    {/* Departments under school */}
-                    {schoolDepartments.map((dept) => (
-                      <option
-                        key={dept.id}
-                        value={`department:${dept.slug}`}
-                      >
-                        {dept.name}
-                      </option>
-                    ))}
-                  </optgroup>
-                );
-              })}
 
-              {/* Departments without a school */}
-              {departments.some(
-                (dept) => !dept.school
-              ) && (
-                <optgroup label="Other Departments">
-                  {departments
-                    .filter((dept) => !dept.school)
-                    .map((dept) => (
-                      <option
-                        key={dept.id}
-                        value={`department:${dept.slug}`}
-                      >
-                        {dept.name}
-                      </option>
-                    ))}
-                </optgroup>
-              )}
-            </select>
+                {/* ==============================
+                    DEPARTMENTS
+                ============================== */}
+
+                {departments.map((dept) => (
+                  <option
+                    key={dept.slug}
+                    value={`department:${dept.slug}`}
+                  >
+                    {dept.name}
+                  </option>
+                ))}
+
+              </select>
+
+            </div>
+
           </div>
+
         </div>
 
-        {/* Reset button */}
-        {(search || filter !== "All") && (
-          <div className="mb-8">
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="rounded-full bg-[#0D47A1] px-6 py-3 font-semibold text-white transition hover:bg-[#083578]"
-            >
-              Reset Filters
-            </button>
-          </div>
-        )}
+      </section>
 
-        {/* Results count */}
-        <div className="mb-6">
-          <p className="text-sm font-medium text-slate-500">
-            Showing{" "}
-            <span className="font-bold text-slate-900">
-              {filteredDepartments.length}
-            </span>{" "}
-            {filteredDepartments.length === 1
-              ? "department"
-              : "departments"}
-          </p>
-        </div>
 
-        {/* Department results */}
-        {filteredDepartments.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
+      {/* ==================================================
+          DEPARTMENT LIST
+      ================================================== */}
+
+      <main className="mx-auto max-w-7xl px-6 py-12">
+
+        {/* RESULT COUNT */}
+
+        <div className="mb-8 flex items-center justify-between">
+
+          <div>
             <h2 className="text-2xl font-bold text-slate-900">
-              No departments match your criteria.
+              Departments
             </h2>
 
-            <p className="mt-3 text-slate-600">
-              Try another school, department, or search term.
+            <p className="mt-1 text-sm text-slate-500">
+              {filteredDepartments.length}{" "}
+              {filteredDepartments.length === 1
+                ? "department"
+                : "departments"}{" "}
+              found
+            </p>
+          </div>
+
+        </div>
+
+
+        {/* ==================================================
+            NO RESULTS
+        ================================================== */}
+
+        {filteredDepartments.length === 0 ? (
+
+          <div className="rounded-xl border border-slate-200 bg-white px-6 py-16 text-center">
+
+            <h3 className="text-xl font-semibold text-slate-800">
+              No departments found
+            </h3>
+
+            <p className="mt-2 text-slate-500">
+              Try changing your search or school filter.
             </p>
 
             <button
               type="button"
-              onClick={clearFilters}
-              className="mt-5 rounded-full bg-[#0D47A1] px-6 py-3 font-semibold text-white transition hover:bg-[#083578]"
+              onClick={() => {
+                setSearch("");
+                setFilter("all");
+              }}
+              className="mt-6 rounded-lg bg-[#0D47A1] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800"
             >
-              Clear all filters
+              Clear Filters
             </button>
+
           </div>
+
         ) : (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+          /* ==================================================
+             DEPARTMENT CARDS
+          ================================================== */
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
             {filteredDepartments.map((dept) => (
-              <article
-                key={dept.id}
-                className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+
+              <div
+                key={dept.slug}
+                className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
 
-                {/* School */}
-                <p className="text-sm font-bold uppercase tracking-wide text-cyan-700">
-                  {dept.school || " "}
-                </p>
+                {/* IMAGE */}
 
-                {/* Icon */}
-                <div className="mt-5">
-                  <i
-                    className={`${dept.icon} text-3xl text-[#0D47A1]`}
-                    aria-hidden="true"
-                  />
-                </div>
+                {dept.heroImage && (
+                  <div className="h-48 overflow-hidden">
 
-                {/* Department name */}
-               <h2 className="mt-5 text-lg font-bold leading-tight text-slate-900">
-                <Link
-                to={`/departments/${dept.slug}`}
-                className="inline-flex items-center gap-2 border-b border-transparent pb-1 text-[24px] font-bold leading-tight text-[#0D47A1] transition hover:border-[#FFD54F] hover:text-[#FFD54F]"
-                >
-                  {dept.name}
-                  <span
-                  aria-hidden="true"
-                  className="text-[20px]"
-                  >
-                    ↗
-                    </span>
-                    </Link>
-                    </h2>
+                    <img
+                      src={dept.heroImage}
+                      alt={dept.name}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
 
-                {/* Description */}
-                <p className="mt-4 leading-7 text-slate-600">
-                  {dept.description}
-                </p>
-
-                {/* Stats */}
-                <div className="mt-6 flex gap-8 border-t border-slate-100 pt-5">
-
-                  <div>
-                    <p className="text-2xl font-bold text-slate-900">
-                      {dept.stats?.faculty ?? dept.faculty}
-                    </p>
-
-                    <p className="text-sm text-slate-500">
-                      Faculty
-                    </p>
                   </div>
+                )}
 
-                  <div>
-                    <p className="text-2xl font-bold text-slate-900">
-                      {dept.stats?.students ?? dept.students}
+
+                {/* CONTENT */}
+
+                <div className="p-6">
+
+                  {/* FACULTY */}
+
+                  {dept.facultyName && (
+                    <p className="text-xs font-semibold uppercase tracking-wider text-cyan-700">
+                      {dept.facultyName}
                     </p>
+                  )}
 
-                    <p className="text-sm text-slate-500">
-                      Students
+
+                  {/* NAME */}
+
+                  <h3 className="mt-2 text-xl font-bold leading-tight text-slate-800 transition-colors group-hover:text-[#0D47A1]">
+                    {dept.name}
+                  </h3>
+
+
+                  {/* SCHOOL */}
+
+                  {dept.school && (
+                    <p className="mt-2 text-sm text-slate-500">
+                      {dept.school}
                     </p>
-                  </div>
+                  )}
 
-                </div>
 
-                {/* View department */}
-                <div className="mt-6">
+                  {/* DESCRIPTION */}
+
+                  {dept.description && (
+                    <p className="mt-4 line-clamp-3 text-sm leading-6 text-slate-600">
+                      {dept.description}
+                    </p>
+                  )}
+
+
+                  {/* LINK */}
+
                   <Link
                     to={`/departments/${dept.slug}`}
-                    className="font-semibold text-[#0D47A1] transition hover:text-[#FFD54F]"
+                    className="mt-6 inline-flex items-center font-semibold text-[#0D47A1] transition-colors hover:text-cyan-700"
                   >
-                    View Department →
+                    View Department
+                    <span className="ml-2 transition-transform duration-200 group-hover:translate-x-1">
+                      →
+                    </span>
                   </Link>
+
                 </div>
 
-              </article>
+              </div>
+
             ))}
+
           </div>
+
         )}
-      </div>
-    </section>
+
+      </main>
+
+    </div>
   );
 }
